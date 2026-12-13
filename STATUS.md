@@ -1,9 +1,14 @@
 # Matter Kitchen · STATUS
 
-Updated: Dec 13, 2026, about 11:40 AM ET · Stage: **v1 (Milestone 1, Chapter I) built and verified on the box; packed in the store; not yet published**
+Updated: Dec 13, 2026 · Stage: **v1 published on `main` (`f636e19a8f3a9449b4b89d5efae937b70ee78a6f`). GitHub Pages is not live.**
+
+## Publish
+- v1 is on `main`: `f636e19a8f3a9449b4b89d5efae937b70ee78a6f`.
+- Safety backup of the previous `main`: `backup/main-afe68caccdf05fcbc0b9968aabe202e46457402d` (`afe68caccdf05fcbc0b9968aabe202e46457402d`).
+- GitHub Pages: not enabled. `gh api -X POST repos/albucur/matter-kitchen/pages` returned HTTP 403 (`Resource not accessible by integration`; token lacks `pages=write`). GET returned HTTP 404. After ~90 seconds, https://albucur.github.io/matter-kitchen/index.html and https://albucur.github.io/matter-kitchen/sw.js were both HTTP 404 (GitHub "Site not found"), so `build v1` and `mk-v1` were not observed live.
 
 ## ★ ALEX: OPEN QUESTIONS / WAITING ON YOU
-1. Publish: v1 is ready. Say "publish" and the parent runs the publish job (backup branch, SHA check, replace main, live checks).
+1. GitHub Pages: v1 is already on `main`. Enable Pages from branch `main`, path `/`, with an account that has Pages admin, then recheck https://albucur.github.io/matter-kitchen/index.html (HTTP 200 and `build v1`) and https://albucur.github.io/matter-kitchen/sw.js (HTTP 200 and `mk-v1`).
 2. Professor and Demo passcodes were not provided, so both hashes in assets/js/admin.js are empty and both modes stay locked (SHOW ANSWERS + PLUG THEM IN is Professor/Demo only). To enable: set MK_ADMIN_PASSWORD and MK_DEMO_PASSCODE as environment values, then run bash -lc 'tools/set_passcodes.sh' (writes SHA-256 hashes only).
 3. Art notes for a later pass (accepted for v1): p19, p41, and the RIVALRY FILE thumbnail a2, where two of the three chemists look alike.
 4. All judgment calls inside your approved defaults are in docs/plans/V1-DECISION-LOG.md (for example: CASS ASKS opens only after all five files; I.2's MATERIAL UNLOCKED card stays sealed until the chapter is done, as the script words it).
@@ -37,5 +42,5 @@ Updated: Dec 13, 2026, about 11:40 AM ET · Stage: **v1 (Milestone 1, Chapter I)
 - M1B working checkpoint: backups/matter-kitchen/m1b/m1b-checkpoint-1.tar.gz. M1A checkpoint: backups/matter-kitchen/m1a/. Art: backups/matter-kitchen/art/m1-ch1/.
 
 ## Next
-1. Owner preview and "publish" (parent runs the CloudAgent publish job; also push the staging-branch art backup, PATCH 8).
+1. Enable GitHub Pages from `main` root `/` (the publish token could not). Chapter I art is also on `backup/art-m1-ch1-20261213` at `f636e19a8f3a9449b4b89d5efae937b70ee78a6f`.
 2. Milestone 2: Chapter II "The Outer Shell" script and checkride plan for approval.
