@@ -26,7 +26,7 @@ picker = HEAD('Matter Kitchen · Chapter I · What Is Stuff?', [r + 'assets/css/
   <h2 class="mk-h2i" data-icon="ride">CASS ASKS · CHECKRIDE</h2><div id="ride"></div>
   <h2 class="mk-h2i" data-icon="archive">STOREROOM · CHAPTER I</h2><div class="mk-rgrid" id="records"></div>
 </main>
-<div class="mk-build">build v1.1</div>
+<div class="mk-build">build v1.2</div>
 {s(r + 'assets/js/store.js')}
 {s(r + 'assets/js/admin.js')}
 {s(r + 'assets/js/chapters.js')}
@@ -61,7 +61,7 @@ picker = HEAD('Matter Kitchen · Chapter I · What Is Stuff?', [r + 'assets/css/
 ride = HEAD('Matter Kitchen · Chapter I · CASS ASKS', [r + 'assets/css/deck.css', r + 'assets/css/ride.css', r + 'assets/css/admin.css']) + f'''<body>
 <header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="index.html">Back</a><h1>CASS ASKS · CHAPTER I <span class="mk-sub">What Is Stuff? · the checkride</span></h1><div class="mk-ribbon"></div></header>
 <main class="mk-wrap"><div id="ride"></div></main>
-<div class="mk-build">build v1.1</div>
+<div class="mk-build">build v1.2</div>
 {s(r + 'assets/js/store.js')}
 {s(r + 'assets/js/admin.js')}
 {s(r + 'assets/vendor/katex/katex.min.js')}

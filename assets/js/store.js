@@ -2,7 +2,7 @@
    Per chapter: { subs:{f1:{done:1,at:<unix s>}}, toy:{f1:3}, ft:{f1:2}, ex:{f1:1}, ride:{t1:{passed,best,perfect,runs}} }.
    Writes are refused while Professor or Demo Mode is on (read-only review). */
 (function () {
-  var MK_BUILD = 'v1.1';
+  var MK_BUILD = 'v1.2';
   var KEY = 'mk.v1', UI = 'mk.ui.v1', SC = 'mk.scmode';
   var OVERCLOCK = 'OVERCLOCK';            // expert-mission label (missions marked BONUS)
   var REQ = { 1: ['f1', 'f2', 'f3', 'f4', 'f5'] }; // lessons each chapter needs; add a chapter when it is built

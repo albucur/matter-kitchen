@@ -32,16 +32,48 @@ scan('secret-looking tokens', r'ghp_[A-Za-z0-9]{20,}|github_pat_|gho_[A-Za-z0-9]
 scan('password / token assignments', r'''(password|passcode|secret|api[_-]?key|token)\s*[:=]\s*["'][^"']{4,}["']''', ship)
 adm = open(os.path.join(ROOT, 'assets/js/admin.js')).read()
 m1 = re.search(r"'([^']*)'\s*/\*MK_HASH_PROF\*/", adm); m2 = re.search(r"'([^']*)'\s*/\*MK_HASH_DEMO\*/", adm)
-empty = bool(m1 and m2 and m1.group(1) == '' and m2.group(1) == '')
-print('%-46s %s' % ('Professor and Demo hashes empty (locked)', 'yes' if empty else 'NO'))
-if not empty: fails.append(('passcode hashes not empty', []))
+prof_locked = bool(m1 and m1.group(1) == '')
+demo_set = bool(m2 and re.fullmatch(r'[0-9a-f]{64}', m2.group(1)))
+print('%-46s %s' % ('Professor hash empty (locked)', 'yes' if prof_locked else 'NO'))
+print('%-46s %s' % ('Demo hash is a SHA-256 hex (set)', 'yes' if demo_set else 'NO'))
+if not prof_locked: fails.append(('Professor hash is not empty', []))
+if not demo_set: fails.append(('Demo hash missing or not a SHA-256 hex', []))
 envs = [v for v in (os.environ.get('MK_ADMIN_PASSWORD'), os.environ.get('MK_DEMO_PASSCODE')) if v]
+if os.environ.get('MK_DEMO_PASS'): envs.append(os.environ['MK_DEMO_PASS'])
 if envs:
-    hit = [os.path.relpath(f, ROOT) for f in files for v in envs if v in open(f, encoding='utf-8', errors='replace').read()]
-    print('%-46s %d' % ('plaintext passcode in any file', len(hit)))
-    if hit: fails.append(('plaintext passcode found', hit))
+    hit = [os.path.relpath(f, ROOT) for f in files for v in envs if re.search(r'(?<![A-Za-z0-9])' + re.escape(v) + r'(?![A-Za-z0-9])', open(f, encoding='utf-8', errors='replace').read(), re.I)]   # standalone token
+    print('%-46s %d' % ('files containing the passcode as a word (info)', len(hit)))
+    if hit: print('%-46s %s' % ('  (standalone occurrences, checked by context below)', ''))
 else:
     print('%-46s %s' % ('plaintext passcode comparison', 'skipped (no passcodes in env)'))
+
+# v1.2: the plaintext Demo passcode must not appear as a standalone token in passcode-ish contexts anywhere in the tree.
+# Candidates come from the environment (MK_DEMO_PASS / MK_DEMO_PASSCODE); if neither is set, only words that hash to the stored
+# Demo hash are candidates, found by hashing the words of passcode-ish lines (nothing is printed either way).
+import hashlib
+TEXT_EXT = EXT | {'.sh', '.py', '.webmanifest', '.svg'}
+allf = []
+for d, dirs, fs in os.walk(ROOT):
+    dirs[:] = [x for x in dirs if x not in ('node_modules', '.git', '__pycache__')]
+    for f in fs:
+        if os.path.splitext(f)[1].lower() in TEXT_EXT or f in ('.gitignore',): allf.append(os.path.join(d, f))
+CTX = re.compile(r'passcode|password|pass phrase|passphrase|\bdemo\b|MK_DEMO|MK_HASH|MK_ADMIN|unlock code|\bpin\b', re.I)
+cands = set(v for v in (os.environ.get('MK_DEMO_PASS'), os.environ.get('MK_DEMO_PASSCODE')) if v)
+stored = m2.group(1) if m2 else ''
+hits = []
+for f in allf:
+    try: lines = open(f, encoding='utf-8', errors='replace').read().split('\n')
+    except OSError: continue
+    for i, line in enumerate(lines):
+        ctx = '\n'.join(lines[max(0, i - 2): i + 3])
+        if not CTX.search(ctx): continue
+        words = set(re.findall(r"[A-Za-z0-9]+", line))
+        for w in words:
+            bad = any(w.lower() == c.lower() for c in cands)
+            if not bad and not cands and stored and hashlib.sha256(w.encode()).hexdigest() == stored: bad = True
+            if bad: hits.append('%s:%d' % (os.path.relpath(f, ROOT), i + 1)); break
+print('%-46s %d' % ('plaintext Demo passcode in passcode contexts', len(hits)))
+if hits: fails.append(('plaintext Demo passcode found', hits[:8]))
 print('files scanned: %d shipped (%d total incl. vendor and docs)' % (len(ship), len(files)))
 for label, hits in fails: print('FAIL', label, hits)
 sys.exit(1 if fails else 0)

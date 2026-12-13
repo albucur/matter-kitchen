@@ -7,6 +7,9 @@ CDN hosts anywhere                             0
 raw Markdown leaks in UI (**bold**, ## head)   0
 secret-looking tokens                          0
 password / token assignments                   0
-Professor and Demo hashes empty (locked)       yes
-plaintext passcode comparison                  skipped (no passcodes in env)
-files scanned: 56 shipped (65 total incl. vendor and docs)
+Professor hash empty (locked)                  yes
+Demo hash is a SHA-256 hex (set)               yes
+files containing the passcode as a word (info) 9
+  (standalone occurrences, checked by context below) 
+plaintext Demo passcode in passcode contexts   0
+files scanned: 56 shipped (66 total incl. vendor and docs)

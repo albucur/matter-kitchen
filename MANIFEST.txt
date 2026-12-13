@@ -1,19 +1,19 @@
-Matter Kitchen site-v1.1 manifest
-Built on the box: Dec 13, 2026 01:52 PM EST
-Contents: Milestone 1 v1.1, Chapter I complete, one-screen story pager, tab icons, navy dark mode, redrawn p52/p53 (build v1.1, cache mk-v1.1)
-Gates: verify_answers 359/359 · test_fit 5823/5823 · test_v1 1739/1739 · test_m1a 397/397 · test_contrast 0 failures · grep_gates clean
+Matter Kitchen site-v1.2 manifest
+Built on the box: Dec 13, 2026 02:26 PM EST
+Contents: Milestone 1 v1.2, Chapter I complete, v1.1 layout plus Demo mode unlocked with a hashed passcode (build v1.2, cache mk-v1.2)
+Gates: verify_answers 359/359 · test_fit 5823/5823 · test_v1 1759/1759 · test_m1a 397/397 · test_contrast 0 failures · grep_gates clean
 Files: 302
 
 sha256  path
 9ba9b88a89c0ba8fcbcdeb2d4c38c9a2febc4faf489c07737dfe10db630cabe6  ./.gitignore
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-8222d209a4f0ed24cdf0410bba6706f0adc0e90f4ce307a27e18ee1f1e612667  ./CHANGES.md
-4a60e8d22a324b381147b6b9c3122fc9dcfc69aa3f1f9633b98ca483f066e3a4  ./PATCH-LIST.md
-427b84243000ddf72044e198ef1cf8c6e73bc097fce82cb2dada2abc70bb0d3c  ./README.md
-09d5b82c242365c8a581cc2c50c15093f59b72bd7e5dbdb215536a88f90ffe3b  ./STATUS.md
-48dd52b0a750cf0f64ceeeb1a7e061c84db4bd3aa1d961b65f7a9c53bfddfccd  ./admin/index.html
-ddddb42a7ab1a2b7734b4cff28c28bdcfd2c69f9d03180aed8a250190e55652b  ./archive/index.html
-82a35e85a3d30d06a266cc3663ce7668fdd1e9f59628a86af419577775a84949  ./archive/record.html
+c83ffd4e2f3c30d349ad061acc9fba29957dc74106dc2bba984ab817060e60bb  ./CHANGES.md
+8a53de4b8e09784f240e0538feb8468a3fd7c0631ded99f7dc83ecb2415b225f  ./PATCH-LIST.md
+92b9bd0479541602bb3b6c5f36e358196639a472fa574cbbd27b80f45bb92cc5  ./README.md
+84ba9fe4daf67739c58294c136dc29fa130680655e92f7d6405c9164cf725e6c  ./STATUS.md
+aed366fd69200632e2a540dd2ce377d70d13f94a78328943db4abdc39387c63f  ./admin/index.html
+86db344190d5bd76dd24cbd05e5d0b5f038dd80d41f550bd1855b0eae3fcf1b2  ./archive/index.html
+c7add506d8dbffe9b85ef77aa7f56e91bb67f4a21296017cc0defd2c43fb52ef  ./archive/record.html
 bc3375464bb9f324cd1e086a534a79b2f42492349650a853ad02e8f302caa3b8  ./archive/records.js
 0fd3061500a48b8bbf65773c1c3060425a2a9afd311bcc6b7eb5f16fdc2588b4  ./assets/art/cast/avogadro.jpg
 11c823f0060155f5157c459198a081fa5b68936670019fcdcf6f6803b3ed457b  ./assets/art/cast/avram-lab.jpg
@@ -99,7 +99,7 @@ c0c66b26588e055149f0cad407db1e9626a94eaf6b5ec7b028d71a868e816986  ./assets/css/i
 c6be279e12b7df5508f6316ac0c35b35cc33b8dd87501514574b4201a92afc6d  ./assets/css/ride.css
 4948ce6f516680cb347b81cef4101eebf8d0957d200fd966bd7b32dc9acb445f  ./assets/css/shared.css
 4517e374dc30a7d10e17164b32366c500a23847daf424c4181b103d1963edb99  ./assets/js/admin-console.js
-1170b6184a8c35fcbe4d9b18937f09c3f8363fac9af5e1b175744af790e4b4e0  ./assets/js/admin.js
+2b49f7ce7b08adfa2a5bcab72d69cb1d382c2a403ff1037a26a743e9cb4f4142  ./assets/js/admin.js
 1476fc4bbd577c07d9f72588ace5a77282e4a676e98938b8095cacbaf2a4f2d9  ./assets/js/chapters.js
 cb6d36e34b25153947005be51107036448ae74a34676aaa471601bdb1e460fc2  ./assets/js/deck-data.js
 92eca73d4fea283d484238b3f849d9ed1f4c8e6387e8771de09503013970af82  ./assets/js/deck.js
@@ -113,7 +113,7 @@ e6a9efce6bd1553c35d3dc9f7b9699c8c5742258269f44681849c531f4538645  ./assets/js/ri
 3abcf3cd9b106eea474ccab8351c9df7c49fa8a493fff3dbc3c1a6b3833aad8d  ./assets/js/ride.js
 31dc1186665248a975038c9223abe9937ff931a3819a4ec0a1296404014d7eee  ./assets/js/save.js
 75c2318d4e6000df112b6798b9ee2a20025437c9b893500adec741205392fba0  ./assets/js/savepanel.js
-5df74fa6389255f52745bc7d30f6f7658878b8a093fecfca7893a3aea7ec0300  ./assets/js/store.js
+65b40dae0d2efdfc888803f27d41c63877d71af42b14d0527f8f8a9b13463a89  ./assets/js/store.js
 766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3  ./assets/vendor/katex/LICENSE
 1c58e542eea795a0c83c597303a71e079573d2202cf8e539ef85cb23b5b32459  ./assets/vendor/katex/VERSION.txt
 bb53eb953394531aae36fdd537065c4244eb8542901a3ce914601d932675b8ac  ./assets/vendor/katex/contrib/auto-render.min.js
@@ -164,38 +164,38 @@ e8d885505949f3a5f4abdd5dd0d53696bd1371ad26ffbf4f310dcd77c8cdae89  ./assets/vendo
 3bf2cae57ba02a602f8641ac99afa1d47dce0a794456996be8765a6a3a3a0c3f  ./chapters/ch1/ch1.css
 dc641e12575ed2be9b1db0bbc8f2b7c5e967f63cb5811602c02e00daab8b7747  ./chapters/ch1/ch1lib.js
 227128f5342dface47a9f5632a1ef9c1a577d8a68466e911acca6de3998d7755  ./chapters/ch1/f1/field.js
-16e951e6b523c5a8f16b8e1fdd830557133f625169c1599d655a0144d603d1ae  ./chapters/ch1/f1/index.html
+6bb6d56f284ae6562f3717d1b605f2d3b105808d2dcc8a64786ed7caf063b4e5  ./chapters/ch1/f1/index.html
 3a1948650e2901ecf7636d948b3bbf32ec5f0686b2c3c74046a95cfc6363c8f1  ./chapters/ch1/f1/story.js
 25ef507afbc8ba36dc048025724c65fd0790e1482674968a222a1914b5eb680a  ./chapters/ch1/f1/toys.js
 176e912c03c0242fac12cecffdfa1d2397d706e8a07bf46137d4608bd5f4e0c9  ./chapters/ch1/f2/field.js
-bde6728a0b947e6bc2ae5e0c24ca4fc668797303d3f313f861dbf9c60f4de5b5  ./chapters/ch1/f2/index.html
+41727778eecb2f563ae51847fcf2c2c2f913f1294d2112e93fbbd6e9814a8971  ./chapters/ch1/f2/index.html
 a1144b966674a876e64e3cf955e6c82696771b163816b501b275617de2095bf0  ./chapters/ch1/f2/story.js
 e565e44ff7a4aadd0627edd0773b67d5ebcf437e896ab9b54c67e893f84c5c7a  ./chapters/ch1/f2/toys.js
 f46c6ec79555c953b82618d2aa87ebef4d0e21823ca2f3a1d86a98d9bc506da6  ./chapters/ch1/f3/field.js
-a3274d8390c5bf0d51eca2cc0a7891b4cb2f36b32a3cef3c1676ebc6ea42e017  ./chapters/ch1/f3/index.html
+6bad5d877d122c37f469a4745f36e55650ce7b64342493a17fed01bf0300e453  ./chapters/ch1/f3/index.html
 258e5cbf82c50d7f0be9e94dde95b228d72fc5c1a3a4c3f64d50a20fc276e302  ./chapters/ch1/f3/story.js
 0d5c707171dcab790164f7a90b3c6170864737b75985faee7c35deae0417b34a  ./chapters/ch1/f3/toys.js
 3c2a5d24bc2bb0738b565f334f909da7e441571d51c9c8cdc0a893e929266527  ./chapters/ch1/f4/field.js
-d728416717763fad9f2154d7789ccc402b4ed53ef885462bfa59d2d4c0287707  ./chapters/ch1/f4/index.html
+7f3b732fb07874ae10999147eca3ec37b12d2fb56ce50829a53428da2450fd40  ./chapters/ch1/f4/index.html
 d9903d26f3e2f548b6e1e98f2a14052e1a0f8563bcdc16a7a160324a5236f354  ./chapters/ch1/f4/story.js
 48291fd346ab38466a2a8579a7b2b0bccc30facb5021a26da2d66056a262216a  ./chapters/ch1/f4/toys.js
 d8a5b2998bb262ec3056815f6d831a1061e10e61cfebfe1f3267856effd73667  ./chapters/ch1/f5/field.js
-a170bdda21ca1056fff87fa81b2f48a7ef56fafafc52e871f7ab35f1effc0d8b  ./chapters/ch1/f5/index.html
+9d39682b4f652035d92e5de63cf68ff2fa974f560786eef82383335840d1c060  ./chapters/ch1/f5/index.html
 2756f05691082612d8a777fe469f357e17f39ce33f029f528e97f9a6ed7685d8  ./chapters/ch1/f5/story.js
 e4450936f54189dd0e493fd32a9a9ee4d9f3cf577e0b4f75573f5b87a3800e47  ./chapters/ch1/f5/toys.js
-dbc9d3d432c0fe115908fc406f541c50ef380f11ac1287f385163f76240af961  ./chapters/ch1/index.html
+025ac0535001ccece58ad10674e0447e1d39a5086a9e060174dc0963d97b62f3  ./chapters/ch1/index.html
 cf2206d3771b594d5bdf7a34af4895034e01d0fbbd4f116b161f17ce1a0ad9db  ./chapters/ch1/ride-data.js
-37beb9061998232b5b2a9297467cc8db39ce631d15c6a243fe9a312f8f2f047b  ./chapters/ch1/ride.html
-fdda45e61700c2344aa885c9820056ce4e9fc6751983bf0f4007f5b1026c7eec  ./checkrides.html
-2af250eec8a7c8c420c566b63157bcfbc5c57ef1995954feaa2b43e790f350a7  ./deck/index.html
-dd6ce8ff01d750a51400922941a59d5fd1b9c6e251f549ead73fcdb8785392d2  ./docs/HANDOVER.md
-1a9c17fa228f497b3f1daf57e11064f47b480870b813dfb41e1faa3eab89ae39  ./docs/OWNER-RULES-LEDGER.md
+c986d6bf1c868f2e771928c60b9b77cad188a553448be55d3e3e93011348ccda  ./chapters/ch1/ride.html
+14b48265f9267652e8dbdfd072e39acfce8f590f3f76ef4c17b77deec36e5954  ./checkrides.html
+f39083e16ad8deb0280bd48780afced702d2daff6045fc87937dc21a7f7bfe76  ./deck/index.html
+b422c389e70f08c2330c1339789c38da070b3c6aca35400eb35d39e066843251  ./docs/HANDOVER.md
+641b809055b473363408c19b236bd2a4e8f5ca52f6dc58e61f79841bb847db14  ./docs/OWNER-RULES-LEDGER.md
 309940df0c781b8e1957e9e3f3b4b921fdcc5b1af9e147a1cf688d2749fda094  ./docs/art-bluehair-audit.md
 667547df7a6f849dc08576703f12c298b1724bb48ec8697636e6409aa5fa72ad  ./docs/plans/V1-DECISION-LOG.md
 dc802fd8f37afe39c7497025b8908e94c63c8160ea3b59fe96bddcd781cabe9c  ./docs/plans/ch1-checkride-plan.md
 4e8ffc1c3a3825ae4046375cffae756538af7eeda8c19558eaa8335371f6eab7  ./docs/plans/ch1-script.md
 03a437d0430790e629cb19674b5a14221594b77b797a1a666b8d46cb3e000aff  ./docs/plans/m0-proposal.docx
-997d3484c2fc6a5069addeee3dfef9c5da41b4929245fa159c783b7d037c2705  ./index.html
+5330b666bcba5dd7d6db63ac6fcc23c205c37a76ee515b75b7f2b7e85d6f3309  ./index.html
 86970e4730a4d3c34d651c6b74e3b62c611ad5c3006a7d8c2a27e8881295339a  ./refs/avram-arena-drums.png
 38aea53bb7a0a7bf9303fe100dd3b2390d3cc2e287c462931b7d05002aaf84c8  ./refs/avram-bunk-stretch.png
 dac28a0cd198f029c4868021bbc80775b8ed3db126b22691c31e391ac9629e11  ./refs/model-sheet-avram.jpg
@@ -204,7 +204,7 @@ d10cc30251d14ff092f392ee78c1309b192e82b7a38388b5ced01559f2794519  ./refs/model-s
 fc1fd44945b9d11f1eb29970f634083593d65a37191b981c57150919213e5e14  ./refs/model-sheet-hist-b.jpg
 756921590da680de0c9f700e371bdd3ca2939292883a2b2b7806aebe980db193  ./refs/model-sheet-mo-cubey.jpg
 b88dee3f286a475fb7fd8251929270f8705d9a38891b01643bc99c9635bf6c00  ./refs/style-swatch-forge-kitchen.png
-1d477579f9329d372775c0fb8a89c498f4ec00ab5c4fb2c7301ea8fcb940cd95  ./sw.js
+8c9077a2ab0c1219ead372a809628799ad542035018c1e6496c6075dd54c6688  ./sw.js
 7fde4691ac7b66c135aa5c2e0d3053b839310f05ced8153f41c3433bbf3b8062  ./tests/answer-keys/ch1.json
 0a73355ad34b8c57cb34a66933acbaa469379358c4900a548476c6f174866bbd  ./tests/constants.json
 142aeb27bf2aca6755fd23f3d4b13ece4e23b4a88f8a8d237e94047dd952a5e6  ./tests/dump_ch1.js
@@ -216,12 +216,12 @@ f8fc42a4cba2d65d3481fbea9827a18b82aad91e2b8985ae026eac5f03ceac07  ./tools/crop_c
 04908cad6c09953499590a130a440de7d21110d890eb00297c0c7895a6ce8083  ./tools/dev/engine-demo.html
 4dd8eac32d85ee2ab95cd7b01e34d6c57c8e8cf1405990d7ed6b260aa2f22de7  ./tools/docgen/build_ch1_doc.py
 1ee5037647ba47f0a0aeea92a6c8ec3f2db0448de10dc66c419c1f0b1f5000cc  ./tools/docgen/lib.py
-f7cb710a730fa1ddbf7dd34bd787bdd69640fc2455cc1c43f1d899181a1a39c2  ./tools/gen/gen_ch1_hubpages.py
-164d24277f32cc17f4eb5bf32734c3e8f3b8f3ca01186ba8b1817fd369e136d4  ./tools/gen/gen_ch1_pages.py
+026d23f810cd6b150157662d6b0397029f5799f1a4118b5deeeb2762b21e95b4  ./tools/gen/gen_ch1_hubpages.py
+60a82edaf5b3b0859b8dc0d0f133eb8930e20b1d00447ffd7624f446d0feed18  ./tools/gen/gen_ch1_pages.py
 3e3f323f5a293748c1640946d040a899de9b09b0110270f4e3f5abfe391047a2  ./tools/gen/gen_ch1_story.py
 8378673d436082955d112d4176aee81b36f850641837ae146bc437fd3ff4b15e  ./tools/gen_pre.py
-6f5ffe332e7c991323af14359ae601e953549f1e6a7f3e0068f2c1a13a7c2007  ./tools/grep_gates-report.txt
-510b53fddba59c5f0a95d8074bf700056348835a34e9b7220b56dcdb10808e1c  ./tools/grep_gates.py
+ba7a2ab730433f272efb32403fa325e3a37ebe8603499f5473c8644e7b64368a  ./tools/grep_gates-report.txt
+763d9af5214a4220da8ea2a36b7aac4e989a6d784b1c26a1132ab52ffab4e41c  ./tools/grep_gates.py
 7d55a9a164ac5906d711ea111b2167dcce6e90005bebd5080c8ab432f0716ea7  ./tools/math/ch1_check-report.txt
 368d964e94301e1c5a8645ddf1a4d1532fc3e93389d81f1afde62a0a2aedf4e5  ./tools/math/ch1_check.py
 500da66fa854d4d43bbb09bccee6592c82ea9884890700552dffa79eaf9f7ac6  ./tools/prompts-ch1/ch1-hist-01.txt
@@ -303,7 +303,7 @@ fe95807cc92584d4cc49736fde3a031b4c3c96bdee0afc91f02d683487d6aba9  ./tools/sheets
 e77f24af490a31b2b2414d7cdcadd32f04679b3cf677fbff1021aa3fd14ae479  ./tools/test_fit-report.txt
 498d7ac95ce52586cbd24303e0a92064b9e6ff800913cc44c3af0dd8674a0923  ./tools/test_fit.py
 aab52fae2220bc8bae79d3b56f6dfa7d4aed33dca246a94f3e6f8d4741eb789a  ./tools/test_m1a-report.txt
-29d0a204d8071c2139dbfb45f17d3689648ecb638605e16335c00c7f3c6c2d35  ./tools/test_m1a.py
-e042efea7648581524b97fe0a3050b6b9e058fed915708ea489d1927e391d2db  ./tools/test_v1-report.txt
-fa200466cb7e83fda473c26a12b457f61fd953b98fa7bdd4d4a4222866b13ba3  ./tools/test_v1.py
-07b8c0cd066967f13c0ce2ca6d0bfa2e5b82f78277fe70e40d8c4cfed6508389  ./toys.html
+0d711b3fe99d62f895d6d9b14044ee9fdc51cb9ab4a18e07f3768e9d02310a63  ./tools/test_m1a.py
+ab85e5b18a39b8c34d153cc49e099252ec5109aa3cea73794ddf3bb6e1ec0fea  ./tools/test_v1-report.txt
+83b8659f6bd5c4ec386cc684eb78bacc1d396f755b136594c9616366dad48ace  ./tools/test_v1.py
+72cb651644daa27899741d99f1170d24180ad5e6fd0b24b1f6c98d606da12851  ./toys.html

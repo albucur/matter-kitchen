@@ -9,7 +9,7 @@ Numbered open fixes and requests. Remind the owner when a patch pass comes up.
 | 3 | Write the full Chapter I CASS ASKS item bank (30 items) with 200-seed sanity | M1 | Done in v1 |
 | 4 | Pin and vendor a KaTeX version (with mhchem) and record it in HANDOVER.md | M1 engine | Done: KaTeX 0.16.22 + mhchem |
 | 5 | Owner name in docs | M1 Phase 1 | Closed: Alex Bucur, headings ★ ALEX |
-| 6 | Professor and Demo passcodes not provided: both modes locked until MK_ADMIN_PASSWORD / MK_DEMO_PASSCODE are set and tools/set_passcodes.sh is run in a fresh shell | M1 | Open, waiting on ★ ALEX |
+| 6 | Passcodes: Demo passcode set in v1.2 (stored as a SHA-256 hash only). Professor passcode still not provided, so Professor mode stays locked until MK_ADMIN_PASSWORD is set and tools/set_passcodes.sh is run in a fresh shell | M1 / Alex | Demo done in v1.2; Professor open, waiting on ★ ALEX |
 | 7 | Art flaws p19 (Cass on a plain background), p41 (examiner glasses outside CASS ASKS) and the RIVALRY FILE thumbnail a2 | M1A art | Accepted for v1 and v1.1; reroll in a later art pass if wanted |
 | 8 | Second art backup on a non-main staging branch (the box cannot push) | M1A | Open: do it in the publish run |
 | 9 | Word review sheet for Chapter I (optional) | M1B | Not done; archive and QA took priority |
@@ -20,3 +20,4 @@ Numbered open fixes and requests. Remind the owner when a patch pass comes up.
 | 14 | Icons on every tab, consistent across the app | Alex | Done in v1.1 (inline SVG in icons.js) |
 | 15 | Navy dark mode from the Lyceum palette | Alex | Done in v1.1; Alex to confirm the look on the iPad |
 | 16 | p52 and p53 showed Mo instead of Avram | Blue-hair audit | Done in v1.1 (redrawn); p19, p41, a2 still accepted as-is (item 7) |
+| 17 | Demo passcode | Alex, Dec 13 | Done in v1.2 (hashed) |

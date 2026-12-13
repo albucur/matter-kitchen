@@ -5,9 +5,12 @@ Pages: zero console errors, zero .katex-error, zero off-site (CDN) requests, no 
 Flows: every toy (solve, fail, break-one-rule), every Batch Test, RECIPE CODE decrypt, STOREROOM seals, CASS ASKS tiers incl. the cloaked tier 4,
 offline via the Service Worker. Screenshots: tools/shots/v1/ (git-ignored). Report: tools/test_v1-report.txt"""
 import os, sys, json, subprocess, time, socket
+from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-PORT = 8751; BASE = 'http://127.0.0.1:%d/' % PORT
+def _free_port():
+    _s = socket.socket(); _s.bind(('127.0.0.1', 0)); _n = _s.getsockname()[1]; _s.close(); return _n
+PORT = _free_port(); BASE = 'http://127.0.0.1:%d/' % PORT
 VIEWPORTS = [(1024, 768, False), (1180, 820, False), (768, 1024, True), (1440, 900, False)]
 LESSON_TABS = ['story', 'toy', 'code', 'field', 'log']
 PAGES = ['index.html?intro=off', 'chapters/ch1/index.html', 'chapters/ch1/ride.html'] + ['chapters/ch1/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in LESSON_TABS] + \
@@ -70,7 +73,7 @@ try:
     page.goto(BASE + 'index.html?intro=off')
     ok(page.locator('a.mk-tile.open[href="chapters/ch1/index.html"]').count() == 1, 'hub: Chapter I tile is live (built:true)')
     ok(page.evaluate("MKCh.get(1).built") is True, 'chapters.js built:true')
-    ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.1', 'build label "build v1.1"')
+    ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.2', 'build label "build v1.2"')
     page.goto(BASE + 'chapters/ch1/ride.html'); page.wait_for_load_state('networkidle')
     ok(page.locator('.mk-ride-locked').count() == 1 and page.locator('.mk-tier').count() == 0, 'ride: locked until all five lesson files are done')
     for f in range(1, 6):
@@ -167,6 +170,77 @@ try:
     ok(page.locator('.katex-error').count() == 0, 'ride: question renders with no KaTeX errors')
     ok(not errs, 'flows: zero console errors (%s)' % errs[:3]); ok(not ext, 'flows: zero off-site requests')
     ctx.close()
+
+    # ---------- v1.2 Demo mode (passcode read from the environment only, never stored) ----------
+    DEMO = os.environ.get('MK_DEMO_PASS', '')
+    def demo_on(pg):
+        return pg.evaluate("document.documentElement.classList.contains('mk-mode-demo') && sessionStorage.getItem('mk.mode') === 'demo' && !document.querySelector('.mk-banner').hidden")
+    def wait_demo(pg):
+        for _ in range(30):
+            if demo_on(pg): return True
+            pg.wait_for_timeout(100)
+        return False
+    if not DEMO:
+        ok(False, 'demo: MK_DEMO_PASS is not set in the environment; Demo unlock checks cannot run')
+    else:
+        ctx = br.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block')
+        page = ctx.new_page(); errs, ext, bad = [], [], []; wire(page, errs, ext, bad)
+        page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
+        # wrong passcode in the unlock UI
+        page.locator('[data-demo-btn]').click(); page.wait_for_selector('#mk-pass-in')
+        page.fill('#mk-pass-in', 'not-the-passcode'); page.click('#mk-pass form button[type=submit]'); page.wait_for_timeout(500)
+        ok('Wrong passcode' in page.inner_text('#mk-pass .mk-pass-msg'), 'demo: wrong passcode in the unlock UI shows Wrong passcode')
+        ok(not demo_on(page), 'demo: wrong passcode does not unlock Demo mode')
+        page.keyboard.press('Escape'); page.wait_for_timeout(100)
+        # correct passcode in the unlock UI
+        page.wait_for_timeout(2500)   # let the wrong-try lockout expire
+        page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
+        page.locator('[data-demo-btn]').click(); page.wait_for_selector('#mk-pass-in')
+        page.fill('#mk-pass-in', DEMO); page.click('#mk-pass form button[type=submit]')
+        ok(wait_demo(page), 'demo: the Demo passcode entered in the unlock UI unlocks Demo mode (banner + mk-mode-demo)')
+        ok(page.locator('#mk-pass').count() == 0, 'demo: the unlock dialog closes after a correct passcode')
+        ok(page.evaluate("MKAdmin.readOnly()") and page.evaluate("MKAdmin.unlockAll()"), 'demo: Demo mode is read-only and opens everything')
+        ok(page.inner_text('[data-demo-btn]').strip() == 'EXIT DEMO', 'demo: hub button reads EXIT DEMO')
+        before = page.evaluate("localStorage.getItem('mk.v1')")
+        page.evaluate("MK.markDone(1,'f5')")
+        ok(page.evaluate("localStorage.getItem('mk.v1')") == before, 'demo: progress is not saved in Demo mode')
+        # what Demo mode does: locked content opens, progress is not saved
+        page.goto(BASE + 'chapters/ch1/index.html'); page.wait_for_load_state('networkidle')
+        ok(page.locator('#unlock .mk-unlock.on').count() == 1 and page.locator('.mk-ridetile.locked').count() == 0, 'demo: chapter picker shows MATERIAL UNLOCKED and CASS ASKS open')
+        page.goto(BASE + 'chapters/ch1/f1/index.html#code'); page.wait_for_load_state('networkidle')
+        ok(page.locator('[data-panel=code] .mk-rc-locked').count() == 0, 'demo: RECIPE CODE cards are decrypted in Demo mode')
+        # exit
+        page.locator('.mk-banner [data-exit]').click(); page.wait_for_timeout(600)
+        ok(not demo_on(page) and page.evaluate("sessionStorage.getItem('mk.mode')") is None, 'demo: EXIT leaves Demo mode')
+        ctx.close()
+        # magic link
+        ctx = br.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block')
+        page = ctx.new_page(); errs, ext, bad = [], [], []; wire(page, errs, ext, bad)
+        page.goto(BASE + 'index.html?demo=wrong-guess&intro=off'); page.wait_for_load_state('networkidle'); page.wait_for_timeout(600)
+        ok('demo=' not in page.url, 'demo: wrong ?demo= link strips the param (' + page.url + ')')
+        ok(not demo_on(page), 'demo: wrong ?demo= link does not unlock')
+        ctx.close()
+        ctx = br.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block')
+        page = ctx.new_page(); errs, ext, bad = [], [], []; wire(page, errs, ext, bad)
+        from urllib.parse import quote
+        page.goto(BASE + 'index.html?intro=off&demo=' + quote(DEMO, safe='')); page.wait_for_load_state('networkidle')
+        ok(wait_demo(page), 'demo: ?demo=<passcode> unlocks Demo mode')
+        ok('demo=' not in page.url and 'intro=off' in page.url, 'demo: ?demo= is stripped from the URL and other params stay (' + page.url + ')')
+        page.goto(BASE + 'chapters/ch1/f3/index.html#story'); page.wait_for_load_state('networkidle')
+        ok(demo_on(page), 'demo: Demo mode persists across pages in the same tab')
+        ok(not errs, 'demo: zero console errors (%s)' % errs[:3]); ok(not ext, 'demo: zero off-site requests')
+        ctx.close()
+    # Professor mode stays locked (hash empty): long-press the build label, submit anything
+    ctx = br.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block')
+    page = ctx.new_page(); errs, ext, bad = [], [], []; wire(page, errs, ext, bad)
+    page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
+    b = page.locator('.mk-build').first.bounding_box()
+    page.mouse.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2); page.mouse.down(); page.wait_for_timeout(3400); page.mouse.up(); page.wait_for_timeout(300)
+    ok(page.locator('#mk-pass').count() == 1 and 'PROFESSOR' in page.inner_text('#mk-pass h2'), 'prof: 3 s long press opens the Professor dialog')
+    page.fill('#mk-pass-in', DEMO or 'anything'); page.click('#mk-pass form button[type=submit]'); page.wait_for_timeout(500)
+    ok('No passcode is set' in page.inner_text('#mk-pass .mk-pass-msg'), 'prof: Professor mode stays locked (no passcode set on this build)')
+    ok(not page.evaluate("document.documentElement.classList.contains('mk-mode-prof')") and page.evaluate("sessionStorage.getItem('mk.mode')") is None, 'prof: nothing unlocks Professor mode, not even the Demo passcode')
+    ctx.close()
     # ---------- offline with the Service Worker ----------
     ctx = br.new_context(viewport={'width': 1180, 'height': 820})
     page = ctx.new_page(); errs, ext, bad = [], [], []; wire(page, errs, ext, bad)
@@ -180,7 +254,7 @@ try:
     page.goto(BASE + 'chapters/ch1/f3/index.html#toy'); page.wait_for_timeout(400)
     ok(page.evaluate("!!window.MK_TOY_RATIOFORGE && typeof katex !== 'undefined'"), 'offline: toy + KaTeX run from cache')
     ok(page.evaluate("document.querySelectorAll('.mk-panel img').length") >= 0, 'offline: page alive')
-    ok(page.evaluate("caches.keys().then(k => k.indexOf('mk-v1.1') >= 0 && k.indexOf('mk-v1') < 0)"), 'offline: Service Worker cache is mk-v1.1 and the old mk-v1 is gone')
+    ok(page.evaluate("caches.keys().then(k => k.indexOf('mk-v1.2') >= 0 && k.indexOf('mk-v1.1') < 0 && k.indexOf('mk-v1') < 0)"), 'offline: Service Worker cache is mk-v1.2 and the old mk-v1.1 and mk-v1 are gone')
     ok(not [e for e in errs if 'ERR_INTERNET_DISCONNECTED' not in e], 'offline: zero console errors (%s)' % errs[:3]); ok(not ext, 'offline: zero off-site requests')
     page.goto(BASE + 'chapters/ch1/f2/index.html#story'); page.wait_for_timeout(600)
     page.screenshot(path=os.path.join(SHOTS, 'offline-f2-story.png'))
@@ -189,7 +263,7 @@ try:
     ctx.close(); br.close()
 finally:
     srv.terminate()
-rep = ['Matter Kitchen v1.1 suite', 'passed %d · failed %d' % (passes, len(fails))] + ['FAIL ' + f for f in fails]
+rep = ['Matter Kitchen v1.2 suite', 'passed %d · failed %d' % (passes, len(fails))] + ['FAIL ' + f for f in fails]
 open(os.path.join(ROOT, 'tools', 'test_v1-report.txt'), 'w').write('\n'.join(rep) + '\n')
 print('\n'.join(rep[:60]))
 sys.exit(1 if fails else 0)

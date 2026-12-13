@@ -57,3 +57,4 @@ Every owner rule and decision, dated (ET). New rules are added the same day. The
 ## D. Owner updates
 
 1. (Dec 13, 2026) Avram's tie-ins: ice hockey is his PRINCIPAL personal tie-in and primary analogy source; volleyball and drums are secondary; video games stay in. Applies to the Chapter I script and every future script (target: at least one hockey beat per lesson; volleyball and drums one or two per chapter).
+2. (Dec 13, 2026) Demo-mode passcode set by Alex; stored only as a SHA-256 hash in assets/js/admin.js. Professor mode stays locked until Alex provides its passcode.

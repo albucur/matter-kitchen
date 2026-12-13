@@ -1,5 +1,13 @@
 # Matter Kitchen · CHANGES
 
+## v1.2 · Demo mode unlocked (Dec 13, 2026, built on the box, not yet published)
+- Alex set the Demo-mode passcode. Only its SHA-256 hash was written, into the Demo slot of assets/js/admin.js by tools/set_passcodes.sh from an environment value. The plaintext is not in any file. The app compares the hash of the typed text exactly as entered (no trimming or case folding, which is the existing behaviour).
+- Demo mode: the hub DEMO MODE button opens the passcode dialog; a correct passcode turns on Demo mode (banner "DEMO MODE · Read-only · everything open · progress is not saved") and reloads. The magic link ?demo=<passcode> does the same and the parameter is removed from the address at once, right or wrong. A wrong passcode shows "Wrong passcode" and waits 2, 4, 8 ... seconds before the next try. EXIT leaves Demo mode.
+- Professor mode stays locked (its hash is still empty).
+- Tests: tools/test_v1.py gained Demo checks (unlock dialog right and wrong, magic link right and wrong, param stripped, persists across pages, EXIT, Professor stays locked). The passcode is read from the environment variable MK_DEMO_PASS only. tools/test_v1.py and tools/test_m1a.py now pick a free local port.
+- tools/grep_gates.py: Professor hash must be empty and the Demo hash must be a SHA-256 hex; new gate that the plaintext Demo passcode does not appear as a standalone token in passcode-ish contexts anywhere in the tree (candidates from MK_DEMO_PASS / MK_DEMO_PASSCODE, or, if unset, words that hash to the stored Demo hash). The older plaintext comparison now matches whole words only, because the passcode is an ordinary English word that appears in lesson text.
+- Service Worker cache mk-v1.2, build label "build v1.2", PRE regenerated.
+
 ## v1.1 · iPad fit, pager, icons, navy dark mode (Dec 13, 2026, built on the box, not yet published)
 Alex's iPad feedback on v1, all done on the box.
 - **Every story panel fits one iPad screen.** STORY is now a one-panel pager: image left (about 58% of the width, sized from the visible height with CSS, object-fit contain, no art re-rendered), dialogue cards right; in portrait the image and nav sit on top and the dialogue below. The page is exactly the visible viewport tall (100dvh), so the header, tab bar, image, dialogue and nav are all visible with no scrolling. Verified for all 54 panels at 1180x750, 1024x700 and 820x1110. Text size is untouched (dialogue is still 1 rem; the test asserts it).

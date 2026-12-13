@@ -5,7 +5,7 @@
 (function () {
   var HASH = {
     prof: '' /*MK_HASH_PROF*/,
-    demo: '' /*MK_HASH_DEMO*/
+    demo: '04efaf080f5a3e74e1c29d1ca6a48569382cbbcd324e8d59d2b83ef21c039f00' /*MK_HASH_DEMO*/
   };
   var SHOW_DEMO_BUTTON = true;   // one constant hides the hub DEMO MODE button
   var MODE_KEY = 'mk.mode', LOCK_KEY = 'mk.lock', RET_PREFIX = 'mk.ret.';
@@ -142,7 +142,7 @@
 
   function init() {
     paintBanner();
-    document.querySelectorAll('.mk-build').forEach(function (el) { el.textContent = 'build ' + (window.MK_BUILD || 'v1.1'); bindBuildLabel(el); });
+    document.querySelectorAll('.mk-build').forEach(function (el) { el.textContent = 'build ' + (window.MK_BUILD || 'v1.2'); bindBuildLabel(el); });
     document.querySelectorAll('[data-demo-btn]').forEach(function (b) {
       if (!SHOW_DEMO_BUTTON) { b.hidden = true; return; }
       b.addEventListener('click', function () { if (isDemo()) { setMode(''); location.reload(); } else dialog('demo'); });

@@ -5,7 +5,9 @@ Starts its own http.server on a fixed port, fresh browser context per viewport, 
 import os, sys, json, subprocess, time, socket
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-PORT = 8731
+def _free_port():
+    _s = socket.socket(); _s.bind(('127.0.0.1', 0)); _n = _s.getsockname()[1]; _s.close(); return _n
+PORT = _free_port()
 BASE = 'http://127.0.0.1:%d/' % PORT
 VIEWPORTS = [(1024, 768, False), (1180, 820, False), (768, 1024, True), (1440, 900, False)]
 PAGES = ['index.html?intro=off', 'index.html?intro=on', 'toys.html', 'checkrides.html', 'deck/index.html?from=hub', 'admin/index.html',
