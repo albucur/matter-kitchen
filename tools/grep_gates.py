@@ -12,7 +12,7 @@ for d, dirs, fs in os.walk(ROOT):
     dirs[:] = [x for x in dirs if x not in SKIP and not x.startswith('.')]
     for f in fs:
         if os.path.splitext(f)[1].lower() in EXT: files.append(os.path.join(d, f))
-ship = [f for f in files if '/assets/vendor/' not in f and not f.endswith(('.md', '.txt'))]
+ship = [f for f in files if '/assets/vendor/' not in f and '/handover/' not in f and not f.endswith(('.md', '.txt'))]   # handover/ is documentation, never served by the app
 fails = []
 def scan(label, rx, flist, flags=re.I):
     hits = []

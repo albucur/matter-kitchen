@@ -1,5 +1,7 @@
 # Matter Kitchen · OWNER RULES LEDGER
 
+**This ledger is the authority.** docs/WORKFLOW-RULES.md restates the workflow rules in working order and maps every rule here to its place (coverage map at the bottom of that file); README-FIRST.md boxes them at the top. Never drop or soften a rule here; add new ones the same day.
+
 Every owner rule and decision, dated (ET). New rules are added the same day. The brief (docs: matter-kitchen-brief.md, v1.1, Dec 12, 2026) is the base.
 
 ## A. Non-negotiables from the brief
@@ -54,7 +56,16 @@ Every owner rule and decision, dated (ET). New rules are added the same day. The
 5. Documentation: STATUS.md current after every step (what's live, shas, test results, what waits on the owner, open questions, please-test checklist); HANDOVER.md and README.md good enough for a zero-knowledge bot; a patch list; never credentials, passwords or tokens in any file.
 6. Cost and stability: look at a screenshot once, note it, move on; run long jobs in the background; resume from the last saved milestone after a crash; progress updates only at real milestones (every 10 to 20 minutes at most) unless something important happens.
 
+7. Publish details (brief 3.7, confirmed in practice Dec 13, 2026): the cloud agent pushes backup/main-<current main sha> and confirms it exists before touching main; verifies the archive SHA-256 and stops on a mismatch; replaces main keeping refs/ and .nojekyll; commits as albucur <albucur@users.noreply.github.com> with no --force, no --no-verify and no amending of pushed commits; pushes; makes a follow-up commit updating STATUS.md; polls the live URL for HTTP 200 and the new sw.js cache name and build label. Rollback by force-push only with the owner's explicit approval.
+8. Never push to main without the owner's explicit OK ("publish"). Never ask for, store or print a token. Ask before irreversible or externally visible actions (publishing, pruning backups, renaming the repo). Never tell the owner to use "Reset Computer"; point only to "Update Bot's Computer" after everything is backed up and documented.
+9. Questions to the owner are numbered, each with a recommendation and a default; he answers by number; answers are recorded in STATUS.md and here. The repo is the memory: what lives only in chat is lost.
+
 ## D. Owner updates
 
 1. (Dec 13, 2026) Avram's tie-ins: ice hockey is his PRINCIPAL personal tie-in and primary analogy source; volleyball and drums are secondary; video games stay in. Applies to the Chapter I script and every future script (target: at least one hockey beat per lesson; volleyball and drums one or two per chapter).
 2. (Dec 13, 2026) Demo-mode passcode set by Alex; stored only as a SHA-256 hash in assets/js/admin.js. Professor mode stays locked until Alex provides its passcode.
+3. (Dec 13, 2026, after the iPad test of v1) Art panels were "WAY too big": every story panel plus its text must fit ONE iPad screen with its heading and buttons (header and tab bar) visible, no scrolling. "Text size IS good, don't touch." Done in v1.1 (tools/test_fit.py proves all 54 panels at 3 iPad sizes).
+4. (Dec 13, 2026) Navigation like the Oil and Water sample (prev arrow, dots, next arrow, n / N counter) but NOT on a white background; icons on the tabs, consistent through the whole app; dark mode style, the ideal being the navy of the Lyceum app (https://pearl-aurora-eagle-umbra.grok.me/). Done in v1.1.
+5. (Dec 13, 2026) Blue-hair canon: only Avram has blue streaks. Anyone else drawn with blue hair must be regenerated; Avram is fine as is. The audit found no blue-haired non-Avram character; it found p52 and p53 showing Mo where the script says Avram (and Cass), and Alex said "yes" to redrawing both (done in v1.1; docs/art-bluehair-audit.md).
+6. (Dec 13, 2026) Professor mode: deferred. "We'll worry about professor mode later as we don't have any saved games and scores to watch." It stays locked (empty hash) until Alex provides the passcode.
+7. (Dec 13, 2026) Zero-start handover: after all tests and publishing, update all files in GitHub, including everything a bot on another account would need from the local computer; update the handover, status and read-me-first files; make it a "zero start" handover for an account that knows nothing about this app; hand over the workflow rules prominently so they do not get lost; provide a short copy/paste onboarding pointer for the new bot's first message. Done in v1.2.1: README-FIRST.md, docs/WORKFLOW-RULES.md, docs/HANDOVER.md, handover/ (skills, plans, screenshots, publish template, ONBOARDING-PROMPT.md). Alex has two Grok Bot accounts; the other has no memory, box files, skills or chat history from this one.

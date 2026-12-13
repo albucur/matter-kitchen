@@ -1,16 +1,17 @@
-Matter Kitchen site-v1.2 manifest
-Built on the box: Dec 13, 2026 02:26 PM EST
-Contents: Milestone 1 v1.2, Chapter I complete, v1.1 layout plus Demo mode unlocked with a hashed passcode (build v1.2, cache mk-v1.2)
+Matter Kitchen site-v1.2.1 manifest
+Built on the box: Dec 13, 2026 03:08 PM ET
+Contents: Docs release: zero-start handover (README-FIRST, workflow rules, HANDOVER rewrite, handover/ folder, new tools); app unchanged from v1.2 (cache mk-v1.2, build v1.2)
 Gates: verify_answers 359/359 · test_fit 5823/5823 · test_v1 1759/1759 · test_m1a 397/397 · test_contrast 0 failures · grep_gates clean
-Files: 302
+Files: 334
 
 sha256  path
 9ba9b88a89c0ba8fcbcdeb2d4c38c9a2febc4faf489c07737dfe10db630cabe6  ./.gitignore
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-c83ffd4e2f3c30d349ad061acc9fba29957dc74106dc2bba984ab817060e60bb  ./CHANGES.md
-8a53de4b8e09784f240e0538feb8468a3fd7c0631ded99f7dc83ecb2415b225f  ./PATCH-LIST.md
-92b9bd0479541602bb3b6c5f36e358196639a472fa574cbbd27b80f45bb92cc5  ./README.md
-84ba9fe4daf67739c58294c136dc29fa130680655e92f7d6405c9164cf725e6c  ./STATUS.md
+f929ed014d5a7a585dca18087e063d395baae3c8bbb1732d39f7db2046fc30b6  ./CHANGES.md
+90296bc6ab6f3fac7b9191852c975acf0827bf83c4fd6ca8e3ca7022b6a49056  ./PATCH-LIST.md
+c39abde2aebd471a86520bd235da81149eab4629b7aae6b15520466f3935c853  ./README-FIRST.md
+0165f8b332b64243410b0cfe15c60058ce4013fedd75796c318a895862ddf350  ./README.md
+4304e9a665abb11354849941d8a88a953bfcd16380b7240699b6e5574683f727  ./STATUS.md
 aed366fd69200632e2a540dd2ce377d70d13f94a78328943db4abdc39387c63f  ./admin/index.html
 86db344190d5bd76dd24cbd05e5d0b5f038dd80d41f550bd1855b0eae3fcf1b2  ./archive/index.html
 c7add506d8dbffe9b85ef77aa7f56e91bb67f4a21296017cc0defd2c43fb52ef  ./archive/record.html
@@ -188,13 +189,38 @@ cf2206d3771b594d5bdf7a34af4895034e01d0fbbd4f116b161f17ce1a0ad9db  ./chapters/ch1
 c986d6bf1c868f2e771928c60b9b77cad188a553448be55d3e3e93011348ccda  ./chapters/ch1/ride.html
 14b48265f9267652e8dbdfd072e39acfce8f590f3f76ef4c17b77deec36e5954  ./checkrides.html
 f39083e16ad8deb0280bd48780afced702d2daff6045fc87937dc21a7f7bfe76  ./deck/index.html
-b422c389e70f08c2330c1339789c38da070b3c6aca35400eb35d39e066843251  ./docs/HANDOVER.md
-641b809055b473363408c19b236bd2a4e8f5ca52f6dc58e61f79841bb847db14  ./docs/OWNER-RULES-LEDGER.md
+f6369bd3bb772ce41218a433a10601407bb24f63bbc4b589e2aedca61d72c690  ./docs/HANDOVER.md
+e1ec7b4791b620d5dacc512a03b68ea0e141d68d4c7485e7a0accd02ecb10b06  ./docs/OWNER-RULES-LEDGER.md
+35765a2c8adca6db51b247a13b60681f52080af95395553123c561498451d7d7  ./docs/WORKFLOW-RULES.md
 309940df0c781b8e1957e9e3f3b4b921fdcc5b1af9e147a1cf688d2749fda094  ./docs/art-bluehair-audit.md
 667547df7a6f849dc08576703f12c298b1724bb48ec8697636e6409aa5fa72ad  ./docs/plans/V1-DECISION-LOG.md
 dc802fd8f37afe39c7497025b8908e94c63c8160ea3b59fe96bddcd781cabe9c  ./docs/plans/ch1-checkride-plan.md
 4e8ffc1c3a3825ae4046375cffae756538af7eeda8c19558eaa8335371f6eab7  ./docs/plans/ch1-script.md
 03a437d0430790e629cb19674b5a14221594b77b797a1a666b8d46cb3e000aff  ./docs/plans/m0-proposal.docx
+5debb5e77773960d5c67f0cf22461f7722d489e9ca382376e1ad36a380044d3f  ./handover/ONBOARDING-PROMPT.md
+d30a24ad0d1c6ad9143c54b391ac5c09e5f5ba9a93b4db94878ca304ab6179aa  ./handover/PUBLISH-PROMPT-TEMPLATE.md
+4ac7ba78f6efeea3b30bb463a92577ae6aa0ebb7015e331661afce12d7412527  ./handover/README.md
+e5db1785c1ec80f23eecd161c790bf74a2dd305e4fec799aadc916a16e58735d  ./handover/plans/README.md
+799c9cd2fe16ab8a28b35b8fc32631c5089a1066be6bc053e547d984dad4d456  ./handover/plans/m0-generator/build.py
+ce6577fef34b1fe644dfc983b6327fcbeee4e7a204a66adbf8e52898c4f5cf41  ./handover/plans/m0-generator/chapters.py
+751365797d930db6e74a1c2c0a2f4b2b2241f88d6189d1da4a9b6250aae5b37e  ./handover/plans/m0-generator/lib.py
+f4e92464dfd280dd08648ad395d9a52729e5bcfbdc12c5086969ed6187913177  ./handover/plans/matter-kitchen-brief.md
+59b92652d773a74a06400c14fd10903c50ce18556cfe7be09a10ede4386e3266  ./handover/plans/matter-kitchen-ch1-script-and-plan.docx
+7a9a5cfb85b4154b8b8849711d89747b700eafa26e1fae82e0f77922f9cc7b3a  ./handover/plans/md-exports/matter-kitchen-ch1-script-and-plan.md
+0454bf4dc56683bcc4b217c2459f91191b8cd1a186d7a0349eb5262355d324e7  ./handover/plans/md-exports/matter-kitchen-m0-proposal.md
+be4b532be6644a8c5aabe235919b79010a0fcc230c0a0edcc13dc2c8be38d0af  ./handover/screenshots/f1-story-panel1-1180x750.jpg
+eeb2ce865aa6fb4a4ec7edb5c74161829266e90b5d325c48fc56d20abb314d29  ./handover/screenshots/f1-story-panel1-820x1110.jpg
+91aa39923607a8cae98b6cebee8f60e54622d4a5c54e5a75e4b4f13c3d9c08c0  ./handover/screenshots/hub-1180x750.jpg
+f7cde4deeb2e5e2ff623d4cd74ab4e79bd43735193c4cfe778d9547ac30b1c4b  ./handover/screenshots/toy-1180x750.jpg
+2700ba79dcae8f4af7075d9418940e97ccb10ead941dd6399f259a874cec5dce  ./handover/skills/README.md
+02e429f77a154cd1c39a92e95114ccee3d14882f5ba57903c074cc4ff8b5d6e0  ./handover/skills/alex-mentor-voice/SKILL.md
+9bc23124aa44d6818175539d6e141c9a50a642a26146f7fbd26b0a790efaa094  ./handover/skills/install-kit.sh
+e0e8968f9b494c39f3ea096d2a2c007fa9889dc487c5676a8d06af27a66338ac  ./handover/skills/kids-character-kit/SKILL.md
+394c4c68598a02c3acb42405bb5607698cf7e391baca4e88a7dadfbc51b4ed18  ./handover/skills/kids-character-kit/refs/character-kit/README.md
+fe8a85a0c3ae7857c690dbe3c6bf321937a47ceafc4c40a67322a03de4ce98ce  ./handover/skills/kids-character-kit/refs/character-kit/avram/canonical/avram-ref-earlier-supporting.png
+db2faa7699dee9478d39fe059872608686e69f3499164dec6ec2bbc120bc31db  ./handover/skills/kids-character-kit/refs/character-kit/both/avram-yohan-canonical-bunkbed.jpg
+038f1ccf2c6b5ab1dfbcd7f6bc8c5a56647671f1a4ff357955d0c03beaf49cb0  ./handover/skills/kids-character-kit/refs/character-kit/yohan/canonical/STYLE_LOCK-hurricane.md
+b80f99bc122f5c708e9dfa8961d858f4eb7458a3a3f088baa8db86d0c4246740  ./handover/skills/kids-character-kit/refs/character-kit/yohan/canonical/yohan-ski-fav.png
 5330b666bcba5dd7d6db63ac6fcc23c205c37a76ee515b75b7f2b7e85d6f3309  ./index.html
 86970e4730a4d3c34d651c6b74e3b62c611ad5c3006a7d8c2a27e8881295339a  ./refs/avram-arena-drums.png
 38aea53bb7a0a7bf9303fe100dd3b2390d3cc2e287c462931b7d05002aaf84c8  ./refs/avram-bunk-stretch.png
@@ -216,14 +242,16 @@ f8fc42a4cba2d65d3481fbea9827a18b82aad91e2b8985ae026eac5f03ceac07  ./tools/crop_c
 04908cad6c09953499590a130a440de7d21110d890eb00297c0c7895a6ce8083  ./tools/dev/engine-demo.html
 4dd8eac32d85ee2ab95cd7b01e34d6c57c8e8cf1405990d7ed6b260aa2f22de7  ./tools/docgen/build_ch1_doc.py
 1ee5037647ba47f0a0aeea92a6c8ec3f2db0448de10dc66c419c1f0b1f5000cc  ./tools/docgen/lib.py
+c8d4b64a45a7828ff56c75c915ef84a0806fd43d51b5a5345143e021e9e2026b  ./tools/gates-summary.txt
 026d23f810cd6b150157662d6b0397029f5799f1a4118b5deeeb2762b21e95b4  ./tools/gen/gen_ch1_hubpages.py
 60a82edaf5b3b0859b8dc0d0f133eb8930e20b1d00447ffd7624f446d0feed18  ./tools/gen/gen_ch1_pages.py
 3e3f323f5a293748c1640946d040a899de9b09b0110270f4e3f5abfe391047a2  ./tools/gen/gen_ch1_story.py
-8378673d436082955d112d4176aee81b36f850641837ae146bc437fd3ff4b15e  ./tools/gen_pre.py
-ba7a2ab730433f272efb32403fa325e3a37ebe8603499f5473c8644e7b64368a  ./tools/grep_gates-report.txt
-763d9af5214a4220da8ea2a36b7aac4e989a6d784b1c26a1132ab52ffab4e41c  ./tools/grep_gates.py
+718aac42d5e1fb4dde7635806de2ee7d668a70daba20bd78fc98813a9510d636  ./tools/gen_pre.py
+0a36c3cf7d9edf6d94e85e52a4d78f85f976bdad57250b69320ae701047aa084  ./tools/grep_gates-report.txt
+47bbaec90697880f570f3a470fd374efdd36e93aff5abfb1e601eb07b60ee6f3  ./tools/grep_gates.py
 7d55a9a164ac5906d711ea111b2167dcce6e90005bebd5080c8ab432f0716ea7  ./tools/math/ch1_check-report.txt
 368d964e94301e1c5a8645ddf1a4d1532fc3e93389d81f1afde62a0a2aedf4e5  ./tools/math/ch1_check.py
+3993ac5d6041565ba21ec7dc980b13818e446550ece9b78d6154de2c3a87f4d5  ./tools/pack_release.sh
 500da66fa854d4d43bbb09bccee6592c82ea9884890700552dffa79eaf9f7ac6  ./tools/prompts-ch1/ch1-hist-01.txt
 e4c7d5e366acf1212812395eeeb982f4f62ef3a159463d79259f5f13ebbe6ab0  ./tools/prompts-ch1/ch1-hist-02.txt
 eb5031f757d5ce20ef9707b93feb97a076c5345430f4ed3c0ba3290d4e8dbfad  ./tools/prompts-ch1/ch1-hist-03.txt
@@ -252,7 +280,10 @@ eb09a488460591802a76e50c75d854c19d87d6daae5e08f5e564e89202bd2217  ./tools/prompt
 adfb9d7dd2c253c33e4b00783ada74d6eec18acdba1834c36525681c56ba1ffe  ./tools/prompts-ch1/model-sheet-mo-cubey.txt
 b7cfdf0a712c2aae17c061ac8ab2625795326448b8654de55dfaa0658ceb4ede  ./tools/prompts-ch1/overrides.json
 91f3f0db6d927967aa60bd76953190afd4b6d09419b6939f1a0f115451381810  ./tools/prompts-ch1/sheet-map.json
+1f53a47664881e98235c400f598a450c6b5b703ce10a3b26fbcf6a3239940e92  ./tools/prompts-swatch/style-swatch-forge-kitchen.txt
+4e99f177b7a79879cd7292f410ca3d4eb77e2859b61c6907be760da18b9eae9c  ./tools/run_all_gates.sh
 71aa6b2d7f5c7e8ea6f2dd981482e4ee975f6f73b96b8a5d48f2977372ef592f  ./tools/set_passcodes.sh
+8b3f1a2ec0b2ac7b58b4346df051ed851503ded40af59229d9d071937c4fd39f  ./tools/setup_box.sh
 66b609d748a84ba40368f4944e4fd7ac4088ca456aa3fd5be42adf2060385eff  ./tools/sheets/alt/p20-alt.jpg
 4bf598baa4f7eb347a7ae6afe63ef2fb444c88befd77e8f4d4baeae501400705  ./tools/sheets/alt/p28-alt.jpg
 83e2cb90ee026e1ef1e0e65d5e2eba0460e95fb6ce0ec302a092f2222af59e6b  ./tools/sheets/alt/p38-alt.jpg
@@ -303,7 +334,8 @@ fe95807cc92584d4cc49736fde3a031b4c3c96bdee0afc91f02d683487d6aba9  ./tools/sheets
 e77f24af490a31b2b2414d7cdcadd32f04679b3cf677fbff1021aa3fd14ae479  ./tools/test_fit-report.txt
 498d7ac95ce52586cbd24303e0a92064b9e6ff800913cc44c3af0dd8674a0923  ./tools/test_fit.py
 aab52fae2220bc8bae79d3b56f6dfa7d4aed33dca246a94f3e6f8d4741eb789a  ./tools/test_m1a-report.txt
-0d711b3fe99d62f895d6d9b14044ee9fdc51cb9ab4a18e07f3768e9d02310a63  ./tools/test_m1a.py
+ba63c7306a747561b8b78dfe2e0ddbc29ce496f2b3593c2a2cc070452d9857c9  ./tools/test_m1a.py
 ab85e5b18a39b8c34d153cc49e099252ec5109aa3cea73794ddf3bb6e1ec0fea  ./tools/test_v1-report.txt
 83b8659f6bd5c4ec386cc684eb78bacc1d396f755b136594c9616366dad48ace  ./tools/test_v1.py
+387c0c8a09c178d4e758fd9cb06e1cd3da1574f56a04940fb1c20aad5a6cd330  ./tools/verify_archive.sh
 72cb651644daa27899741d99f1170d24180ad5e6fd0b24b1f6c98d606da12851  ./toys.html

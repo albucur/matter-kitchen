@@ -1,6 +1,16 @@
 # Matter Kitchen · CHANGES
 
-## v1.2 · Demo mode unlocked (Dec 13, 2026, built on the box, not yet published)
+## v1.2.1 · Zero-start handover, docs release (Dec 13, 2026, built on the box; publish waits for Alex)
+No file the app serves changed: the service-worker cache stays mk-v1.2, the build label stays "build v1.2", sw.js and the precache list (178 entries) are byte-identical to v1.2.
+- New: README-FIRST.md (zero-start entry point: what the app is, repo map, boxed WORKFLOW RULES — NON-NEGOTIABLE, first-session checklist with expected gate counts, what's next) and docs/WORKFLOW-RULES.md (every ledger rule in working order, with a coverage map).
+- Rewritten: docs/HANDOVER.md for a bot with zero knowledge (architecture, lesson anatomy, how to add Chapter II, art pipeline, exact test commands and counts, pack and publish with a cloud-agent prompt template, backups, passcodes, inventory of box-only material). STATUS.md, README.md, PATCH-LIST.md and docs/OWNER-RULES-LEDGER.md refreshed (ledger C7 to C9 and D3 to D7 added).
+- New folder handover/: skills/ (kids-character-kit with the canonical Avram refs and Yohan face lock, alex-mentor-voice, install notes), plans/ (original brief, Chapter I script-and-plan .docx, M0 generator, Markdown exports of both Word documents), screenshots/ (4 representative), PUBLISH-PROMPT-TEMPLATE.md, ONBOARDING-PROMPT.md.
+- New tools: setup_box.sh (venv, Playwright, Chromium), run_all_gates.sh (all gates in order, one-line summary), pack_release.sh (archive + SHA-256 + MANIFEST), verify_archive.sh (fresh-unpack verification), prompts-swatch/ (style swatch prompt).
+- tools/gen_pre.py skips handover/; tools/grep_gates.py treats handover/ as documentation for the content gates but still runs the secret and passcode gates over it.
+- tools/test_m1a.py: fixed a 1-in-16 flake in the save-code check (it corrupted the last hex digit of the CRC by writing '0', which is a no-op when the digit is already 0; it now writes a different digit).
+- Gates unchanged: verify_answers 359 · test_fit 5823 · test_v1 1759 · test_m1a 397 · test_contrast 0 failures · grep_gates clean.
+
+## v1.2 · Demo mode unlocked (Dec 13, 2026, built on the box, pushed to main)
 - Alex set the Demo-mode passcode. Only its SHA-256 hash was written, into the Demo slot of assets/js/admin.js by tools/set_passcodes.sh from an environment value. The plaintext is not in any file. The app compares the hash of the typed text exactly as entered (no trimming or case folding, which is the existing behaviour).
 - Demo mode: the hub DEMO MODE button opens the passcode dialog; a correct passcode turns on Demo mode (banner "DEMO MODE · Read-only · everything open · progress is not saved") and reloads. The magic link ?demo=<passcode> does the same and the parameter is removed from the address at once, right or wrong. A wrong passcode shows "Wrong passcode" and waits 2, 4, 8 ... seconds before the next try. EXIT leaves Demo mode.
 - Professor mode stays locked (its hash is still empty).

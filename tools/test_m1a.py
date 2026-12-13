@@ -142,7 +142,7 @@ try:
     page.goto(BASE + 'admin/index.html'); page.wait_for_load_state('networkidle')
     ok(page.locator('#code').count() == 1, 'console opens in prof mode')
     # save code round trip
-    rt = page.evaluate(r"(() => { const s={chapters:{1:{subs:{f1:{done:1,at:5}},toy:{f1:2},ft:{},ex:{},ride:{t1:{passed:1,best:4,perfect:0,runs:1}}}}}; const c=MKSave.encode(s); const d=MKSave.decode(c); const bad=(()=>{try{MKSave.decode(c.slice(0,-1)+'0');return 'no-throw'}catch(e){return 'threw'}})(); const m=MKSave.merge(s,{chapters:{1:{subs:{f2:{done:1,at:9}},toy:{f1:3}}}}); return JSON.stringify([/^MK1\.[A-Za-z0-9_-]+\.[0-9a-f]{6}$/.test(c), d.p.chapters[1].toy.f1, bad, m.chapters[1].toy.f1, !!m.chapters[1].subs.f2]); })()")
+    rt = page.evaluate(r"(() => { const s={chapters:{1:{subs:{f1:{done:1,at:5}},toy:{f1:2},ft:{},ex:{},ride:{t1:{passed:1,best:4,perfect:0,runs:1}}}}}; const c=MKSave.encode(s); const d=MKSave.decode(c); const bad=(()=>{try{MKSave.decode(c.slice(0,-1)+(c.slice(-1)==='0'?'1':'0'));return 'no-throw'}catch(e){return 'threw'}})(); const m=MKSave.merge(s,{chapters:{1:{subs:{f2:{done:1,at:9}},toy:{f1:3}}}}); return JSON.stringify([/^MK1\.[A-Za-z0-9_-]+\.[0-9a-f]{6}$/.test(c), d.p.chapters[1].toy.f1, bad, m.chapters[1].toy.f1, !!m.chapters[1].subs.f2]); })()")
     ok(rt == '[true,2,"threw",3,true]', 'save code round trip + merge ' + rt)
     ok(not errs, 'mode pages no page errors ' + str(errs[:2]))
     ctx.close()

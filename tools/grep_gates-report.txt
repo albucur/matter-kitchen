@@ -9,7 +9,7 @@ secret-looking tokens                          0
 password / token assignments                   0
 Professor hash empty (locked)                  yes
 Demo hash is a SHA-256 hex (set)               yes
-files containing the passcode as a word (info) 9
+files containing the passcode as a word (info) 12
   (standalone occurrences, checked by context below) 
 plaintext Demo passcode in passcode contexts   0
-files scanned: 56 shipped (66 total incl. vendor and docs)
+files scanned: 56 shipped (77 total incl. vendor and docs)

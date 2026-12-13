@@ -21,3 +21,5 @@ Numbered open fixes and requests. Remind the owner when a patch pass comes up.
 | 15 | Navy dark mode from the Lyceum palette | Alex | Done in v1.1; Alex to confirm the look on the iPad |
 | 16 | p52 and p53 showed Mo instead of Avram | Blue-hair audit | Done in v1.1 (redrawn); p19, p41, a2 still accepted as-is (item 7) |
 | 17 | Demo passcode | Alex, Dec 13 | Done in v1.2 (hashed) |
+| 18 | Zero-start handover for a bot on another account | Alex, Dec 13 | Done in v1.2.1 (README-FIRST.md, docs/WORKFLOW-RULES.md, docs/HANDOVER.md, handover/) |
+| 19 | Professor mode (needs its passcode) | Alex, Dec 13 | Deferred by Alex until there are saved games and scores to watch; see item 6 |

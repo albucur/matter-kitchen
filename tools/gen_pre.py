@@ -4,7 +4,7 @@ Run from anywhere: python3 tools/gen_pre.py"""
 import os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SHIP_EXT = {'.html', '.js', '.css', '.jpg', '.jpeg', '.png', '.webp', '.svg', '.woff2', '.woff', '.json'}
-SKIP_DIRS = {'tools', 'docs', 'refs', 'tests', '.git', 'node_modules', 'video', 'audio'}
+SKIP_DIRS = {'tools', 'docs', 'refs', 'tests', 'handover', '.git', 'node_modules', 'video', 'audio'}
 files = []
 for d, dirs, fs in os.walk(ROOT):
     rel = os.path.relpath(d, ROOT)
