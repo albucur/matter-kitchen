@@ -1,9 +1,14 @@
 # Matter Kitchen · STATUS
 
-Updated: Dec 13, 2026, about 1:50 PM ET · Stage: **v1.1 (Chapter I, one-screen story pager, tab icons, navy dark mode, redrawn p52 / p53) built and verified on the box; packed in the store; not yet published**
+Updated: Dec 13, 2026, about 2:00 PM ET · Stage: **v1.1 published on `main` (`dc3a05d49df0b33713df684e91a9ea7bf1be1104`). GitHub Pages is live.**
+
+## Publish
+- v1.1 is on `main`: `dc3a05d49df0b33713df684e91a9ea7bf1be1104`.
+- Safety backup of the previous `main`: `backup/main-22bb51698e8ed5a8e2c0b2d739c94aee44c4fffd` (`22bb51698e8ed5a8e2c0b2d739c94aee44c4fffd`).
+- Live check (Dec 13, 2026, 18:59:06 UTC): https://albucur.github.io/matter-kitchen/sw.js returned HTTP 200 and contains `mk-v1.1` (`const CACHE = 'mk-v1.1'`). https://albucur.github.io/matter-kitchen/index.html returned HTTP 200 and contains `build v1.1`. Two checks in the prior 30 seconds were still HTTP 200 on the previous build.
 
 ## ★ ALEX: OPEN QUESTIONS / WAITING ON YOU
-1. Publish: v1.1 is ready (it supersedes v1; publish v1.1, not v1). Say "publish" and the parent runs the publish job (backup branch, SHA check, replace main, live checks).
+1. Publish: done. v1.1 is on `main` (`dc3a05d49df0b33713df684e91a9ea7bf1be1104`). Safety backup: `backup/main-22bb51698e8ed5a8e2c0b2d739c94aee44c4fffd`. Live: sw.js HTTP 200 with `mk-v1.1`; index.html HTTP 200 with `build v1.1`.
 2. Professor and Demo passcodes were not provided, so both hashes in assets/js/admin.js are empty and both modes stay locked (SHOW ANSWERS + PLUG THEM IN is Professor/Demo only). To enable: set MK_ADMIN_PASSWORD and MK_DEMO_PASSCODE as environment values, then run bash -lc 'tools/set_passcodes.sh' (writes SHA-256 hashes only).
 3. Art notes for a later pass (accepted for v1): p19, p41, and the RIVALRY FILE thumbnail a2, where two of the three chemists look alike.
 4. All judgment calls inside your approved defaults are in docs/plans/V1-DECISION-LOG.md (for example: CASS ASKS opens only after all five files; I.2's MATERIAL UNLOCKED card stays sealed until the chapter is done, as the script words it).
@@ -44,5 +49,5 @@ Updated: Dec 13, 2026, about 1:50 PM ET · Stage: **v1.1 (Chapter I, one-screen 
 - M1B working checkpoint: backups/matter-kitchen/m1b/m1b-checkpoint-1.tar.gz. M1A checkpoint: backups/matter-kitchen/m1a/. Art: backups/matter-kitchen/art/m1-ch1/.
 
 ## Next
-1. Owner iPad preview of v1.1 and "publish" (parent runs the CloudAgent publish job; also push the staging-branch art backup, PATCH 8).
+1. Owner iPad preview of published v1.1 at https://albucur.github.io/matter-kitchen/. The staging-branch art backup (PATCH 8) was still open before this publish.
 2. Milestone 2: Chapter II "The Outer Shell" script and checkride plan for approval.
