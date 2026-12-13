@@ -1,0 +1,163 @@
+/* Matter Kitchen · Chapter I lesson library: tabs, story, BATCH NOTES, toy and Batch Test widgets, completion.
+   Load order on a lesson page: store, admin, KaTeX + math, deck-data, deck, decktab, icons, chapters, prof-answers,
+   inline MK_LESSON, ch1lib, ch1-keys, story, toys, field, then MKCH.init(). */
+(function () {
+  var L = window.MK_LESSON || { ch: 1, f: 1 }, CH = L.ch, F = 'f' + L.f, KEY = 'ch' + CH + 'f' + L.f;
+  var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+  var WHO = { n: 'CONSOLE', a: 'AVRAM', v: 'CASS', f: 'MO', g: 'ANTOINE' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function round(x, d) { var p = Math.pow(10, d == null ? 2 : d); return Math.round(x * p) / p; }
+  function fmt(x, d) { return Number(x).toLocaleString('en-US', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  function within(x, want, tol) { return isFinite(x) && (want === 0 ? Math.abs(x) <= tol : Math.abs(x - want) <= Math.abs(want) * tol + 1e-9); }
+  function num(v) { var s = String(v == null ? '' : v).trim().replace(/,/g, '').replace(/\s*[x×]\s*10\s*\^\s*/i, 'e').replace(/−/g, '-'); return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? parseFloat(s) : NaN; }
+
+  /* ---------- widgets ---------- */
+  // Slider with fine ± steppers. o = {label, min, max, step, value, unit, digits, onInput}
+  function slider(o) {
+    var w = el('div', 'mk-ctl mk-slider'), id = 'c' + Math.random().toString(36).slice(2, 8);
+    w.innerHTML = '<label for="' + id + '">' + esc(o.label) + '</label><div class="mk-ctl-row"><button type="button" class="mk-step" aria-label="Less">−</button>' +
+      '<input id="' + id + '" type="range" min="' + o.min + '" max="' + o.max + '" step="' + o.step + '" value="' + o.value + '"><button type="button" class="mk-step" aria-label="More">+</button><output class="mk-ctl-val"></output></div>';
+    var inp = w.querySelector('input'), out = w.querySelector('output');
+    function paint() { out.textContent = fmt(+inp.value, o.digits == null ? 2 : o.digits) + (o.unit ? ' ' + o.unit : ''); }
+    function fire() { paint(); if (o.onInput) o.onInput(+inp.value); }
+    inp.addEventListener('input', fire); inp.addEventListener('change', fire);
+    var b = w.querySelectorAll('.mk-step');
+    b[0].onclick = function () { inp.value = Math.max(o.min, round(+inp.value - o.step, 6)); fire(); };
+    b[1].onclick = function () { inp.value = Math.min(o.max, round(+inp.value + o.step, 6)); fire(); };
+    paint();
+    w.get = function () { return +inp.value; };
+    w.set = function (v) { inp.value = v; fire(); };
+    w.input = inp;
+    return w;
+  }
+  // Numeric entry with ± stepper and optional unit picker. o = {label, step, value, unit | units, digits}
+  function entry(o) {
+    var w = el('div', 'mk-ctl mk-entry'), id = 'e' + Math.random().toString(36).slice(2, 8);
+    w.innerHTML = '<label for="' + id + '">' + esc(o.label) + '</label><div class="mk-ctl-row"><button type="button" class="mk-step" aria-label="Less">−</button>' +
+      '<input id="' + id + '" type="text" inputmode="decimal" autocomplete="off" value="' + (o.value == null ? '' : o.value) + '"><button type="button" class="mk-step" aria-label="More">+</button>' +
+      (o.units ? '<select aria-label="Unit"><option value="">unit…</option>' + o.units.map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('') + '</select>' : (o.unit ? '<span class="mk-unit-fixed">' + esc(o.unit) + '</span>' : '')) + '</div>';
+    var inp = w.querySelector('input'), sel = w.querySelector('select'), st = o.step || 0.01, d = o.digits == null ? 2 : o.digits;
+    var b = w.querySelectorAll('.mk-step');
+    function bump(k) { var v = num(inp.value); if (!isFinite(v)) v = 0; inp.value = fmt(v + k * st, d).replace(/,/g, ''); inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    b[0].onclick = function () { bump(-1); }; b[1].onclick = function () { bump(1); };
+    w.get = function () { return num(inp.value); };
+    w.unit = function () { return sel ? sel.value : (o.unit || ''); };
+    w.set = function (v, u) { inp.value = v; if (sel && u != null) sel.value = u; inp.dispatchEvent(new Event('input', { bubbles: true })); if (sel) sel.dispatchEvent(new Event('change', { bubbles: true })); };
+    w.input = inp; w.select = sel;
+    return w;
+  }
+  function toggle(o) { // o = {label, on, onChange, cls}
+    var b = el('button', 'mk-toggle' + (o.cls ? ' ' + o.cls : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(!!o.on));
+    b.innerHTML = '<span class="mk-toggle-dot" aria-hidden="true"></span><span>' + esc(o.label) + '</span>';
+    b.onclick = function () { var v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); if (o.onChange) o.onChange(v); };
+    b.get = function () { return b.getAttribute('aria-pressed') === 'true'; };
+    b.set = function (v) { if (b.get() !== !!v) b.click(); };
+    return b;
+  }
+  function button(label, cls, fn) { var b = el('button', 'mk-btn ' + (cls || '')); b.type = 'button'; b.innerHTML = label; if (fn) b.onclick = fn; return b; }
+  function seg(o) { // segmented chooser (not a quiz): o = {label, items:[[id,label]], value, onChange}
+    var w = el('div', 'mk-ctl'); w.innerHTML = '<span class="mk-ctl-lab">' + esc(o.label) + '</span><div class="mk-chooser" role="group" aria-label="' + esc(o.label) + '"></div>';
+    var box = w.querySelector('.mk-chooser'), cur = o.value;
+    o.items.forEach(function (it) { var b = el('button', 'mk-chip'); b.type = 'button'; b.setAttribute('data-id', it[0]); b.innerHTML = it[1]; b.onclick = function () { set(it[0]); }; box.appendChild(b); });
+    function paint() { box.querySelectorAll('.mk-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-id') === cur)); }); }
+    function set(v) { cur = v; paint(); if (o.onChange) o.onChange(v); }
+    paint(); w.get = function () { return cur; }; w.set = set; return w;
+  }
+
+  /* ---------- mission board ---------- */
+  function missions(host, list, onPick) {
+    var w = el('div', 'mk-missions'), active = null, done = {};
+    w.innerHTML = '<h3>MISSIONS</h3><ol class="mk-mlist"></ol>';
+    var ol = w.querySelector('ol');
+    list.forEach(function (m) {
+      var li = el('li', 'mk-mission' + (m.bonus ? ' mk-bonus' : '')); li.setAttribute('data-m', m.id);
+      li.innerHTML = '<button type="button" class="mk-mbtn"><span class="mk-mcheck" aria-hidden="true"></span><span><b>' + esc(m.label) + (m.bonus ? ' · ' + esc(MK.OVERCLOCK) + ' · BONUS' : '') + '</b><span class="mk-mtext">' + m.text + '</span></span></button>';
+      li.querySelector('button').onclick = function () { pick(m.id); };
+      ol.appendChild(li);
+    });
+    function pick(id) { active = id; ol.querySelectorAll('.mk-mission').forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-m') === id); }); if (onPick) onPick(id); try { window.dispatchEvent(new Event('mk:qz')); } catch (e) {} }
+    host.appendChild(w);
+    return {
+      el: w, pick: pick, active: function () { return active; },
+      done: function (id) { done[id] = 1; var li = ol.querySelector('[data-m="' + id + '"]'); if (li) li.classList.add('done'); },
+      isDone: function (id) { return !!done[id]; },
+      allCore: function () { return list.filter(function (m) { return !m.bonus; }).every(function (m) { return done[m.id]; }); },
+      next: function () { for (var i = 0; i < list.length; i++) if (!done[list[i].id] && !list[i].bonus) return list[i].id; return null; }
+    };
+  }
+  function say(host, who, text, kind) { host.innerHTML = '<p class="mk-say mk-say-' + (kind || 'n') + '"><span class="who who-' + who + '">' + (WHO[who] || '') + '</span>' + text + '</p>'; if (window.MKMath) MKMath.render(host); }
+  function starRow(n) { return '<span class="mk-stars" aria-label="' + n + ' of 3 stars">' + '★★★'.slice(0, n) + '<span class="mk-dim">' + '★★★'.slice(n) + '</span></span>'; }
+
+  /* ---------- completion ---------- */
+  function lessonCards() { return (window.MK_DECK_CARDS || []).filter(function (c) { return c.ch === CH && c.sub === L.f; }).map(function (c) { return c.id; }); }
+  function win(stars) {
+    stars = Math.max(1, Math.min(3, stars | 0));
+    var was = MK.realSubDone(CH, F);
+    MK.best(CH, 'toy', F, stars); MK.markDone(CH, F);
+    var box = $('#toy-result');
+    if (box) { box.hidden = false; box.innerHTML = '<div class="mk-win"><h3>TOY CLEARED ' + starRow(stars) + '</h3><p>' + (MK.readOnly() ? 'Read-only mode: nothing was saved.' : (was ? 'Best stars updated.' : 'File ' + ROMAN[CH] + '.' + L.f + ' is done. Its RECIPE CODE cards just decrypted.')) + '</p><p class="mk-small">The Batch Test is optional, but you need it for the third star on this lesson.</p></div>'; }
+    paintUnlock();
+    if (!was && !MK.readOnly() && window.MKDeck) MKDeck.fileIt(lessonCards());
+    try { window.dispatchEvent(new CustomEvent('mk:toywin', { detail: { stars: stars } })); } catch (e) {}
+  }
+  function field(stars) {
+    stars = Math.max(1, Math.min(3, stars | 0)); MK.best(CH, 'ft', F, stars);
+    try { window.dispatchEvent(new CustomEvent('mk:fieldwin', { detail: { stars: stars } })); } catch (e) {}
+    return stars;
+  }
+  function expert() { MK.setExpert(CH, F); }
+
+  /* ---------- story ---------- */
+  function renderStory() {
+    var host = $('#story-root'), S = window.MK_STORY || []; if (!host) return;
+    var meta = window.MK_LESSON_META || {};
+    host.innerHTML = (meta.crisis ? '<div class="mk-crisis"><span class="mk-kind">CRISIS</span><p>' + esc(meta.crisis) + '</p></div>' : '') +
+      '<div class="mk-panels">' + S.map(function (p, i) {
+        return '<figure class="mk-panel' + (p.hist ? ' mk-hist' : '') + '" id="panel-' + (i + 1) + '"><img src="' + p.img + '" alt="' + esc(p.alt) + '" width="576" height="432" loading="' + (i < 2 ? 'eager' : 'lazy') + '">' +
+          '<figcaption class="mk-cap">' + p.lines.map(function (l) { return '<p>' + (WHO[l[0]] ? '<span class="who who-' + l[0] + '">' + WHO[l[0]] + '</span>' : '') + esc(l[1]) + '</p>'; }).join('') + '</figcaption></figure>';
+      }).join('') + '</div><div class="mk-row mk-next"><a class="mk-btn mk-btn-hot" href="#toy">TO THE TOY →</a></div>';
+  }
+  /* ---------- BATCH NOTES ---------- */
+  var TAGS = ['NEW FEATURE', 'HARDWARE', 'THE NUMBERS', 'DEPRECATED', 'ROLLED BACK', 'WONTFIX', 'KEPT / FIX', 'SIDE EFFECT', 'LEDGER', 'NEXT'];
+  function renderNotes() {
+    var host = $('#log-root'), N = window.MK_NOTES; if (!host || !N) return;
+    host.innerHTML = '<div class="mk-notes">' + N.lines.map(function (l) {
+      if (l.v) return '<h3 class="mk-ver">' + esc(l.v) + '</h3>';
+      return '<p class="mk-note">' + (l.tag ? '<span class="mk-tag mk-tag-' + l.tag.toLowerCase().replace(/[^a-z]+/g, '') + '">' + esc(l.tag) + '</span>' : '') + esc(l.t) + '</p>';
+    }).join('') + '</div><div id="unlock-card"></div>';
+    paintUnlock();
+  }
+  function paintUnlock() {
+    var host = $('#unlock-card'), N = window.MK_NOTES; if (!host || !N || !N.unlock) return;
+    var u = N.unlock, open = u.chapter ? MK.chapterDone(CH) || (window.MKAdmin && MKAdmin.unlockAll()) : MK.subDone(CH, F);
+    host.innerHTML = '<div class="mk-unlock' + (open ? ' on' : '') + '"><span class="mk-kind">MATERIAL UNLOCKED' + (u.progress ? ' · ' + esc(u.progress) : '') + '</span><h3>' + esc(u.title) + '</h3><p>' + esc(open ? u.online : u.offline) + '</p></div>';
+  }
+
+  /* ---------- tabs ---------- */
+  function initTabs() {
+    var tabs = document.querySelectorAll('.mk-tabs [data-tab]');
+    function show() {
+      var t = (location.hash || '#story').slice(1).split('/')[0]; if (!document.querySelector('[data-panel="' + t + '"]')) t = 'story';
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === t)); });
+      document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; });
+      try { window.dispatchEvent(new Event('mk:qz')); } catch (e) {}
+    }
+    tabs.forEach(function (b) { b.onclick = function () { if (('#' + b.getAttribute('data-tab')) === location.hash) show(); else location.hash = b.getAttribute('data-tab'); window.scrollTo(0, 0); }; });
+    window.addEventListener('hashchange', show); show();
+  }
+  function init() {
+    MKDeckTab.mount({ ch: CH, sub: L.f });
+    initTabs();
+    renderStory(); renderNotes();
+    MKAdmin.mountReturns({ href: '../index.html', label: 'Chapter ' + ROMAN[CH] });
+    // remember tab + scroll when leaving for the vault or the STOREROOM; restore on return
+    window.addEventListener('pagehide', function () { MKAdmin.saveReturn(KEY, { tab: (location.hash || '#story').slice(1), y: window.scrollY }); });
+    var ret = MKAdmin.takeReturn(KEY); if (ret && ret.y) setTimeout(function () { window.scrollTo(0, ret.y); }, 60);
+    if (window.MKMath) MKMath.render(document.querySelector('main'));
+    window.addEventListener('mk:restore', paintUnlock);
+  }
+  window.MKCH = { ch: CH, f: L.f, F: F, key: KEY, init: init, win: win, field: field, expert: expert, slider: slider, entry: entry, toggle: toggle, button: button, seg: seg,
+    missions: missions, say: say, starRow: starRow, esc: esc, el: el, fmt: fmt, round: round, within: within, num: num, $: $, paintUnlock: paintUnlock };
+})();

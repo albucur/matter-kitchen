@@ -1,0 +1,1 @@
+KaTeX 0.16.22 (npm katex@0.16.22), dist files only. MIT licence in LICENSE.

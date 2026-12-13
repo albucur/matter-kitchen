@@ -1,0 +1,12 @@
+forbidden bonus phrasing                       0
+owner name Gerry in UI                         0
+brand names                                    0
+$$ display delimiters                          0
+CDN / off-site src or href                     0
+CDN hosts anywhere                             0
+raw Markdown leaks in UI (**bold**, ## head)   0
+secret-looking tokens                          0
+password / token assignments                   0
+Professor and Demo hashes empty (locked)       yes
+plaintext passcode comparison                  skipped (no passcodes in env)
+files scanned: 56 shipped (65 total incl. vendor and docs)

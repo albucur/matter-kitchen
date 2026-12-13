@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matter Kitchen · engine fixture (dev only, not shipped)</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/ride.css">
+<link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+<header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="../../index.html">Back</a><h1>ENGINE FIXTURE <span class="mk-sub">Dev-only test bench for the M1A engine (sample data, not Chapter I content)</span></h1><div class="mk-ribbon"></div></header>
+<main class="mk-wrap">
+  <nav class="mk-tabs" role="tablist"><button data-tab="story" role="tab">STORY</button><button data-tab="toy" role="tab">TOY</button><button data-tab="field" role="tab">BATCH TEST</button><button data-tab="log" role="tab">BATCH NOTES</button></nav>
+  <section data-panel="story" class="mk-tabpanel"><p>Inline math \(\rho = m / V\) and chemistry \(\ce{2H2 + O2 -> 2H2O}\); display: \[\ce{N2 + 3H2 <=> 2NH3}\]</p></section>
+  <section data-panel="toy" class="mk-tabpanel" hidden><div class="mk-card"><label>Mass (g) <input id="toy-mass" type="number" value="0"></label> <span id="toy-ok">not solved</span><span id="fnhost"></span></div></section>
+  <section data-panel="field" class="mk-tabpanel" hidden><p>Batch Test placeholder.</p></section>
+  <section data-panel="log" class="mk-tabpanel" hidden><p>BATCH NOTES placeholder.</p></section>
+  <h2>CASS ASKS fixture</h2>
+  <div id="ride"></div>
+</main>
+<div class="mk-build">build v1</div>
+<script src="../../assets/js/store.js"></script>
+<script src="../../assets/js/admin.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script>
+window.MK_DECK_CARDS = [
+  { id: 'fx-moles', ch: 1, sub: 1, kind: 'law', title: 'Moles from mass', plain: 'Divide a mass by the molar mass to count particles in moles.', eq: 'n = \\frac{m}{M}', same: true, sym: [['n', 'amount of substance', 'mol'], ['m', 'mass', 'g'], ['M', 'molar mass', 'g/mol']], who: 'Fixture', limits: 'Pure substances only.', stack: 'Build the Suit: mass', filed: 'Filed. Count by weighing.' },
+  { id: 'fx-ph', ch: 1, sub: 1, kind: 'tool', title: 'pH scale', plain: 'Each pH step is ten times the acid.', eq: '\\mathrm{pH} = -\\log_{10}[\\ce{H+}]', lite: '\\text{pH} = \\text{how many tenths of tenths of acid}', sym: [['\\mathrm{pH}', 'acidity number', 'none'], ['[\\ce{H+}]', 'hydrogen-ion concentration', 'mol/L']] },
+  { id: 'fx-phlog', ch: 1, sub: 2, kind: 'deprecated', title: 'Phlogiston', plain: 'Burning things lose phlogiston. Rolled back by a scale.', eq: '\\ce{metal -> calx + phlogiston}', same: true, sym: [] },
+  { id: 'fx-dipole', ch: 1, sub: 2, kind: 'principle', title: 'Bond dipole', plain: 'A polar bond has a direction: from the positive end to the negative end.', eq: '\\vec{\\mu} = q\\,\\vec{d}', sym: [['\\vec{\\mu}', 'dipole moment', 'D'], ['q', 'partial charge', 'C'], ['\\vec{d}', 'separation', 'm']], dir: true },
+  { id: 'fx-speed', ch: 1, sub: 3, kind: 'law', title: 'Molecular speed', plain: 'Hotter or lighter molecules move faster.', eq: 'v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}', sym: [['v_{\\text{rms}}', 'typical speed', 'm/s'], ['R', 'gas constant', 'J/(mol·K)'], ['T', 'temperature', 'K'], ['M', 'molar mass', 'kg/mol']], deep: '\\frac{dm}{dt} = 0' }
+];
+window.MK_RIDE = { ch: 1, title: 'Fixture', items: [
+  { id: 'x1', tier: 1, fmt: 'tools', heavy: 1, heavyNote: 'fixture flag (never shown)', gen: function (R) { return { m: R.range(9, 90, 9) }; }, text: 'Mo weighs {m} g of water \\(\\ce{H2O}\\) (\\(M = 18.0\\) g/mol).', ask: 'How many moles is that?', unit: 'mol', units: ['mol', 'g', 'L'], ans: function (v) { return v.m / 18.0; }, cards: ['fx-moles'], toolsExtra: ['fx-ph'], sol: '\\(n = m/M = {m}/18.0\\)', hint: 'Divide by the molar mass.' },
+  { id: 'x2', tier: 1, fmt: 'commit', predict: { q: 'Which jar holds more molecules: 18 g of water or 18 g of sugar?', opts: ['Water', 'Sugar', 'Same'], ans: 0 }, sim: { bars: [['water (mol)', 1.0], ['sugar (mol)', 0.0526]] }, text: 'Two jars on the bench.', unit: 'mol', units: ['mol', 'g'], ans: function () { return 1.0; }, sol: '18 g / 18 g/mol = 1.0 mol' },
+  { id: 'x3', tier: 1, fmt: 'bug', text: 'Mo balanced a ledger.', lines: ['Wood + oxygen in: 354 g', 'Smoke and water out: 300 g', 'So 54 g vanished'], bugLine: 2, why: [{ t: 'Mass cannot vanish; he missed a product', ok: true }, { t: 'Oxygen weighs nothing', ok: false }], sol: 'Weigh the smoke too.' },
+  { id: 'x4', tier: 1, fmt: 'plan', text: 'Get fresh water from seawater.', steps: ['Boil the seawater', 'Condense the steam on a cold rock', 'Collect the drips'], decoys: ['Add more salt'], sol: 'Boil, condense, collect.' },
+  { id: 'x5', tier: 1, fmt: 'mc', text: 'Why does rusted iron weigh more?', opts: [{ t: 'Oxygen from the air joined it', trap: 0 }, { t: 'Rain soaked in', trap: 1 }, { t: 'Iron is heavy', trap: 2 }, { t: 'All metals gain weight when cold', trap: 3 }, { t: 'Rust is magic dust', trap: 4 }], follow: { q: 'Which assumption makes that true?', opts: [{ t: 'Nothing else left or entered', ok: true }, { t: 'The scale is broken', ok: false }] } },
+  { id: 'x6', tier: 1, fmt: 'argue', claim: 'Mass is always conserved. No exceptions.', stances: [{ k: 'defend', t: 'Yes, in every kitchen reaction.', score: 0.5 }, { k: 'split', t: 'In chemistry to the gram; nuclear reactions convert a sliver to energy.', score: 1 }, { k: 'goofy', t: 'Unless the cat eats it.', score: 0 }], push: { defend: 'Every reaction? Even a reactor?', split: 'So which is it?', goofy: 'No.' } }
+] };
+</script>
+<script src="../../assets/js/chapters.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/deck.js"></script>
+<script src="../../assets/js/decktab.js"></script>
+<script src="../../assets/js/prof-answers.js"></script>
+<script src="../../assets/js/ride-config.js"></script>
+<script src="../../assets/js/ride-splash.js"></script>
+<script src="../../assets/js/ride.js"></script>
+<script>
+(function () {
+  MKAdmin.mountReturns();
+  MKDeckTab.mount({ ch: 1, sub: 1 });
+  MK_QZ.push({ id: 'fixture-toy', tab: 'toy', title: 'FIXTURE TOY', missions: [{ id: 'm1', label: 'M1 · weigh it', steps: ['Set mass to 162 g'], set: [{ sel: '#toy-mass', value: '162' }] }] });
+  document.getElementById('toy-mass').addEventListener('change', function () { document.getElementById('toy-ok').textContent = this.value === '162' ? 'solved' : 'not solved'; });
+  MKDeck.fnButton(document.getElementById('fnhost'), ['ratio', 'log']);
+  var tabs = document.querySelectorAll('.mk-tabs [data-tab]');
+  function show() { var t = (location.hash || '#story').slice(1); tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === t)); }); document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; }); }
+  tabs.forEach(function (b) { b.onclick = function () { location.hash = b.getAttribute('data-tab'); }; });
+  window.addEventListener('hashchange', show); show();
+  MKMath.render(document.querySelector('main'));
+  MKRide.mount(document.getElementById('ride'));
+})();
+</script>
+</body>
+</html>

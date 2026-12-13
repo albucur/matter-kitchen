@@ -1,0 +1,17 @@
+# Matter Kitchen · PATCH LIST
+
+Numbered open fixes and requests. Remind the owner when a patch pass comes up.
+
+| # | Item | Source | State |
+|---|---|---|---|
+| 1 | Verify "(check)" facts before captioning: Marie-Anne Paulze Lavoisier studying under Jacques-Louis David; Lothar Meyer's words on Cannizzaro's pamphlet | Ch I script | Closed in v1: teacher not named, Meyer paraphrased (decision log D7.1). Reopen only to add a verified quote |
+| 2 | Fold tools/math/ch1_check.py into tests/verify_answers.py with tests/constants.json | M1 | Done in v1 (359 checks) |
+| 3 | Write the full Chapter I CASS ASKS item bank (30 items) with 200-seed sanity | M1 | Done in v1 |
+| 4 | Pin and vendor a KaTeX version (with mhchem) and record it in HANDOVER.md | M1 engine | Done: KaTeX 0.16.22 + mhchem |
+| 5 | Owner name in docs | M1 Phase 1 | Closed: Alex Bucur, headings ★ ALEX |
+| 6 | Professor and Demo passcodes not provided: both modes locked until MK_ADMIN_PASSWORD / MK_DEMO_PASSCODE are set and tools/set_passcodes.sh is run in a fresh shell | M1 | Open, waiting on ★ ALEX |
+| 7 | Art flaws p19 (Cass on a plain background) and p41 (examiner glasses outside CASS ASKS) | M1A art | Accepted for v1; reroll in a later art pass if wanted |
+| 8 | Second art backup on a non-main staging branch (the box cannot push) | M1A | Open: do it in the publish run |
+| 9 | Word review sheet for Chapter I (optional) | M1B | Not done; archive and QA took priority |
+| 10 | Cold-case CLOSED IN buttons point to the hub until Chapters IV and V exist; repoint them when those chapters ship | M1B | Open (later chapters) |
+| 11 | iPad hands-on checks (see STATUS.md) | M1B | Open, waiting on ★ ALEX after publish |

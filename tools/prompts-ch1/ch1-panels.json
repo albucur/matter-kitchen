@@ -1,0 +1,394 @@
+{
+ "panels": [
+  {
+   "id": "I.1-1",
+   "lines": "n: SYNTHESIZER STATUS: ONLINE. INGREDIENTS: ROCK, AIR, SEAWATER. MOOD: OPTIMISTIC. \u00b7 v: The rain tank split overnight. We have one pot, one fire and six hours of daylight. \u00b7 a: So... salty soup for dinner.",
+   "prompt": "LAB: dawn at Saltmarsh Landing workshop, a cracked wooden rain tank leaking onto rocks, Avram and Cass looking at it, the brass lab bench and sea behind.",
+   "file": "p1"
+  },
+  {
+   "id": "I.1-2",
+   "lines": "v: The Synthesizer won't make a single drop until its ledger balances. Mass in must equal mass out. \u00b7 a: Easy. Wood burns, wood gets lighter, mass goes away. \u00b7 v: Goes where?",
+   "prompt": "LAB: Cass taps a brass balance on the bench while Avram holds a charred driftwood log; a campfire glows outside the window.",
+   "file": "p2"
+  },
+  {
+   "id": "I.1-3",
+   "lines": "f: I weighed the iron hook we left in the rain. It got HEAVIER. \u00b7 f: I think the rain is... very heavy? \u00b7 v: Mo. The rain left. The rust stayed.",
+   "prompt": "LAB: Mo Larr in his oversized lab coat proudly holding up a rusty iron hook on the balance pan, sticky notes on his sleeve, Cass deadpan.",
+   "file": "p3"
+  },
+  {
+   "id": "I.1-4",
+   "lines": "n: ARCHIVE: PARIS, 1772. \u00b7 Antoine Lavoisier burns phosphorus and sulfur and finds they gain weight. The reigning theory, phlogiston, says burning things should lose something.",
+   "prompt": "HIST: 1770s Paris laboratory, an elegant French chemist in a dark coat watches a small flame under a glass bell jar on a precision balance, warm candlelight, faint holographic edge. NO modern people, NO teenagers.",
+   "file": "p4"
+  },
+  {
+   "id": "I.1-5",
+   "lines": "n: THE FIX: SEAL THE JAR. \u00b7 1774: he heats tin inside a sealed glass vessel. Before opening it, the total weight has not changed by a grain. When he opens it, air rushes in, and only then does it weigh more.",
+   "prompt": "HIST: a sealed glass retort with grey tin powder heated over a small furnace, the chemist reading a balance beam closely, notebook open. NO modern people, NO teenagers.",
+   "file": "p5"
+  },
+  {
+   "id": "I.1-6",
+   "lines": "n: CO-AUTHOR DETECTED. \u00b7 Marie-Anne Paulze Lavoisier ran the lab notebooks, translated the English papers he could not read and later engraved the plates of his 1789 textbook.",
+   "prompt": "HIST: a young 18th-century French woman in a period dress at a drafting table engraving a detailed drawing of laboratory glassware, warm window light. NO modern people, NO teenagers.",
+   "file": "p6"
+  },
+  {
+   "id": "I.1-7",
+   "lines": "n: ARCHIVE: 1774. \u00b7 Joseph Priestley heats red mercury calx and collects a gas that makes a flame blaze. He calls it \"dephlogisticated air\". Lavoisier hears about it and names it oxygen.",
+   "prompt": "HIST: an English clergyman-scientist in a modest 1770s study focusing sunlight through a large lens onto a small dish under glass, a candle burning brightly nearby. NO modern people, NO teenagers.",
+   "file": "p7"
+  },
+  {
+   "id": "I.1-8",
+   "lines": "a: So burning isn't stuff leaving. It's air joining. \u00b7 a: Like a shot on goal. The puck didn't vanish because the goalie can't find it. Check behind the net. \u00b7 v: Correct. Annoyingly well put.",
+   "prompt": "LAB: Avram gestures at the balance with a hockey-player stance, imagining a puck tucked behind a net (shown as a small glowing inset sketch, no text), Cass with arms folded.",
+   "file": "p8"
+  },
+  {
+   "id": "I.1-9",
+   "lines": "v: Your log becomes carbon dioxide and water vapour. Weigh the smoke too and nothing is missing. \u00b7 n: LEDGER: 162 g WOOD + 192 g OXYGEN = 264 g CO\u2082 + 90 g WATER. BALANCED.",
+   "prompt": "LAB: glowing ball-and-cloud molecules (carbon dioxide, water) drifting up from a small fire into a glass dome over the bench, Avram and Cass watching.",
+   "file": "p9"
+  },
+  {
+   "id": "I.1-10",
+   "lines": "n: ARCHIVE: 8 MAY 1794. \u00b7 Lavoisier was a tax collector for the old regime. The Revolution executed him that spring. His wife kept the notebooks, and the science survived him.",
+   "prompt": "HIST: an empty laboratory at dusk, the balance and glassware covered with a cloth, a single bound notebook on the bench, quiet and calm. NO modern people, NO teenagers.",
+   "file": "p10"
+  },
+  {
+   "id": "I.1-11",
+   "lines": "n: LAW FILED: CONSERVATION OF MASS. \u00b7 v: First rule of this kitchen. Every gram is accounted for. \u00b7 a: Every gram. Got it. Cass is the referee and the scale is the replay booth.",
+   "prompt": "LAB: Cass lays a sealed glass jar on the brass balance with a satisfied look, Avram leaning on the bench grinning, sea light.",
+   "file": "p11"
+  },
+  {
+   "id": "I.2-1",
+   "lines": "n: WATER RESERVE: 0 L. SEAWATER RESERVE: ONE OCEAN. \u00b7 a: The ocean is right there. \u00b7 v: And it is 3.5 % salt. Drink it and you lose water getting rid of the salt.",
+   "prompt": "LAB: Avram standing on wet rocks holding a bucket of seawater, Cass behind him with a tablet, bright sea daylight, workshop in the background.",
+   "file": "p12"
+  },
+  {
+   "id": "I.2-2",
+   "lines": "v: Seawater is not a compound. It's a crowd. Water, salt and a dozen other ions, all mixed, no fixed recipe. \u00b7 a: So the crowd can be split up. Like clearing the ice between periods.",
+   "prompt": "LAB: glowing ball-and-cloud water molecules and salt ions swirling together in a glass beaker on the brass bench, Avram peering at it.",
+   "file": "p13"
+  },
+  {
+   "id": "I.2-3",
+   "lines": "f: I'll filter it! \u00b7 f: ...It's still salty. \u00b7 v: The salt is dissolved, Mo. It goes through any filter you own. The particles are smaller than the holes.",
+   "prompt": "LAB: Mo Larr pouring seawater through a cloth filter into a jar, then tasting a drop and grimacing comically, sticky notes everywhere.",
+   "file": "p14"
+  },
+  {
+   "id": "I.2-4",
+   "lines": "v: Use what's different about them. Water boils at 100 \u00b0C. Salt boils at 1,465 \u00b0C. \u00b7 a: So boil the water off, catch the steam on something cold, and the salt stays behind.",
+   "prompt": "LAB: the copper pot over the fire with steam rising to a cold flat rock slab that drips into a glass jar, Avram pointing at the drips.",
+   "file": "p15"
+  },
+  {
+   "id": "I.2-5",
+   "lines": "n: ARCHIVE: PARIS, 1768. \u00b7 Everyone \"knew\" boiling water slowly turns into earth: a gritty sediment always appears. Lavoisier boils rain water in a sealed glass vessel for 101 days.",
+   "prompt": "HIST: a sealed teardrop-shaped glass distilling vessel (a pelican) bubbling gently on a small furnace in an 18th-century laboratory, the chemist checking a calendar of days. NO modern people, NO teenagers.",
+   "file": "p16"
+  },
+  {
+   "id": "I.2-6",
+   "lines": "n: RESULT: \u00b7 The sediment appears. But the empty vessel has lost almost exactly the mass of the sediment. The \"earth\" is dissolved glass. Water stays water.",
+   "prompt": "HIST: the chemist weighing an empty glass vessel on a precision balance, a small dish of white grit next to it, candlelight. NO modern people, NO teenagers.",
+   "file": "p17"
+  },
+  {
+   "id": "I.2-7",
+   "lines": "n: ENERGY CHECK: 2.6 MJ PER LITRE. \u00b7 v: Heating a litre from 20 to 100 \u00b0C costs 334 kJ. Turning it to steam costs 2,257 kJ more. Most of your firewood goes into the jump. \u00b7 a: The phase change is the expensive part. Noted.",
+   "prompt": "LAB: Cass holding a glowing heat gauge next to the pot while Avram stacks driftwood, sunlight shifting toward afternoon.",
+   "file": "p18"
+  },
+  {
+   "id": "I.2-8",
+   "lines": "a: Why not just cool the brine so the salt drops out? \u00b7 v: Salt dissolves almost as well cold as hot: 36 g per 100 g of water at 20 \u00b0C, 39 at 100 \u00b0C. Cooling buys you 3 g. You have to evaporate.",
+   "prompt": "LAB: two glass beakers side by side, one steaming and one frosty, both still holding dissolved salt shown as faint glowing ions, Cass with an unimpressed look.",
+   "file": "p19"
+  },
+  {
+   "id": "I.2-9",
+   "lines": "n: CRYSTALS FORMING. \u00b7 Cubes. Every single one. \u00b7 a: Something in there is looking at me.",
+   "prompt": "LAB: close-up of a shallow evaporating pan of brilliant white cubic salt crystals in golden sunlight; in the lower-left corner one tiny cube has two dot eyes and a small smile (Cubey).",
+   "file": "p20"
+  },
+  {
+   "id": "I.2-10",
+   "lines": "v: Rink ice is made the same way you're making this water: purified first, because dissolved minerals make cloudy, softer ice. \u00b7 a: So the cleanest sheet in the league is basically a still.",
+   "prompt": "LAB: Avram and Cass at the bench, a small inset glow of a smooth clear ice surface reflected in a glass jar of distilled water, no text.",
+   "file": "p21"
+  },
+  {
+   "id": "I.2-11",
+   "lines": "n: QUOTA MET: 4.0 L WATER. 140 g SALT. \u00b7 v: One litre of seawater, 36 g of salt. Your ledger balances. \u00b7 v: ...Good.",
+   "prompt": "LAB: two glass jars on the shelf, one of clear water and one of white salt, both beginning to glow; Cass gives a small nod.",
+   "file": "p22"
+  },
+  {
+   "id": "I.3-1",
+   "lines": "n: RECIPE REQUEST: IRON SULFIDE (PIGMENT). \u00b7 f: I'll just mix lots of iron with some sulfur. \u00b7 n: RESULT: IRON SULFIDE PLUS A PILE OF UNUSED IRON. EFFICIENCY: DISAPPOINTED.",
+   "prompt": "LAB: Mo Larr pouring grey iron filings and yellow sulfur powder into a dish on the bench, a puzzled leftover heap of grey filings, warm workshop light.",
+   "file": "p23"
+  },
+  {
+   "id": "I.3-2",
+   "lines": "v: Compounds have a fixed recipe. 7 g of iron always takes exactly 4 g of sulfur. Extra iron just sits there. \u00b7 a: Like line changes. Five skaters and a goalie. Never four and a half.",
+   "prompt": "LAB: Cass holding a small brass scoop over a balance showing two neat piles (grey and yellow) side by side, Avram miming a hockey line change with his hands.",
+   "file": "p24"
+  },
+  {
+   "id": "I.3-3",
+   "lines": "n: NEVER TRY THIS. \u00b7 Heating iron and sulfur together gives off a toxic, choking gas. In this kitchen it happens on the Synthesizer screen only.",
+   "prompt": "LAB: a sealed glass Synthesizer chamber glowing safely on the bench while Avram and Cass stand back watching a gauge, calm and controlled.",
+   "file": "p25"
+  },
+  {
+   "id": "I.3-4",
+   "lines": "n: ARCHIVE: SPAIN, 1790s. \u00b7 Joseph Proust analyses copper carbonate from mines and from his own lab. Same proportions every time, whatever the source.",
+   "prompt": "HIST: a late 18th-century French chemist in a Spanish royal laboratory comparing two small piles of green mineral powder on a balance, stone arches and warm light. NO modern people, NO teenagers.",
+   "file": "p26"
+  },
+  {
+   "id": "I.3-5",
+   "lines": "n: RIVALRY FILE: PROUST VS BERTHOLLET. \u00b7 Claude Berthollet argues compounds can have any proportion. The polite debate runs for years. Proust wins: some of Berthollet's \"compounds\" were mixtures.",
+   "prompt": "HIST: two 18th-century French scientists in period coats debating courteously across a table of glassware and mineral samples, one gesturing at a balance. NO modern people, NO teenagers.",
+   "file": "p27"
+  },
+  {
+   "id": "I.3-6",
+   "lines": "n: ARCHIVE: MANCHESTER, 1803. \u00b7 John Dalton, a Quaker schoolteacher, proposes the reason: matter comes in tiny, unbreakable pieces, and every atom of one element has the same mass.",
+   "prompt": "HIST: an early 19th-century English Quaker teacher in a plain dark coat at a desk arranging small wooden balls of different sizes, a chalkboard with only drawn circles, no letters. NO modern people, NO teenagers.",
+   "file": "p28"
+  },
+  {
+   "id": "I.3-7",
+   "lines": "a: If atoms come in whole pieces, recipes have to come in whole numbers. You can't add 0.6 of an atom. \u00b7 v: That's the whole argument. One atom of iron, one of sulfur. Fixed.",
+   "prompt": "LAB: glowing ball-and-cloud models: grey iron spheres snapping one-to-one onto yellow sulfur spheres above the bench, Avram reaching in to grab one.",
+   "file": "p29"
+  },
+  {
+   "id": "I.3-8",
+   "lines": "n: BONUS: MULTIPLE PROPORTIONS. \u00b7 Carbon can take 16 g of oxygen per 12 g of carbon, or 32 g. Never 23. The jump is a whole oxygen atom.",
+   "prompt": "LAB: two glowing molecule models floating, one carbon with one oxygen, one carbon with two oxygens, Cass pointing at the gap between them.",
+   "file": "p30"
+  },
+  {
+   "id": "I.3-9",
+   "lines": "n: DALTON'S WATER: HO. \u00b7 v: He guessed water was one hydrogen, one oxygen. Wrong formula, right idea. \u00b7 f: See! Even geniuses get the count wrong! \u00b7 v: He had an excuse. You have a balance.",
+   "prompt": "LAB: Mo Larr holding up a cardboard model of a two-ball water molecule triumphantly while Cass holds the correct bent three-ball model.",
+   "file": "p31"
+  },
+  {
+   "id": "I.3-10",
+   "lines": "n: WATER: 7.94 g OXYGEN PER 1.00 g HYDROGEN. EVERY BATCH. \u00b7 a: Because every oxygen atom weighs about 16 hydrogens and water uses two hydrogens per oxygen. \u00b7 v: That's the answer. Well done.",
+   "prompt": "LAB: Avram holding a glass of clear water up to the window light, a translucent overlay of bent water molecules glowing inside it, Cass with the hint of a nod.",
+   "file": "p32"
+  },
+  {
+   "id": "I.4-1",
+   "lines": "n: RECIPE: ONE IRON ATOM PER CARBON ATOM. PLEASE SUPPLY EQUAL COUNTS. \u00b7 a: Sure. Let me just count to a few trillion trillion.",
+   "prompt": "LAB: Avram facing two big crates, one of dark iron powder and one of black charcoal, the Synthesizer console glowing at him, sea light through the window.",
+   "file": "p33"
+  },
+  {
+   "id": "I.4-2",
+   "lines": "f: Equal counts! 25 kg of each! \u00b7 n: RESULT: 4.65 CARBON ATOMS PER IRON ATOM. RECIPE: WRECKED. \u00b7 v: Equal masses are not equal counts, Mo.",
+   "prompt": "LAB: Mo Larr proudly loading equal-sized sacks onto a scale while the console shows a red warning glow and the batch fizzles with grey smoke.",
+   "file": "p34"
+  },
+  {
+   "id": "I.4-3",
+   "lines": "a: It's the puck bucket. The equipment manager doesn't count pucks. A regulation puck is 170 g, so a 17 kg bucket is 100 pucks. \u00b7 v: Exactly. Weigh, divide, done.",
+   "prompt": "LAB: Avram holding up a bucket of black hockey pucks next to the brass balance, grinning, Cass nodding slightly, no logos on the pucks.",
+   "file": "p35"
+  },
+  {
+   "id": "I.4-4",
+   "lines": "v: Atoms work the same way. Pick a pile with a fixed count. Chemists chose the number of atoms in 12 g of carbon. \u00b7 n: THAT PILE IS CALLED ONE MOLE.",
+   "prompt": "LAB: a glowing pile of carbon atoms on the balance pan resolving into ball-and-cloud spheres as the view zooms, Cass gesturing at it.",
+   "file": "p36"
+  },
+  {
+   "id": "I.4-5",
+   "lines": "n: ONE MOLE = 6.022 \u00d7 10\u00b2\u00b3 PARTICLES. \u00b7 a: That's... not a small bucket. \u00b7 v: Count a billion atoms every second and one mole takes you about 19 million years.",
+   "prompt": "LAB: Avram standing on the colony beach at dusk staring at an endless stretch of sand, a translucent overlay of countless tiny glowing spheres over the shoreline.",
+   "file": "p37"
+  },
+  {
+   "id": "I.4-6",
+   "lines": "n: ARCHIVE: VIENNA, 1865. \u00b7 Josef Loschmidt makes the first estimate of how many molecules fit in a volume of gas, from how far molecules travel between collisions.",
+   "prompt": "HIST: a 19th-century Austrian physicist with a beard, a person not an animal, at a cluttered desk with gas tubes and handwritten pages, gaslight. NO modern people, NO teenagers.",
+   "file": "p38"
+  },
+  {
+   "id": "I.4-7",
+   "lines": "n: ARCHIVE: PARIS, 1908. \u00b7 Jean Perrin tracks tiny grains jiggling in water under a microscope, counts their kicks and pins the number down (1908 to 1909). He names it Avogadro's number and wins the 1926 Nobel.",
+   "prompt": "HIST: an early 20th-century French physicist with a dark beard peering into a brass microscope, a small dish of cloudy liquid, notebook of hand-drawn zigzag paths. NO modern people, NO teenagers.",
+   "file": "p39"
+  },
+  {
+   "id": "I.4-8",
+   "lines": "n: BONUS: THE WORD \"MOLE\". \u00b7 Wilhelm Ostwald popularised it around 1900, from the German for molecule. He spent years doubting that atoms were real. Perrin's grains convinced him.",
+   "prompt": "HIST: an older German chemist with a white beard reading a letter in a study full of glassware and books, a thoughtful expression. NO modern people, NO teenagers.",
+   "file": "p40"
+  },
+  {
+   "id": "I.4-9",
+   "lines": "v: Molar mass is the bucket weight: grams per mole. Iron 55.85, carbon 12.01. \u00b7 a: So equal counts means 55.85 g of iron for every 12.01 g of carbon.",
+   "prompt": "LAB: two glowing jars on a balance, one of iron and one of charcoal, the iron jar visibly heavier, Cass with a tablet showing a spectrum (no readable text).",
+   "file": "p41"
+  },
+  {
+   "id": "I.4-10",
+   "lines": "n: BATCH ONLINE. RATIO: 1.000 TO 1.000. \u00b7 v: Counted without counting. \u00b7 a: The scale is my scorekeeper now.",
+   "prompt": "LAB: the Synthesizer chamber glowing warm gold as two streams of grey and black powder merge neatly, Avram fist-pumping, Cass holding back a smile.",
+   "file": "p42"
+  },
+  {
+   "id": "I.5-1",
+   "lines": "n: LAST QUESTION BEFORE SUNDOWN: HOW MUCH OXYGEN DID THE FIRE EAT? \u00b7 a: Gas? You can't put gas on a scale. \u00b7 v: You can. You need a sealed flask and a number for how much gas fits in it.",
+   "prompt": "LAB: late afternoon orange light in the workshop, Avram holding up an empty glass flask against the window, Cass with a brass hand pump.",
+   "file": "p43"
+  },
+  {
+   "id": "I.5-2",
+   "lines": "v: The air in an ice rink weighs about 20 tonnes. \u00b7 a: Wait. The air? \u00b7 v: 61 by 26 metres, 10 metres high, about 1.25 kg per cubic metre when it's cold. Twenty tonnes.",
+   "prompt": "LAB: Avram and Cass at the bench, a glowing holographic outline of an empty hockey rink floating above it filled with faint drifting air molecules, no text.",
+   "file": "p44"
+  },
+  {
+   "id": "I.5-3",
+   "lines": "n: ARCHIVE: OXFORD, 1662. \u00b7 Robert Boyle squeezes trapped air with mercury in a J-shaped tube. Double the pressure, half the volume.",
+   "prompt": "HIST: a 17th-century English natural philosopher with long hair in a dark coat pouring mercury into a tall J-shaped glass tube, a large air pump nearby. NO modern people, NO teenagers.",
+   "file": "p45"
+  },
+  {
+   "id": "I.5-4",
+   "lines": "n: ARCHIVE: PARIS, 1783. \u00b7 Jacques Charles flies the first hydrogen balloon. He also finds warmed gas swells in step with temperature, a law Gay-Lussac publishes in 1802.",
+   "prompt": "HIST: a silk hydrogen balloon rising over 18th-century Paris gardens, a small figure in the basket waving, crowds shown as distant small shapes only, calm sky. NO modern people, NO teenagers.",
+   "file": "p46"
+  },
+  {
+   "id": "I.5-5",
+   "lines": "n: ARCHIVE: TURIN, 1811. \u00b7 Amedeo Avogadro proposes: equal volumes of any gas, at the same temperature and pressure, hold equal numbers of particles. Almost nobody listens.",
+   "prompt": "HIST: an early 19th-century Italian scholar in a high collar writing at a desk with gas jars of equal size lined up on a shelf, soft window light. NO modern people, NO teenagers.",
+   "file": "p47"
+  },
+  {
+   "id": "I.5-6",
+   "lines": "a: Why would the particle type not matter? \u00b7 v: Because gas particles are tiny and far apart. The volume is almost all empty space. What fills it is how many there are and how hard they hit the walls.",
+   "prompt": "LAB: three identical glass globes on the bench, each with a few widely spaced glowing molecules of different sizes zipping around, Avram leaning in close.",
+   "file": "p48"
+  },
+  {
+   "id": "I.5-7",
+   "lines": "a: So pressure is particles slapping the walls. Like pucks off the boards. More pucks, faster pucks, more hits. \u00b7 v: Yes. Temperature is how fast they skate.",
+   "prompt": "LAB: a glowing glass box with bright molecules bouncing off its walls like pucks off boards, motion trails, Avram watching with a grin.",
+   "file": "p49"
+  },
+  {
+   "id": "I.5-8",
+   "lines": "f: My volleyball went soft in the cold storeroom. Someone let air out! \u00b7 v: Nobody touched it. Cold air molecules move slower and hit the inside less hard. Bring it to the fire.",
+   "prompt": "LAB: Mo Larr holding a slightly squashed plain white volleyball (no logo) in a chilly storeroom, Cass pointing toward the warm workshop.",
+   "file": "p50"
+  },
+  {
+   "id": "I.5-9",
+   "lines": "n: ARCHIVE: KARLSRUHE, 1860. \u00b7 Stanislao Cannizzaro hands out a pamphlet at the first international chemistry congress. It uses Avogadro's idea to fix the atomic masses, and water becomes H\u2082O.",
+   "prompt": "HIST: a mid-19th-century Italian chemist with a moustache handing printed pamphlets (no readable text) to bearded colleagues in a lecture hall, warm light. NO modern people, NO teenagers.",
+   "file": "p51"
+  },
+  {
+   "id": "I.5-10",
+   "lines": "v: One law ties it together: pressure times volume equals moles times R times temperature, in kelvin. \u00b7 a: Twenty-four and a half litres per mole at room temperature. Any gas.",
+   "prompt": "LAB: Cass sketching a curve with a glowing stylus in the air over the bench, Avram reading a brass pressure gauge on a sealed flask.",
+   "file": "p52"
+  },
+  {
+   "id": "I.5-11",
+   "lines": "n: OXYGEN EATEN BY TODAY'S FIRE: 2.1 kg. ACCOUNTED FOR. \u00b7 v: Every gram, including the invisible ones. \u00b7 a: Air's on the scoresheet now.",
+   "prompt": "LAB: sunset at Saltmarsh Landing, Avram and Cass on the workshop steps, the glowing jars of water and salt on the shelf behind them.",
+   "file": "p53"
+  },
+  {
+   "id": "I.5-12",
+   "lines": "n: CHAPTER I FILES: 5 OF 5. MATERIAL: CLEAN WATER AND SALT. \u00b7 v: Not bad. \u00b7 Cass allows a rare half-smile.",
+   "prompt": "LAB: Cass with a rare small half-smile, arms folded, Avram behind her looking pleased, two jars glowing on the shelf, warm sunset light.",
+   "file": "p54"
+  }
+ ],
+ "archive": [
+  {
+   "title": "Where did the phlogiston go?",
+   "type": "COLD CASE",
+   "content": "2 panels. If burning is downhill, why doesn't wood burn by itself on the shelf? Cass: \"Case open. Chapter V closes it.\" CLOSED IN Ch V \u203a link (Gibbs and activation barriers).",
+   "prompt": "LAB: a single driftwood log on a shelf beside an unlit match, a faint question-mark-shaped wisp of smoke made of glowing particles (no text).",
+   "unlock": "I.1",
+   "file": "a1"
+  },
+  {
+   "title": "Who discovered oxygen?",
+   "type": "RIVALRY FILE",
+   "content": "3 panels. Scheele makes it first (about 1771 to 1772) but publishes late (1777). Priestley publishes first (1774). Lavoisier explains it and names it. Cass's verdict stamp: ALL THREE, FOR DIFFERENT REASONS.",
+   "prompt": "HIST: three 18th-century chemists in separate warm-lit laboratories shown as a triptych, each holding glassware. NO modern people, NO teenagers.",
+   "unlock": "I.1",
+   "file": "a2"
+  },
+  {
+   "title": "The engraver in the lab",
+   "type": "HOLO-RECORD",
+   "content": "2 panels. Marie-Anne Paulze Lavoisier: studied drawing (under the painter Jacques-Louis David, check), engraved the 13 plates of the 1789 textbook, translated the phlogiston papers and annotated them with rebuttals.",
+   "prompt": "HIST: an 18th-century woman at an engraving table with copper plates and fine tools, warm window light. NO modern people, NO teenagers.",
+   "unlock": "I.1",
+   "file": "a3"
+  },
+  {
+   "title": "Just a sip of seawater?",
+   "type": "MYTH BUSTED",
+   "content": "2 panels. Claim: a castaway can stretch water by drinking some seawater. Stamp: LEGEND. Kidneys cannot make urine saltier than seawater, so every sip costs more water than it gives. STACK LINK: Keep It Alive.",
+   "prompt": "LAB: a lone glass of seawater on a rock with waves behind, a small red warning glow, no text.",
+   "unlock": "I.2",
+   "file": "a4"
+  },
+  {
+   "title": "Why does salt melt the rink steps?",
+   "type": "COLD CASE",
+   "content": "2 panels. Avram notices the arena crew salting icy steps. Salt melts ice below 0 \u00b0C, but why? Cass: \"Dissolved particles get in the way of freezing. Chapter IV, concentration.\" CLOSED IN Ch IV \u203a link (IV.3).",
+   "prompt": "LAB: icy concrete steps sprinkled with white salt crystals, small puddles forming, cold blue morning light with a warm doorway glow.",
+   "unlock": "I.2",
+   "file": "a5"
+  },
+  {
+   "title": "The colour-blind atom man",
+   "type": "FIELD NOTE",
+   "content": "2 panels. Dalton described his own colour blindness in 1794 and asked that his eyes be examined after death. A DNA test in 1995 confirmed he lacked the green-sensitive pigment.",
+   "prompt": "HIST: an elderly 19th-century Quaker gentleman holding up a red and a green ribbon side by side, puzzled, soft light. NO modern people, NO teenagers.",
+   "unlock": "I.3",
+   "file": "a6"
+  },
+  {
+   "title": "The kilogram's new anchor",
+   "type": "FIELD NOTE (BONUS)",
+   "content": "1 panel. In 2019 the SI fixed the Avogadro constant at exactly 6.02214076 \u00d7 10\u00b2\u00b3 per mole; the mole no longer depends on weighing carbon.",
+   "prompt": "LAB: a polished metal cylinder under a glass bell jar beside a glowing silicon sphere on the brass bench, no text.",
+   "unlock": "I.4",
+   "file": "a7"
+  },
+  {
+   "title": "Fifty years ignored",
+   "type": "DELETED SCENE",
+   "content": "2 panels. Avogadro's 1811 idea sits unused until Cannizzaro's 1860 pamphlet. Lothar Meyer later wrote that reading it on the way home cleared his confusion (check exact wording before captioning; paraphrase only).",
+   "prompt": "HIST: a mid-19th-century chemist reading a small pamphlet in a train carriage by window light. NO modern people, NO teenagers.",
+   "unlock": "I.5",
+   "file": "a8"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "note": "Pinned constants for Matter Kitchen answer keys (IUPAC-style standard atomic weights, rounded as used on the Element Map; CODATA exact constants).",
+ "AW": {
+  "H": "1.008",
+  "C": "12.011",
+  "N": "14.007",
+  "O": "15.999",
+  "Na": "22.990",
+  "Mg": "24.305",
+  "S": "32.06",
+  "Cl": "35.45",
+  "Fe": "55.845",
+  "Cu": "63.546",
+  "He": "4.0026"
+ },
+ "NA": "6.02214076e23",
+ "R": "8.314462618",
+ "R_L": "0.082057366",
+ "M_air_kg": "0.02896",
+ "c": "299792458",
+ "c_water": "4.18",
+ "Lv_water": "2257",
+ "atm_Pa": "101325"
+}

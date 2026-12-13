@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b8652e">
+<title>Matter Kitchen · THE KITCHEN</title>
+<link rel="stylesheet" href="assets/css/shared.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<link rel="stylesheet" href="assets/css/intro.css">
+</head>
+<body>
+<header class="mk-top">
+  <h1>THE KITCHEN <span class="mk-sub">Matter Kitchen · Saltmarsh Landing</span></h1>
+</header>
+<main class="mk-wrap">
+  <section class="mk-hero" aria-label="Colony status">
+    <div class="mk-shelf">
+      <h2>THE MATTER SYNTHESIZER</h2>
+      <p class="mk-small">One jar lights up for every MATERIAL UNLOCKED card.</p>
+      <div class="mk-jars" id="jars"></div>
+    </div>
+    <div class="mk-board">
+      <h2>COLONY STATUS</h2>
+      <div id="bars"></div>
+      <p class="mk-small" id="certs"></p>
+    </div>
+  </section>
+  <nav class="mk-shortcuts" aria-label="Shortcuts">
+    <a class="mk-btn" href="toys.html" data-icon="toy">ALL TOYS &amp; BATCH TESTS</a>
+    <a class="mk-btn" href="checkrides.html" data-icon="ride">ALL CHECKRIDES</a>
+    <a class="mk-btn" href="deck/index.html?from=hub" data-icon="deck">RECIPE CODE</a>
+    <a class="mk-btn" href="archive/index.html?from=hub" data-icon="archive">STOREROOM</a>
+    <button class="mk-btn" type="button" id="saveBtn" data-icon="save">SAVE / RESTORE</button>
+    <button class="mk-btn" type="button" id="introBtn" data-icon="play">WATCH INTRO</button>
+    <button class="mk-btn mk-btn-cool" type="button" data-demo-btn data-icon="demo">DEMO MODE</button>
+  </nav>
+  <h2>CHAPTERS</h2>
+  <div class="mk-chapters" id="tiles"></div>
+</main>
+<div class="mk-build" title="build label">build v1</div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/chapters.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/save.js"></script>
+<script src="assets/js/savepanel.js"></script>
+<script src="assets/js/intro.js"></script>
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function paint() {
+    var jars = [], tiles = '', certs = [];
+    MKCh.list.forEach(function (c) {
+      var done = MK.chapterDone(c.n);
+      (c.jars || []).forEach(function (j) { jars.push('<div class="mk-jar' + (done ? ' on' : '') + '" title="' + esc(j) + (done ? ' · online' : ' · offline') + '">' + esc(j) + '</div>'); });
+      if (MK.certified(c.n)) certs.push(c.roman);
+      var open = c.status === 'open', href = 'chapters/ch' + c.n + '/index.html';
+      var inner = '<span class="mk-tile-num">' + (c.n === 10 ? 'FINALE' : c.roman) + '</span>' + MKIcons.svg(c.icon, 28) + '<span class="mk-tile-title">' + esc(c.title) + '</span><span class="mk-small">' + esc(c.material) + '</span>' +
+        (MK.certified(c.n) ? '<span class="mk-cert">BATCH CERTIFIED</span>' : '') +
+        '<span class="mk-tile-state">' + (open ? (done ? 'MATERIAL ONLINE' : (c.built ? 'OPEN' : 'OPEN · LESSONS IN THE OVEN')) : 'COMING SOON') + '</span>';
+      tiles += open && c.built !== false ? '<a class="mk-tile open" href="' + href + '">' + inner + '</a>' : '<div class="mk-tile ' + (open ? 'open' : 'soon') + '" aria-disabled="true">' + inner + '</div>';
+    });
+    document.getElementById('jars').innerHTML = jars.join('');
+    document.getElementById('tiles').innerHTML = tiles;
+    document.getElementById('bars').innerHTML = MKZones().map(function (z) {
+      return '<div class="mk-bar"><span>' + z.label + '</span><div class="mk-bar-track" role="progressbar" aria-label="' + z.label + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + z.pct + '"><div class="mk-bar-fill' + (z.pct >= 60 ? ' good' : '') + '" style="width:' + z.pct + '%"></div></div><span>' + z.pct + '%</span></div>';
+    }).join('');
+    document.getElementById('certs').textContent = certs.length ? 'BATCH CERTIFIED: ' + certs.join(' · ') : 'No batch certified yet. Pass a Refinery checkride to stamp one.';
+  }
+  // Each zone: share of the chapters feeding it that are done (a floor of 12 % so the colony is never at zero).
+  function MKZones() {
+    return MKCh.zones.map(function (z) {
+      var feeds = MKCh.list.filter(function (c) { return c.zone.indexOf(z.id) >= 0; }), done = feeds.filter(function (c) { return MK.chapterDone(c.n); }).length;
+      return { label: z.label, pct: Math.round(12 + 88 * done / Math.max(1, feeds.length)) };
+    });
+  }
+  document.getElementById('saveBtn').onclick = function () { MKSavePanel.open(); };
+  document.getElementById('introBtn').onclick = function () { MKIntro.open(); };
+  window.addEventListener('mk:restore', paint);
+  window.addEventListener('pageshow', paint);
+  paint();
+})();
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }</script>
+</body>
+</html>

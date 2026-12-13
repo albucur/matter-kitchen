@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b8652e">
+<title>Matter Kitchen · STOREROOM record</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/shared.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+<header class="mk-top">
+  <a class="mk-btn mk-btn-sm" data-return href="index.html">Back</a>
+  <h1 id="rt">STOREROOM <span class="mk-sub" id="rs"></span></h1>
+</header>
+<main class="mk-wrap" id="rec"></main>
+<div class="mk-build">build v1</div>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="../assets/js/math.js"></script>
+<script src="records.js"></script>
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var WHO = { n: 'CONSOLE', a: 'AVRAM', v: 'CASS', f: 'MO', g: 'ANTOINE' };
+  var q = new URL(location.href).searchParams, id = q.get('id'), row = MK_RECORDS.list.filter(function (r) { return r[4] === id; })[0], rec = MK_RECORDS.recs[id];
+  // Back returns to the chapter page when the record was opened from one, otherwise to the STOREROOM list.
+  MKAdmin.mountReturns({ href: 'index.html', label: 'STOREROOM' });
+  var main = document.getElementById('rec');
+  if (!row || !rec) { main.innerHTML = '<div class="mk-card"><h2>RECORD NOT FOUND</h2><p>This record is not on the shelves yet.</p></div>'; return; }
+  var c = MKCh.get(row[0]), open = MK.subDone(row[0], 'f' + row[5]);
+  document.getElementById('rt').firstChild.textContent = rec.title + ' ';
+  document.getElementById('rs').textContent = rec.type + (rec.bonus ? ' · BONUS' : '');
+  if (!open) { main.innerHTML = '<div class="mk-card"><h2>SEALED</h2><p>Finish file ' + c.roman + '.' + row[5] + ' to open this record.</p></div>'; return; }
+  main.innerHTML = '<div class="mk-panels">' + rec.panels.map(function (p) {
+    return '<figure class="mk-panel">' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.alt || '') + '" width="576" height="432">' : '') + '<figcaption class="mk-cap">' + (p.lines || []).map(function (l) { return '<p><span class="who who-' + l[0] + '">' + (WHO[l[0]] || '') + '</span>' + esc(l[1]) + '</p>'; }).join('') + '</figcaption></figure>';
+  }).join('') + (rec.stamp ? '<p><span class="mk-cert">' + esc(rec.stamp) + '</span></p>' : '') + (rec.closedIn ? '<p><a class="mk-btn" href="' + esc(rec.closedIn.href) + '">' + esc(rec.closedIn.label) + '</a></p>' : '') + '</div>';
+  if (window.MKMath) MKMath.render(main);
+})();
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('../sw.js').catch(function () {}); }</script>
+</body>
+</html>

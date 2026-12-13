@@ -1,0 +1,125 @@
+{
+ "p9": {
+  "src": "assets/art/ch1/p9.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "p12": {
+  "src": "assets/art/ch1/p12.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "p13": {
+  "src": "assets/art/ch1/p13.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "p11": {
+  "src": "tools/sheets/reroll/p11.jpg"
+ },
+ "p24": {
+  "src": "tools/sheets/reroll/p24.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "p25": {
+  "src": "tools/sheets/reroll/p25.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "p37": {
+  "src": "tools/sheets/reroll/p37.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "p42": {
+  "src": "tools/sheets/reroll/p42.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "p43": {
+  "src": "tools/sheets/reroll/p43.jpg"
+ },
+ "p44": {
+  "src": "tools/sheets/reroll/p44.jpg"
+ },
+ "p8": {
+  "src": "tools/sheets/alt/p8-alt.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "p54": {
+  "src": "tools/sheets/alt/p54-alt.jpg",
+  "box": [
+   0.09,
+   0.09,
+   1,
+   1
+  ]
+ },
+ "a1": {
+  "src": "assets/art/ch1/a1.jpg",
+  "box": [
+   0.06,
+   0,
+   0.94,
+   0.88
+  ]
+ },
+ "a4": {
+  "src": "assets/art/ch1/a4.jpg",
+  "box": [
+   0.06,
+   0,
+   0.94,
+   0.88
+  ]
+ },
+ "a7": {
+  "src": "assets/art/ch1/a7.jpg",
+  "box": [
+   0.09,
+   0,
+   1,
+   0.91
+  ]
+ },
+ "p3": {
+  "src": "tools/sheets/reroll/p3.jpg"
+ },
+ "p22": {
+  "src": "tools/sheets/reroll/p22.jpg"
+ }
+}

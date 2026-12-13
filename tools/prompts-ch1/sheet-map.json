@@ -1,0 +1,172 @@
+[
+ {
+  "name": "ch1-lab-01",
+  "kind": "LAB",
+  "files": [
+   "p1",
+   "p2",
+   "p3",
+   "p8"
+  ]
+ },
+ {
+  "name": "ch1-lab-02",
+  "kind": "LAB",
+  "files": [
+   "p9",
+   "p11",
+   "p12",
+   "p13"
+  ]
+ },
+ {
+  "name": "ch1-lab-03",
+  "kind": "LAB",
+  "files": [
+   "p14",
+   "p15",
+   "p18",
+   "p19"
+  ]
+ },
+ {
+  "name": "ch1-lab-04",
+  "kind": "LAB",
+  "files": [
+   "p20",
+   "p21",
+   "p22",
+   "p23"
+  ]
+ },
+ {
+  "name": "ch1-lab-05",
+  "kind": "LAB",
+  "files": [
+   "p24",
+   "p25",
+   "p29",
+   "p30"
+  ]
+ },
+ {
+  "name": "ch1-lab-06",
+  "kind": "LAB",
+  "files": [
+   "p31",
+   "p32",
+   "p33",
+   "p34"
+  ]
+ },
+ {
+  "name": "ch1-lab-07",
+  "kind": "LAB",
+  "files": [
+   "p35",
+   "p36",
+   "p37",
+   "p41"
+  ]
+ },
+ {
+  "name": "ch1-lab-08",
+  "kind": "LAB",
+  "files": [
+   "p42",
+   "p43",
+   "p44",
+   "p48"
+  ]
+ },
+ {
+  "name": "ch1-lab-09",
+  "kind": "LAB",
+  "files": [
+   "p49",
+   "p50",
+   "p52",
+   "p53"
+  ]
+ },
+ {
+  "name": "ch1-lab-10",
+  "kind": "LAB",
+  "files": [
+   "p54",
+   "a1",
+   "a4",
+   "a5"
+  ]
+ },
+ {
+  "name": "ch1-lab-11",
+  "kind": "LAB",
+  "files": [
+   "a7",
+   "p54",
+   "p8",
+   "p20"
+  ]
+ },
+ {
+  "name": "ch1-hist-01",
+  "kind": "HIST",
+  "files": [
+   "p4",
+   "p5",
+   "p6",
+   "p7"
+  ]
+ },
+ {
+  "name": "ch1-hist-02",
+  "kind": "HIST",
+  "files": [
+   "p10",
+   "p16",
+   "p17",
+   "p26"
+  ]
+ },
+ {
+  "name": "ch1-hist-03",
+  "kind": "HIST",
+  "files": [
+   "p27",
+   "p28",
+   "p38",
+   "p39"
+  ]
+ },
+ {
+  "name": "ch1-hist-04",
+  "kind": "HIST",
+  "files": [
+   "p40",
+   "p45",
+   "p46",
+   "p47"
+  ]
+ },
+ {
+  "name": "ch1-hist-05",
+  "kind": "HIST",
+  "files": [
+   "p51",
+   "a2",
+   "a3",
+   "a6"
+  ]
+ },
+ {
+  "name": "ch1-hist-06",
+  "kind": "HIST",
+  "files": [
+   "a8",
+   "p46",
+   "p28",
+   "p38"
+  ]
+ }
+]

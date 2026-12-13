@@ -1,0 +1,362 @@
+Matter Kitchen · Chapter I answer-key gate
+checks passed: 359 · failed: 0
+
+PASS ride has 30 items (got 30)
+PASS tier pools 8/8/8/6
+PASS tier 1 pool >= 1.6 x draw
+PASS tier 2 pool >= 1.6 x draw
+PASS tier 3 pool >= 1.6 x draw
+PASS tier 4 pool >= 1.6 x draw
+PASS tier 4 is cloaked
+PASS format mix 14/5/3/3/1/4: {'tools': 14, 'commit': 5, 'bug': 3, 'plan': 3, 'mc': 1, 'argue': 4}
+PASS heavy flags exactly f4 f6 r1 r2 r7 c4 c6
+PASS argue only in tier 4
+PASS numeric calibration 6/6/6/2: {1: 6, 2: 6, 3: 6, 4: 2}
+PASS c1: argue best stance is split, goofy scores 0
+PASS c1: no $ delimiters
+PASS c2: argue best stance is split, goofy scores 0
+PASS c2: no $ delimiters
+PASS c3: argue best stance is split, goofy scores 0
+PASS c3: no $ delimiters
+PASS c4: has an independent formula
+PASS c4: answer unit offered in the unit list
+PASS c4: at least 3 distinct unit choices
+PASS c4: 200 seeds match SymPy (worst rel err 2.2e-16) and every trap is outside ±3%
+PASS c4: plan anchor 3.1e-8 reproduced (3.115e-08)
+PASS c4: tools item names its cards
+PASS c4: no $ delimiters
+PASS c5: argue best stance is split, goofy scores 0
+PASS c5: no $ delimiters
+PASS c6: has an independent formula
+PASS c6: answer unit offered in the unit list
+PASS c6: at least 3 distinct unit choices
+PASS c6: 200 seeds match SymPy (worst rel err 0.0e+00) and every trap is outside ±3%
+PASS c6: plan anchor 2.65 reproduced (2.646)
+PASS c6: commit prediction key valid
+PASS c6: no $ delimiters
+PASS f1: has an independent formula
+PASS f1: answer unit offered in the unit list
+PASS f1: at least 3 distinct unit choices
+PASS f1: 200 seeds match SymPy (worst rel err 2.2e-16) and every trap is outside ±3%
+PASS f1: plan anchor 131.9 reproduced (131.9)
+PASS f1: tools item names its cards
+PASS f1: no $ delimiters
+PASS f2: has an independent formula
+PASS f2: answer unit offered in the unit list
+PASS f2: at least 3 distinct unit choices
+PASS f2: 200 seeds match SymPy (worst rel err 2.2e-16) and every trap is outside ±3%
+PASS f2: plan anchor 4.00 reproduced (3.999)
+PASS f2: tools item names its cards
+PASS f2: no $ delimiters
+PASS f3: plan has >=4 steps and >=2 decoys
+PASS f3: no $ delimiters
+PASS f4: has an independent formula
+PASS f4: answer unit offered in the unit list
+PASS f4: at least 3 distinct unit choices
+PASS f4: 200 seeds match SymPy (worst rel err 3.2e-16) and every trap is outside ±3%
+PASS f4: plan anchor 15.97 reproduced (15.97)
+PASS f4: tools item names its cards
+PASS f4: no $ delimiters
+PASS f5: has an independent formula
+PASS f5: answer unit offered in the unit list
+PASS f5: at least 3 distinct unit choices
+PASS f5: 200 seeds match SymPy (worst rel err 0.0e+00) and every trap is outside ±3%
+PASS f5: plan anchor 11.0 reproduced (11)
+PASS f5: commit prediction key valid
+PASS f5: no $ delimiters
+PASS f6: has an independent formula
+PASS f6: answer unit offered in the unit list
+PASS f6: at least 3 distinct unit choices
+PASS f6: 200 seeds match SymPy (worst rel err 2.3e-16) and every trap is outside ±3%
+PASS f6: plan anchor 3.34e22 reproduced (3.343e+22)
+PASS f6: tools item names its cards
+PASS f6: no $ delimiters
+PASS f7: has an independent formula
+PASS f7: answer unit offered in the unit list
+PASS f7: at least 3 distinct unit choices
+PASS f7: 200 seeds match SymPy (worst rel err 0.0e+00) and every trap is outside ±3%
+PASS f7: plan anchor 4.27 reproduced (4.273)
+PASS f7: bug line valid, exactly one right reason
+PASS f7: no $ delimiters
+PASS f8: mc has one right answer plus the four trap types and a follow-up
+PASS f8: no $ delimiters
+PASS k1: has an independent formula
+PASS k1: answer unit offered in the unit list
+PASS k1: at least 3 distinct unit choices
+PASS k1: 200 seeds match SymPy (worst rel err 2.2e-16) and every trap is outside ±3%
+PASS k1: plan anchor 5.00 reproduced (4.996)
+PASS k1: tools item names its cards
+PASS k1: no $ delimiters
+PASS k2: has an independent formula
+PASS k2: answer unit offered in the unit list
+PASS k2: at least 3 distinct unit choices
+PASS k2: 200 seeds match SymPy (worst rel err 3.4e-16) and every trap is outside ±3%
+PASS k2: plan anchor 1.99 reproduced (1.99)
+PASS k2: commit prediction key valid
+PASS k2: no $ delimiters
+PASS k3: has an independent formula
+PASS k3: answer unit offered in the unit list
+PASS k3: at least 3 distinct unit choices
+PASS k3: 200 seeds match SymPy (worst rel err 2.2e-16) and every trap is outside ±3%
+PASS k3: plan anchor 1.025 reproduced (1.025)
+PASS k3: tools item names its cards
+PASS k3: no $ delimiters
+PASS k4: has an independent formula
+PASS k4: answer unit offered in the unit list
+PASS k4: at least 3 distinct unit choices
+PASS k4: 200 seeds match SymPy (worst rel err 1.7e-16) and every trap is outside ±3%
+PASS k4: plan anchor 14.6 reproduced (14.61)
+PASS k4: tools item names its cards
+PASS k4: no $ delimiters
+PASS k5: bug line valid, exactly one right reason
+PASS k5: no $ delimiters
+PASS k6: has an independent formula
+PASS k6: answer unit offered in the unit list
+PASS k6: at least 3 distinct unit choices
+PASS k6: 200 seeds match SymPy (worst rel err 2.0e-16) and every trap is outside ±3%
+PASS k6: plan anchor 2.0 reproduced (2)
+PASS k6: tools item names its cards
+PASS k6: no $ delimiters
+PASS k7: plan has >=4 steps and >=2 decoys
+PASS k7: no $ delimiters
+PASS k8: has an independent formula
+PASS k8: answer unit offered in the unit list
+PASS k8: at least 3 distinct unit choices
+PASS k8: 200 seeds match SymPy (worst rel err 2.1e-16) and every trap is outside ±3%
+PASS k8: plan anchor 23.8 reproduced (23.81)
+PASS k8: tools item names its cards
+PASS k8: no $ delimiters
+PASS r1: has an independent formula
+PASS r1: answer unit offered in the unit list
+PASS r1: at least 3 distinct unit choices
+PASS r1: 200 seeds match SymPy (worst rel err 1.9e-16) and every trap is outside ±3%
+PASS r1: plan anchor 72.06 reproduced (72.06)
+PASS r1: tools item names its cards
+PASS r1: no $ delimiters
+PASS r2: has an independent formula
+PASS r2: answer unit offered in the unit list
+PASS r2: at least 3 distinct unit choices
+PASS r2: 200 seeds match SymPy (worst rel err 6.6e-16) and every trap is outside ±3%
+PASS r2: plan anchor 5.49 reproduced (5.492)
+PASS r2: tools item names its cards
+PASS r2: no $ delimiters
+PASS r3: commit prediction key valid
+PASS r3: no $ delimiters
+PASS r4: plan has >=4 steps and >=2 decoys
+PASS r4: no $ delimiters
+PASS r5: has an independent formula
+PASS r5: answer unit offered in the unit list
+PASS r5: at least 3 distinct unit choices
+PASS r5: 200 seeds match SymPy (worst rel err 2.7e-16) and every trap is outside ±3%
+PASS r5: plan anchor 132.0 reproduced (132)
+PASS r5: commit prediction key valid
+PASS r5: no $ delimiters
+PASS r6: has an independent formula
+PASS r6: answer unit offered in the unit list
+PASS r6: at least 3 distinct unit choices
+PASS r6: 200 seeds match SymPy (worst rel err 1.9e-16) and every trap is outside ±3%
+PASS r6: plan anchor 1.89 reproduced (1.888)
+PASS r6: bug line valid, exactly one right reason
+PASS r6: no $ delimiters
+PASS r7: has an independent formula
+PASS r7: answer unit offered in the unit list
+PASS r7: at least 3 distinct unit choices
+PASS r7: 200 seeds match SymPy (worst rel err 2.2e-16) and every trap is outside ±3%
+PASS r7: plan anchor 32.1 reproduced (32.05)
+PASS r7: tools item names its cards
+PASS r7: no $ delimiters
+PASS r8: has an independent formula
+PASS r8: answer unit offered in the unit list
+PASS r8: at least 3 distinct unit choices
+PASS r8: 200 seeds match SymPy (worst rel err 2.1e-16) and every trap is outside ±3%
+PASS r8: plan anchor 26.1 reproduced (26.12)
+PASS r8: tools item names its cards
+PASS r8: no $ delimiters
+PASS k1: every named card exists
+PASS k1: every named card exists
+PASS k2: every named card exists
+PASS k3: every named card exists
+PASS k4: every named card exists
+PASS k4: every named card exists
+PASS k5: every named card exists
+PASS k6: every named card exists
+PASS k6: every named card exists
+PASS k6: every named card exists
+PASS k7: every named card exists
+PASS k8: every named card exists
+PASS k8: every named card exists
+PASS f1: every named card exists
+PASS f1: every named card exists
+PASS f1: every named card exists
+PASS f1: every named card exists
+PASS f2: every named card exists
+PASS f2: every named card exists
+PASS f2: every named card exists
+PASS f3: every named card exists
+PASS f4: every named card exists
+PASS f4: every named card exists
+PASS f4: every named card exists
+PASS f5: every named card exists
+PASS f6: every named card exists
+PASS f6: every named card exists
+PASS f7: every named card exists
+PASS f8: every named card exists
+PASS r1: every named card exists
+PASS r1: every named card exists
+PASS r1: every named card exists
+PASS r1: every named card exists
+PASS r2: every named card exists
+PASS r2: every named card exists
+PASS r2: every named card exists
+PASS r2: every named card exists
+PASS r3: every named card exists
+PASS r4: every named card exists
+PASS r5: every named card exists
+PASS r6: every named card exists
+PASS r7: every named card exists
+PASS r7: every named card exists
+PASS r7: every named card exists
+PASS r8: every named card exists
+PASS c1: every named card exists
+PASS c2: every named card exists
+PASS c3: every named card exists
+PASS c4: every named card exists
+PASS c5: every named card exists
+PASS c6: every named card exists
+PASS tier 1: 200 seeded draws all full-size with no repeats (pool coverage 8)
+PASS tier 2: 200 seeded draws all full-size with no repeats (pool coverage 8)
+PASS tier 3: 200 seeded draws all full-size with no repeats (pool coverage 8)
+PASS tier 4: 200 seeded draws all full-size with no repeats (pool coverage 6)
+PASS k1: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS k2: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS k3: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS k4: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS k5: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS k6: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS k7: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS k8: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS f1: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS f2: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS f3: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS f4: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS f5: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS f6: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS f7: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS f8: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS r1: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS r2: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS r3: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS r4: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS r5: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS r6: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS r7: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS r8: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS c1: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS c2: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS c3: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS c4: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS c5: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS c6: 200 seeds leave no unfilled {placeholder} and every generated value is finite
+PASS SEALED SCALE M1 MgO: key 4.03 matches 4.02957 (to 2 dp)
+PASS SEALED SCALE M2 open flask: key 212.88 matches 212.88 (to 2 dp)
+PASS SEALED SCALE M3 rust 7.98 within ±0.05 g of 7.9851
+PASS STILL & PAN minimum wood for M2: key 2.76 matches 2.76267 (to 2 dp)
+PASS STILL & PAN M2 salt target reachable at the minimum run
+PASS STILL & PAN M3 wood cap between the minimum and the M2 cap
+PASS STILL & PAN M4 solar mission solvable (0.5 m², 7.5 h)
+PASS RATIO FORGE M1 sulfur: key 4.02 matches 4.01862 (to 2 dp)
+PASS RATIO FORGE M1 product: key 11.02 matches 11.0186 (to 2 dp)
+PASS RATIO FORGE M2 iron left: key 3 matches 2.9976 (to 2 dp)
+PASS RATIO FORGE M3 oxygen: key 8 matches 7.9995 (to 2 dp)
+PASS RATIO FORGE M3 water: key 9.01 matches 9.0075 (to 2 dp)
+PASS RATIO FORGE water ratio: key 7.94 matches 7.93601 (to 2 dp)
+PASS RATIO FORGE M4 CuO oxygen: key 2.52 matches 2.5177 (to 2 dp)
+PASS RATIO FORGE M4 Cu2O oxygen: key 1.26 matches 1.25885 (to 2 dp)
+PASS MOLE COUNTER M1 Fe: key 27.92 matches 27.9225 (to 2 dp)
+PASS MOLE COUNTER M2 C: key 6.01 matches 6.0055 (to 2 dp)
+PASS MOLE COUNTER M2 Cu: key 31.77 matches 31.773 (to 2 dp)
+PASS MOLE COUNTER M3 NaCl within 1%
+PASS BALLOON BENCH 24.47 L at 25 °C is 1.000 mol (1.00019)
+PASS BALLOON BENCH M1 N2 28.01 g
+PASS BALLOON BENCH M1 O2 32.00 g
+PASS BALLOON BENCH M1 CO2 44.01 g
+PASS BALLOON BENCH M2 Boyle: key 0.8 matches 0.8 (to 2 dp)
+PASS BALLOON BENCH M3 Charles: key 4.5 matches 4.4969 (to 2 dp)
+PASS BALLOON BENCH M4 lift: key 10.2 matches 10.2011 (to 1 dp)
+PASS BALLOON BENCH M3 Celsius trap outside tolerance
+PASS LEAKY LEDGER baking soda: key 26.7 matches 26.7237 (to 1 dp)
+PASS SUNDOWN RATION 12 x 3.0 L = 36 L
+PASS SUNDOWN RATION energy: key 93.2 matches 93.24 (to 1 dp)
+PASS SUNDOWN RATION minimum wood: key 24.9 matches 24.864 (to 1 dp)
+PASS SUNDOWN RATION salt (36.4 L seawater x 36 g): key 1.31 matches 1.31041 (to 2 dp)
+PASS SUNDOWN RATION 3-star solution (2 pots x 3.5 h, 30 kg) works
+PASS GLAZE LAB oxygen for 25.0 g Cu: key 6.29 matches 6.29426 (to 2 dp)
+PASS GLAZE LAB brief percentages 79.9% / 88.8%
+PASS CARGO MANIFEST iron: key 41.15 matches 41.1496 (to 2 dp)
+PASS CARGO MANIFEST carbon: key 8.85 matches 8.85036 (to 2 dp)
+PASS CARGO MANIFEST Mo ratio: key 4.65 matches 4.64949 (to 2 dp)
+PASS SIGNAL BALLOON inside density: key 0.946 matches 0.945957 (to 3 dp)
+PASS SIGNAL BALLOON lift per m³: key 0.279 matches 0.279043 (to 3 dp)
+PASS SIGNAL BALLOON minimum volume: key 10.75 matches 10.751 (to 2 dp)
+PASS equation balanced (nullspace dim 1): 2Mg + O2 -> 2MgO
+PASS equation balanced (nullspace dim 1): 4Fe + 3O2 -> 2Fe2O3
+PASS equation balanced (nullspace dim 1): C + O2 -> CO2
+PASS equation balanced (nullspace dim 1): 2H2 + O2 -> 2H2O
+PASS equation balanced (nullspace dim 1): Fe + S -> FeS
+PASS equation balanced (nullspace dim 1): NaHCO3 + CH3COOH -> CH3COONa + H2O + CO2
+PASS equation balanced (nullspace dim 1): C6H10O5 + 6O2 -> 6CO2 + 5H2O
+PASS equation balanced (nullspace dim 1): 2Cu + O2 -> 2CuO
+PASS equation balanced (nullspace dim 1): 4Cu + O2 -> 2Cu2O
+PASS equation balanced (nullspace dim 1): 2CO + O2 -> 2CO2
+PASS Chapter I has 18 RECIPE CODE cards (got 18)
+PASS cards per lesson 3/3/4/3/5
+PASS badge audit: zero VECTOR badges in Chapter I
+PASS badge audit: every card declares dir
+PASS no calculus outside DEEP CODE (found [])
+PASS the only calculus is consmass DEEP CODE
+PASS deprecated cards: fourel, phlog, hoh
+PASS BONUS cards: multprop, vrms, avconst (2019 SI)
+PASS every non-deprecated equation card has a symbol key
+PASS consmass: delimiter and phrasing rules
+PASS fourel: delimiter and phrasing rules
+PASS phlog: delimiter and phrasing rules
+PASS mixcomp: delimiter and phrasing rules
+PASS density: delimiter and phrasing rules
+PASS separate: delimiter and phrasing rules
+PASS defprop: delimiter and phrasing rules
+PASS dalton: delimiter and phrasing rules
+PASS multprop: delimiter and phrasing rules
+PASS hoh: delimiter and phrasing rules
+PASS mole: delimiter and phrasing rules
+PASS avconst: delimiter and phrasing rules
+PASS molarmass: delimiter and phrasing rules
+PASS avhyp: delimiter and phrasing rules
+PASS boyle: delimiter and phrasing rules
+PASS charles: delimiter and phrasing rules
+PASS idealgas: delimiter and phrasing rules
+PASS vrms: delimiter and phrasing rules
+PASS card example consmass 2Mg + O2: key 80.61 matches 80.608 (to 2 dp)
+PASS card example separate 1 kg water from 20 °C (kJ): key 2591.0 matches 2591.4 (to 0 dp)
+PASS card example mole 1000 g water: key 55.51 matches 55.5093 (to 2 dp)
+PASS card example mole 6.0 g salt: key 0.1027 matches 0.102669 (to 4 dp)
+PASS card example avconst formula units in 6.0 g salt: key 6.18 matches 6.1829 (to 2 dp)
+PASS card example molarmass 2.50 mol CO2: key 110.0 matches 110.022 (to 1 dp)
+PASS card example molarmass CO2: key 44.009 matches 44.009 (to 3 dp)
+PASS card example avconst one water molecule (x1e-23 g): key 2.99 matches 2.99146 (to 2 dp)
+PASS card example defprop water ratio: key 7.94 matches 7.93601 (to 2 dp)
+PASS card example defprop 7.00 g Fe needs S: key 4.02 matches 4.01862 (to 2 dp)
+PASS card example multprop CO2/CO oxygen: key 2.0 matches 2 (to 0 dp)
+PASS card example idealgas molar volume 25 °C: key 24.47 matches 24.4654 (to 2 dp)
+PASS card example avhyp molar volume 0 °C: key 22.41 matches 22.414 (to 2 dp)
+PASS card example boyle example: key 0.8 matches 0.8 (to 2 dp)
+PASS card example charles example: key 4.5 matches 4.4969 (to 2 dp)
+PASS card example vrms N2 298.15 K: key 515.0 matches 515.238 (to 0 dp)
+PASS card example vrms N2 300 K: key 517.0 matches 516.834 (to 0 dp)
+PASS card example density seawater: key 1.025 matches 1.025 (to 3 dp)
+PASS card example mixcomp salt fraction: key 0.035 matches 0.035122 (to 3 dp)
+PASS STOREROOM has 8 Chapter I records
+PASS records unlock after I.1 x3, I.2 x2, I.3, I.4, I.5
+PASS every record has panels
+PASS every record thumbnail exists
+PASS unverified (check) facts left out of the records
+PASS two cold cases carry CLOSED IN links
