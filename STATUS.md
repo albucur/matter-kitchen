@@ -1,9 +1,14 @@
 # Matter Kitchen · STATUS
 
-Updated: Dec 13, 2026, about 2:30 PM ET · Stage: **v1.2 (Demo mode unlocked with a hashed passcode) built and verified on the box; packed in the store; not yet published**. v1.1 is live on GitHub Pages.
+Updated: Dec 13, 2026, about 2:40 PM ET · Stage: **v1.2 published on `main` (`c984491001464fcc6c119b4e1258d8fcb0e13c7e`). GitHub Pages was still serving v1.1 at the end of the live check.**
+
+## Publish
+- v1.2 is on `main`: `c984491001464fcc6c119b4e1258d8fcb0e13c7e`.
+- Safety backup of the previous `main`: `backup/main-a66e96674cbbf37d4f722a06ab1bd617fcfea80a` (`a66e96674cbbf37d4f722a06ab1bd617fcfea80a`).
+- Live check (Dec 13, 2026, 19:33:59–19:38:49 UTC, 25 requests about 12 seconds apart, plus a confirmation at 19:39:37 UTC): https://albucur.github.io/matter-kitchen/sw.js returned HTTP 200 and still contains `mk-v1.1` (`const CACHE = 'mk-v1.1'`), not `mk-v1.2`. https://albucur.github.io/matter-kitchen/index.html returned HTTP 200 and still contains `build v1.1`, not `build v1.2`. The GitHub Pages deployment for `c984491001464fcc6c119b4e1258d8fcb0e13c7e` was still building; the deploy step had been in progress since 19:34:06 UTC.
 
 ## ★ ALEX: OPEN QUESTIONS / WAITING ON YOU
-1. Publish: v1.2 is ready (it supersedes v1.1, which is live). Say "publish" and the parent runs the publish job (backup branch, SHA check, replace main, live checks).
+1. Publish: v1.2 is on `main` (`c984491001464fcc6c119b4e1258d8fcb0e13c7e`). Safety backup: `backup/main-a66e96674cbbf37d4f722a06ab1bd617fcfea80a`. Live check through 19:39:37 UTC: both URLs HTTP 200, still the previous build (`mk-v1.1` / `build v1.1`). Pages deploy for this commit was still in progress.
 2. Demo passcode is set (v1.2), stored only as a SHA-256 hash. Professor passcode is still not provided, so Professor mode stays locked. To enable it later: set MK_ADMIN_PASSWORD as an environment value, then run bash -lc 'tools/set_passcodes.sh' (writes SHA-256 hashes only).
 3. Art notes for a later pass (accepted for v1): p19, p41, and the RIVALRY FILE thumbnail a2, where two of the three chemists look alike.
 4. All judgment calls inside your approved defaults are in docs/plans/V1-DECISION-LOG.md (for example: CASS ASKS opens only after all five files; I.2's MATERIAL UNLOCKED card stays sealed until the chapter is done, as the script words it).
@@ -48,5 +53,5 @@ Updated: Dec 13, 2026, about 2:30 PM ET · Stage: **v1.2 (Demo mode unlocked wit
 - M1B working checkpoint: backups/matter-kitchen/m1b/m1b-checkpoint-1.tar.gz. M1A checkpoint: backups/matter-kitchen/m1a/. Art: backups/matter-kitchen/art/m1-ch1/.
 
 ## Next
-1. Owner check of Demo mode in v1.2 and "publish" (parent runs the CloudAgent publish job; also push the staging-branch art backup, PATCH 8).
+1. Re-check https://albucur.github.io/matter-kitchen/ after the Pages deploy for `c984491001464fcc6c119b4e1258d8fcb0e13c7e` finishes (the 5-minute live check still showed v1.1). Then owner check of Demo mode. The staging-branch art backup (PATCH 8) was still open before this publish.
 2. Milestone 2: Chapter II "The Outer Shell" script and checkride plan for approval.
