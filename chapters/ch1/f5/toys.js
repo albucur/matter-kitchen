@@ -57,10 +57,10 @@
   function paint(s, truth) {
     var g = gas.get(), V = vol.get(); if (s && truth && (s.P2 || s.T2 != null)) V = truth;
     var r = 30 + 70 * Math.cbrt(Math.min(V, 30) / 30);
-    svg.innerHTML = '<line x1="210" y1="' + (150 + r) + '" x2="210" y2="280" stroke="#8e4a1f" stroke-width="2"/><rect x="150" y="270" width="120" height="20" rx="6" fill="#c9a227"/>' +
-      '<ellipse cx="210" cy="150" rx="' + r + '" ry="' + (r * 1.12) + '" fill="' + GAS[g].col + '" stroke="#26303b" stroke-width="2" style="transition:all .5s"/>' +
-      '<text x="210" y="156" text-anchor="middle" font-size="18" fill="#26303b">' + g.replace('2', '₂') + '</text>' +
-      '<text x="20" y="30" font-size="14" fill="#26303b">' + U.fmt(pr.get(), 1) + ' atm · ' + tc.get() + ' °C</text>';
+    svg.innerHTML = '<line x1="210" y1="' + (150 + r) + '" x2="210" y2="280" stroke="#e0a070" stroke-width="2"/><rect x="150" y="270" width="120" height="20" rx="6" fill="#c9a227"/>' +
+      '<ellipse cx="210" cy="150" rx="' + r + '" ry="' + (r * 1.12) + '" fill="' + GAS[g].col + '" stroke="#c9d2ee" stroke-width="2" style="transition:all .5s"/>' +
+      '<text x="210" y="156" text-anchor="middle" font-size="18" fill="#dfe7ff">' + g.replace('2', '₂') + '</text>' +
+      '<text x="20" y="30" font-size="14" fill="#dfe7ff">' + U.fmt(pr.get(), 1) + ' atm · ' + tc.get() + ' °C</text>';
     readout.innerHTML = '<span class="mk-small">BALLOON</span><b>' + U.fmt(V) + ' L</b>' + (truth != null ? '<span class="mk-small">bench result: ' + U.fmt(truth) + '</span>' : '');
   }
   paint(); mb.pick('m1');

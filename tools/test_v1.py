@@ -70,7 +70,7 @@ try:
     page.goto(BASE + 'index.html?intro=off')
     ok(page.locator('a.mk-tile.open[href="chapters/ch1/index.html"]').count() == 1, 'hub: Chapter I tile is live (built:true)')
     ok(page.evaluate("MKCh.get(1).built") is True, 'chapters.js built:true')
-    ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1', 'build label "build v1"')
+    ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.1', 'build label "build v1.1"')
     page.goto(BASE + 'chapters/ch1/ride.html'); page.wait_for_load_state('networkidle')
     ok(page.locator('.mk-ride-locked').count() == 1 and page.locator('.mk-tier').count() == 0, 'ride: locked until all five lesson files are done')
     for f in range(1, 6):
@@ -115,7 +115,7 @@ try:
         ok(page.locator('.mk-unlock.on').count() == (0 if f == 2 else 1), 'f%d: MATERIAL UNLOCKED card %s' % (f, 'stays sealed until the chapter is done' if f == 2 else 'lit'))
         ok(page.locator('.mk-notes .mk-tag').count() >= 3, 'f%d: BATCH NOTES tags render' % f)
         page.goto(BASE + 'chapters/ch1/f%d/index.html#story' % f); page.wait_for_load_state('networkidle')
-        ok(page.locator('.mk-panel').count() == [11, 11, 10, 10, 12][f - 1], 'f%d: story panel count' % f)
+        ok(page.evaluate('MK_STORY.length') == [11, 11, 10, 10, 12][f - 1] and page.inner_text('.mk-count') == '1 / %d' % [11, 11, 10, 10, 12][f - 1] and page.locator('.mk-panel').count() == 1, 'f%d: story pager shows panel 1 of %d' % (f, [11, 11, 10, 10, 12][f - 1]))
     # Celsius trap line on the balloon bench
     page.goto('about:blank'); page.goto(BASE + 'chapters/ch1/f5/index.html#toy'); page.wait_for_load_state('networkidle')
     page.evaluate('() => MK_TOY_BALLOONBENCH.celsius()'); page.wait_for_timeout(60)
@@ -180,13 +180,16 @@ try:
     page.goto(BASE + 'chapters/ch1/f3/index.html#toy'); page.wait_for_timeout(400)
     ok(page.evaluate("!!window.MK_TOY_RATIOFORGE && typeof katex !== 'undefined'"), 'offline: toy + KaTeX run from cache')
     ok(page.evaluate("document.querySelectorAll('.mk-panel img').length") >= 0, 'offline: page alive')
+    ok(page.evaluate("caches.keys().then(k => k.indexOf('mk-v1.1') >= 0 && k.indexOf('mk-v1') < 0)"), 'offline: Service Worker cache is mk-v1.1 and the old mk-v1 is gone')
     ok(not [e for e in errs if 'ERR_INTERNET_DISCONNECTED' not in e], 'offline: zero console errors (%s)' % errs[:3]); ok(not ext, 'offline: zero off-site requests')
     page.goto(BASE + 'chapters/ch1/f2/index.html#story'); page.wait_for_timeout(600)
     page.screenshot(path=os.path.join(SHOTS, 'offline-f2-story.png'))
+    for _ in range(3): page.locator('.mk-snav-next').click(); page.wait_for_timeout(350)
+    ok(page.inner_text('.mk-count') == '4 / 11' and page.evaluate("(() => { const i = document.querySelector('.mk-story .mk-panel img'); return i.complete && i.naturalWidth > 0; })()"), 'offline: story pager steps and the art loads from cache')
     ctx.close(); br.close()
 finally:
     srv.terminate()
-rep = ['Matter Kitchen v1 suite', 'passed %d · failed %d' % (passes, len(fails))] + ['FAIL ' + f for f in fails]
+rep = ['Matter Kitchen v1.1 suite', 'passed %d · failed %d' % (passes, len(fails))] + ['FAIL ' + f for f in fails]
 open(os.path.join(ROOT, 'tools', 'test_v1-report.txt'), 'w').write('\n'.join(rep) + '\n')
 print('\n'.join(rep[:60]))
 sys.exit(1 if fails else 0)

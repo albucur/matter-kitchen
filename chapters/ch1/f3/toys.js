@@ -56,10 +56,10 @@
   function paint(r) {
     var a = ma.get() || 0, b = mbx.get() || 0, R = RECIPES[recipe.get()]; r = r && r.prod != null ? r : null;
     var ha = Math.min(1, a / 12), hb = Math.min(1, b / 12);
-    svg.innerHTML = '<rect x="40" y="40" width="90" height="150" rx="10" fill="#e7dccb" stroke="#8e4a1f" stroke-width="3"/><rect x="44" y="' + (186 - 142 * ha) + '" width="82" height="' + (142 * ha) + '" fill="#6e6e6e"/><text x="85" y="212" text-anchor="middle" font-size="16" fill="#26303b">' + R.a + '</text>' +
-      '<rect x="290" y="40" width="90" height="150" rx="10" fill="#e7dccb" stroke="#8e4a1f" stroke-width="3"/><rect x="294" y="' + (186 - 142 * hb) + '" width="82" height="' + (142 * hb) + '" fill="' + (R.b === 'S' ? '#e8c547' : '#9fe3ff') + '"/><text x="335" y="212" text-anchor="middle" font-size="16" fill="#26303b">' + R.b + '</text>' +
+    svg.innerHTML = '<rect x="40" y="40" width="90" height="150" rx="10" fill="#e7dccb" stroke="#e0a070" stroke-width="3"/><rect x="44" y="' + (186 - 142 * ha) + '" width="82" height="' + (142 * ha) + '" fill="#6e6e6e"/><text x="85" y="212" text-anchor="middle" font-size="16" fill="#dfe7ff">' + R.a + '</text>' +
+      '<rect x="290" y="40" width="90" height="150" rx="10" fill="#e7dccb" stroke="#e0a070" stroke-width="3"/><rect x="294" y="' + (186 - 142 * hb) + '" width="82" height="' + (142 * hb) + '" fill="' + (R.b === 'S' ? '#e8c547' : '#9fe3ff') + '"/><text x="335" y="212" text-anchor="middle" font-size="16" fill="#dfe7ff">' + R.b + '</text>' +
       '<path d="M130 120 L180 200 M290 120 L240 200" stroke="#8e9aa6" stroke-width="8"/><rect x="170" y="200" width="80" height="60" rx="10" fill="#5a6470"/><path d="M190 262 q10 -20 20 0 q10 -20 20 0z" fill="#f07a1a"/>' +
-      (r ? '<rect x="175" y="' + (255 - Math.min(50, r.prod * 3)) + '" width="70" height="' + Math.min(50, r.prod * 3) + '" fill="' + (recipe.get() === 'cu2o' ? '#b5442e' : recipe.get() === 'h2o' ? '#2f9db0' : '#26303b') + '"/>' : '');
+      (r ? '<rect x="175" y="' + (255 - Math.min(50, r.prod * 3)) + '" width="70" height="' + Math.min(50, r.prod * 3) + '" fill="' + (recipe.get() === 'cu2o' ? '#b5442e' : recipe.get() === 'h2o' ? '#2f9db0' : '#6b7694') + '"/>' : '');
     readout.innerHTML = '<span class="mk-small">FORGE RUNS</span><b>' + runs + '</b><span class="mk-small">par 4</span>' + (r ? '<span class="mk-small">product ' + U.fmt(r.prod) + ' g · left ' + U.fmt(r.la) + ' / ' + U.fmt(r.lb) + ' g</span>' : '');
   }
   board.pick('m1');

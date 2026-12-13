@@ -19,7 +19,7 @@ for f, title, toy, field, stretch in L:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b8652e">
+<meta name="theme-color" content="#0a1230">
 <title>Matter Kitchen · I.{f} {title}</title>
 <link rel="stylesheet" href="{r}assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="{r}assets/css/shared.css">
@@ -28,7 +28,7 @@ for f, title, toy, field, stretch in L:
 <link rel="stylesheet" href="../ch1.css">
 </head>
 <body class="mk-lesson">
-<header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="../index.html">Back</a><h1><span class="mk-code">I.{f}</span> {title.upper()} <span class="mk-sub">Chapter I · What Is Stuff?{stretch}</span></h1><div class="mk-ribbon"></div></header>
+<header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="../index.html">Back</a><h1><span class="mk-eyebrow">Chapter I · File I.{f}{stretch}</span><span class="mk-ttl"><span class="mk-code">I.{f}</span> {title.upper()}</span></h1><div class="mk-ribbon"></div><div class="mk-build">build v1.1</div></header>
 <main class="mk-wrap">
   <nav class="mk-tabs" role="tablist" aria-label="Lesson sections"><button type="button" data-tab="story" role="tab">STORY</button><button type="button" data-tab="toy" role="tab">TOY</button><button type="button" data-tab="field" role="tab">BATCH TEST</button><button type="button" data-tab="log" role="tab">BATCH NOTES</button></nav>
   <section data-panel="story" id="story" class="mk-tabpanel"><div id="story-root"></div></section>
@@ -36,7 +36,6 @@ for f, title, toy, field, stretch in L:
   <section data-panel="field" id="field" class="mk-tabpanel" hidden><h2 class="mk-paneltitle">BATCH TEST · {field}</h2><div id="field-root"></div></section>
   <section data-panel="log" id="log" class="mk-tabpanel" hidden><h2 class="mk-paneltitle">BATCH NOTES</h2><div id="log-root"></div></section>
 </main>
-<div class="mk-build">build v1</div>
 {s(r + 'assets/js/store.js')}
 {s(r + 'assets/js/admin.js')}
 {s(r + 'assets/vendor/katex/katex.min.js')}

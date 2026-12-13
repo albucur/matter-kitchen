@@ -109,15 +109,58 @@
   }
   function expert() { MK.setExpert(CH, F); }
 
-  /* ---------- story ---------- */
+  /* ---------- story: one panel per screen (v1.1) ----------
+     Image left, dialogue cards right (stacked in portrait); under the image: prev, dots, next and an "n / N" counter.
+     The page is sized to the visible viewport (CSS body.mk-fit) so a panel never needs scrolling. Deep link: #story/5. */
+  var story = { i: 0, n: 0, go: function () {} };
   function renderStory() {
     var host = $('#story-root'), S = window.MK_STORY || []; if (!host) return;
-    var meta = window.MK_LESSON_META || {};
-    host.innerHTML = (meta.crisis ? '<div class="mk-crisis"><span class="mk-kind">CRISIS</span><p>' + esc(meta.crisis) + '</p></div>' : '') +
-      '<div class="mk-panels">' + S.map(function (p, i) {
-        return '<figure class="mk-panel' + (p.hist ? ' mk-hist' : '') + '" id="panel-' + (i + 1) + '"><img src="' + p.img + '" alt="' + esc(p.alt) + '" width="576" height="432" loading="' + (i < 2 ? 'eager' : 'lazy') + '">' +
-          '<figcaption class="mk-cap">' + p.lines.map(function (l) { return '<p>' + (WHO[l[0]] ? '<span class="who who-' + l[0] + '">' + WHO[l[0]] + '</span>' : '') + esc(l[1]) + '</p>'; }).join('') + '</figcaption></figure>';
-      }).join('') + '</div><div class="mk-row mk-next"><a class="mk-btn mk-btn-hot" href="#toy">TO THE TOY →</a></div>';
+    var meta = window.MK_LESSON_META || {}, N = S.length; story.n = N;
+    var I = window.MKIcons ? function (n, z) { return MKIcons.svg(n, z); } : function () { return ''; };
+    host.innerHTML = '<div class="mk-story"><div class="mk-art-col"><figure class="mk-panel"><img alt="" width="576" height="432" decoding="async"></figure>' +
+      '<div class="mk-snav"><button type="button" class="mk-snav-prev" aria-label="Previous panel">' + I('arrowl', 22) + '</button>' +
+      '<div class="mk-dots" aria-hidden="true">' + S.map(function () { return '<i></i>'; }).join('') + '</div>' +
+      '<button type="button" class="mk-snav-next" aria-label="Next panel">' + I('arrowr', 22) + '</button></div>' +
+      '<p class="mk-count" aria-live="polite"></p></div><div class="mk-cap-col"><div class="mk-cap" aria-live="polite"></div></div></div>';
+    var fig = $('.mk-panel', host), img = $('img', fig), cap = $('.mk-cap', host), cnt = $('.mk-count', host), dots = host.querySelectorAll('.mk-dots i'),
+        prev = $('.mk-snav-prev', host), next = $('.mk-snav-next', host), mk = $('.mk-story', host);
+    function show(i) {
+      i = Math.max(0, Math.min(N - 1, i | 0)); story.i = i; var p = S[i];
+      fig.id = 'panel-' + (i + 1); fig.classList.toggle('mk-hist', !!p.hist);
+      img.onerror = function () { img.classList.add('mk-img-missing'); };
+      img.classList.remove('mk-img-missing'); img.src = p.img; img.alt = p.alt || '';
+      cap.innerHTML = (i === 0 && meta.crisis ? '<div class="mk-crisis"><span class="mk-kind">CRISIS</span><p>' + esc(meta.crisis) + '</p></div>' : '') +
+        p.lines.map(function (l) { return '<p class="mk-bub' + (WHO[l[0]] ? '' : ' mk-bub-n') + '">' + (WHO[l[0]] ? '<span class="who who-' + l[0] + '">' + WHO[l[0]] + '</span>' : '') + esc(l[1]) + '</p>'; }).join('');
+      cnt.textContent = (i + 1) + ' / ' + N;
+      dots.forEach(function (d, k) { d.className = k === i ? 'on' : (k < i ? 'seen' : ''); });
+      prev.disabled = i === 0; prev.setAttribute('aria-disabled', String(i === 0));
+      var last = i === N - 1;
+      next.classList.toggle('mk-go', last);
+      next.innerHTML = last ? '<span>TOY</span>' + I('arrowr', 22) : I('arrowr', 22);
+      next.setAttribute('aria-label', last ? 'On to the toy' : 'Next panel');
+      [i + 1, i + 2].forEach(function (k) { if (S[k]) { var pre = new Image(); pre.src = S[k].img; } });   // warm the next two (also fills the offline cache path)
+      cap.parentNode.scrollTop = 0;
+      try { sessionStorage.setItem('mk.story.' + KEY, String(i)); } catch (e) {}
+    }
+    prev.onclick = function () { show(story.i - 1); };
+    next.onclick = function () { if (story.i >= N - 1) { location.hash = 'toy'; window.scrollTo(0, 0); } else show(story.i + 1); };
+    // swipe (touch) and arrow keys
+    var sx = null, sy = null;
+    mk.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+    mk.addEventListener('touchend', function (e) {
+      if (sx == null) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > 1.6 * Math.abs(dy)) { if (dx < 0 && story.i < N - 1) show(story.i + 1); else if (dx > 0) show(story.i - 1); }
+    }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || (location.hash || '#story').indexOf('#story') !== 0) return;
+      var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+      if (e.key === 'ArrowRight') { if (story.i < N - 1) show(story.i + 1); } else if (e.key === 'ArrowLeft') show(story.i - 1);
+    });
+    story.go = function (n) { show((n | 0) - 1); };
+    var start = 0, m = /^#story\/(\d+)/.exec(location.hash || '');
+    if (m) start = +m[1] - 1; else { try { start = +(sessionStorage.getItem('mk.story.' + KEY) || 0); } catch (e) {} }
+    if (!(start >= 0 && start < N)) start = 0;
+    show(start);
   }
   /* ---------- BATCH NOTES ---------- */
   var TAGS = ['NEW FEATURE', 'HARDWARE', 'THE NUMBERS', 'DEPRECATED', 'ROLLED BACK', 'WONTFIX', 'KEPT / FIX', 'SIDE EFFECT', 'LEDGER', 'NEXT'];
@@ -141,16 +184,19 @@
     function show() {
       var t = (location.hash || '#story').slice(1).split('/')[0]; if (!document.querySelector('[data-panel="' + t + '"]')) t = 'story';
       tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === t)); });
+      document.body.classList.toggle('mk-fit', t === 'story');   // story fits one screen; other tabs scroll normally
       document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; });
       try { window.dispatchEvent(new Event('mk:qz')); } catch (e) {}
     }
     tabs.forEach(function (b) { b.onclick = function () { if (('#' + b.getAttribute('data-tab')) === location.hash) show(); else location.hash = b.getAttribute('data-tab'); window.scrollTo(0, 0); }; });
-    window.addEventListener('hashchange', show); show();
+    window.addEventListener('hashchange', function () { var m = /^#story\/(\d+)/.exec(location.hash || ''); if (m && story.go) story.go(+m[1]); show(); }); show();
   }
+  function measureTop() { var h = document.querySelector('.mk-top'); if (h) document.documentElement.style.setProperty('--top-h', h.offsetHeight + 'px'); }
   function init() {
     MKDeckTab.mount({ ch: CH, sub: L.f });
     initTabs();
     renderStory(); renderNotes();
+    measureTop(); window.addEventListener('resize', measureTop); window.addEventListener('orientationchange', measureTop);
     MKAdmin.mountReturns({ href: '../index.html', label: 'Chapter ' + ROMAN[CH] });
     // remember tab + scroll when leaving for the vault or the STOREROOM; restore on return
     window.addEventListener('pagehide', function () { MKAdmin.saveReturn(KEY, { tab: (location.hash || '#story').slice(1), y: window.scrollY }); });
@@ -159,5 +205,5 @@
     window.addEventListener('mk:restore', paintUnlock);
   }
   window.MKCH = { ch: CH, f: L.f, F: F, key: KEY, init: init, win: win, field: field, expert: expert, slider: slider, entry: entry, toggle: toggle, button: button, seg: seg,
-    missions: missions, say: say, starRow: starRow, esc: esc, el: el, fmt: fmt, round: round, within: within, num: num, $: $, paintUnlock: paintUnlock };
+    missions: missions, story: story, say: say, starRow: starRow, esc: esc, el: el, fmt: fmt, round: round, within: within, num: num, $: $, paintUnlock: paintUnlock };
 })();

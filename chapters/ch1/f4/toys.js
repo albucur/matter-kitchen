@@ -1,7 +1,7 @@
 /* I.4 TOY · MOLE COUNTER. Scoop a counted number of atoms by weighing (±1%). */
 (function () {
   var K = MK_CH1_KEYS.moles, U = MKCH, root = document.getElementById('toy-root'), NA = 6.02214076e23;
-  var SUB = { Fe: { label: 'Iron', M: 55.845, col: '#6e6e6e', unit: 'atoms' }, C: { label: 'Carbon', M: 12.011, col: '#26303b', unit: 'atoms' }, Cu: { label: 'Copper', M: 63.546, col: '#b87333', unit: 'atoms' }, NaCl: { label: 'Salt (NaCl)', M: 58.44, col: '#f4f1ea', unit: 'formula units' } };
+  var SUB = { Fe: { label: 'Iron', M: 55.845, col: '#6e6e6e', unit: 'atoms' }, C: { label: 'Carbon', M: 12.011, col: '#6b7694', unit: 'atoms' }, Cu: { label: 'Copper', M: 63.546, col: '#b87333', unit: 'atoms' }, NaCl: { label: 'Salt (NaCl)', M: 58.44, col: '#f4f1ea', unit: 'formula units' } };
   var MISSIONS = [
     { id: 'm1', label: 'M1', text: 'Scoop <b>0.500 mol of iron</b>. Type the grams, then weigh it out.', steps: [{ s: 'Fe', want: K.m1.fe }] },
     { id: 'm2', label: 'M2', text: 'Scoop <b>0.500 mol of carbon</b>, then <b>0.500 mol of copper</b>. Same count, different piles.', steps: [{ s: 'C', want: K.m2.c }, { s: 'Cu', want: K.m2.cu }] },
@@ -40,9 +40,9 @@
   function paint(r) {
     var s = subst.get(), frac = r ? Math.min(1, r.n) : 0, dots = '';
     for (var i = 0; i < 100; i++) { var x = 240 + (i % 10) * 16, y = 40 + Math.floor(i / 10) * 16; dots += '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + (i < Math.round(frac * 100) ? SUB[s].col : '#e7dccb') + '" stroke="#8e9aa6" stroke-width="1"/>'; }
-    svg.innerHTML = '<rect x="30" y="236" width="170" height="18" rx="6" fill="#c9a227"/><rect x="70" y="254" width="90" height="30" rx="6" fill="#26303b"/>' +
+    svg.innerHTML = '<rect x="30" y="236" width="170" height="18" rx="6" fill="#c9a227"/><rect x="70" y="254" width="90" height="30" rx="6" fill="#3b4a80"/>' +
       (r ? '<path d="M60 236 Q115 ' + (236 - Math.min(70, 8 + r.g * 1.5)) + ' 170 236 Z" fill="' + SUB[s].col + '" stroke="#8e9aa6"/>' : '') + dots +
-      '<text x="312" y="222" text-anchor="middle" font-size="13" fill="#26303b">1 dot = 0.01 mol</text>';
+      '<text x="312" y="222" text-anchor="middle" font-size="13" fill="#dfe7ff">1 dot = 0.01 mol</text>';
     readout.innerHTML = '<span class="mk-small">COUNTER · ' + SUB[s].label.toUpperCase() + ' · ' + (same ? '12.000' : SUB[s].M.toFixed(3)) + ' g/mol</span><b>' + (r ? U.fmt(r.n, 3) + ' mol' : '—') + '</b>' + (r ? '<span class="mk-small">\\(' + sci(r.N) + '\\) ' + SUB[s].unit + '</span>' : '');
     if (window.MKMath) MKMath.render(readout);
   }

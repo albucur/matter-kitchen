@@ -1,2 +1,2 @@
-Matter Kitchen v1 suite
-passed 1737 · failed 0
+Matter Kitchen v1.1 suite
+passed 1739 · failed 0

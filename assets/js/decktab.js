@@ -4,6 +4,7 @@
    Must load before the page's own tab logic. Fixed order: STORY · TOY · RECIPE CODE · BATCH TEST · BATCH NOTES. */
 (function () {
   var LABELS = { story: 'STORY', toy: 'TOY', code: 'RECIPE CODE', field: 'BATCH TEST', log: 'BATCH NOTES' };
+  var ICONS = { story: 'story', toy: 'toy', code: 'deck', field: 'flask', log: 'notes' };   // same names as the hub buttons use
   var ORDER = ['story', 'toy', 'code', 'field', 'log'];
   function mount(opts) {
     var nav = document.querySelector('.mk-tabs'); if (!nav) return null;
@@ -19,7 +20,7 @@
       MKDeck.toggle(sec.querySelector('.mk-code-tools'), paint);
     }
     // renumber in fixed order
-    ORDER.forEach(function (t, i) { var el = nav.querySelector('[data-tab="' + t + '"]'); if (!el) return; el.innerHTML = '<span class="mk-tabnum">' + (i + 1) + '</span><span>' + LABELS[t] + '</span>'; el.style.order = i; });
+    ORDER.forEach(function (t, i) { var el = nav.querySelector('[data-tab="' + t + '"]'); if (!el) return; el.innerHTML = (window.MKIcons ? MKIcons.svg(ICONS[t], 20) : '') + '<span class="mk-tablab">' + LABELS[t] + '</span>'; el.style.order = i; });
     function paint() {
       var grid = document.querySelector('[data-panel="code"] .mk-code-grid');
       MKDeck.list(grid, function (k) { return k.ch === ch && k.sub === sub; }); if (window.MKMath) MKMath.render(grid);
@@ -28,5 +29,5 @@
     window.addEventListener('mk:lessonDone', function (e) { if (e.detail && e.detail.ch === ch && e.detail.f === 'f' + sub) paint(); });
     return { paint: paint };
   }
-  window.MKDeckTab = { mount: mount, ORDER: ORDER, LABELS: LABELS };
+  window.MKDeckTab = { mount: mount, ORDER: ORDER, LABELS: LABELS, ICONS: ICONS };
 })();

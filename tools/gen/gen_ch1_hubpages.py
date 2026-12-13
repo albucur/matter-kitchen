@@ -10,7 +10,7 @@ HEAD = lambda title, css: f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b8652e">
+<meta name="theme-color" content="#0a1230">
 <title>{title}</title>
 <link rel="stylesheet" href="{r}assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="{r}assets/css/shared.css">
@@ -22,11 +22,11 @@ picker = HEAD('Matter Kitchen · Chapter I · What Is Stuff?', [r + 'assets/css/
     <div><p class="mk-brief">The colony has seawater, driftwood and a broken Synthesizer. Before it can cook anything, it needs a ledger that balances: what stuff is made of, how much of it there is, and how to count atoms by weighing.</p>
     <p class="mk-small">People in this chapter: Lavoisier · Marie-Anne Paulze Lavoisier · Priestley · Proust · Dalton · Avogadro · Cannizzaro</p>
     <div id="unlock"></div></div></section>
-  <h2>LESSON FILES</h2><div class="mk-lgrid" id="lessons"></div>
-  <h2>CASS ASKS · CHECKRIDE</h2><div id="ride"></div>
-  <h2>STOREROOM · CHAPTER I</h2><div class="mk-rgrid" id="records"></div>
+  <h2 class="mk-h2i" data-icon="book">LESSON FILES</h2><div class="mk-lgrid" id="lessons"></div>
+  <h2 class="mk-h2i" data-icon="ride">CASS ASKS · CHECKRIDE</h2><div id="ride"></div>
+  <h2 class="mk-h2i" data-icon="archive">STOREROOM · CHAPTER I</h2><div class="mk-rgrid" id="records"></div>
 </main>
-<div class="mk-build">build v1</div>
+<div class="mk-build">build v1.1</div>
 {s(r + 'assets/js/store.js')}
 {s(r + 'assets/js/admin.js')}
 {s(r + 'assets/js/chapters.js')}
@@ -41,15 +41,15 @@ picker = HEAD('Matter Kitchen · Chapter I · What Is Stuff?', [r + 'assets/css/
   function paint() {{
     document.getElementById('lessons').innerHTML = c.lessons.map(function (l, i) {{
       var f = 'f' + l.f, done = MK.subDone(1, f), st = MK.lessonStars(1, f);
-      return '<a class="mk-ltile' + (done ? ' done' : '') + '" href="f' + l.f + '/index.html"><img src="' + R + 'assets/art/ch1/p' + first[i] + '.jpg" alt="" width="576" height="432" loading="lazy"><span class="mk-lbody"><span class="mk-kind">' + l.code + (l.stretch ? ' · STRETCH' : '') + '</span><b>' + esc(l.title) + '</b><span class="mk-small">TOY: ' + esc(l.toy) + ' · BATCH TEST: ' + esc(l.field) + '</span>' + stars(st) + '</span></a>';
+      return '<a class="mk-ltile' + (done ? ' done' : '') + '" href="f' + l.f + '/index.html"><img src="' + R + 'assets/art/ch1/p' + first[i] + '.jpg" alt="" width="576" height="432" loading="lazy"><span class="mk-lbody"><span class="mk-kind">' + MKIcons.svg('story', 16) + l.code + (l.stretch ? ' · STRETCH' : '') + '</span><b>' + esc(l.title) + '</b><span class="mk-small">TOY: ' + esc(l.toy) + ' · BATCH TEST: ' + esc(l.field) + '</span>' + stars(st) + '</span></a>';
     }}).join('');
     var all = MK.chapterDone(1) || MKAdmin.unlockAll(), n = c.lessons.filter(function (l) {{ return MK.subDone(1, 'f' + l.f); }}).length;
-    document.getElementById('unlock').innerHTML = '<div class="mk-unlock' + (all ? ' on' : '') + '"><span class="mk-kind">MATERIAL UNLOCKED · ' + n + ' of 5 files done</span><h3>CLEAN WATER AND SALT' + (all ? ' (ONLINE)' : '') + '</h3><p>' + (all ? 'Two jars glowing. Colony WATER: green.' + (MK.certified(1) ? ' BATCH CERTIFIED.' : ' Pass CASS ASKS tier 3 to certify the batch.') : 'SEALED · finish all Chapter I files to light the jars.') + '</p></div>';
+    document.getElementById('unlock').innerHTML = '<div class="mk-unlock' + (all ? ' on' : '') + '"><span class="mk-kind">' + MKIcons.svg(all ? 'unlock' : 'lock', 16) + 'MATERIAL UNLOCKED · ' + n + ' of 5 files done</span><h3>CLEAN WATER AND SALT' + (all ? ' (ONLINE)' : '') + '</h3><p>' + (all ? 'Two jars glowing. Colony WATER: green.' + (MK.certified(1) ? ' BATCH CERTIFIED.' : ' Pass CASS ASKS tier 3 to certify the batch.') : 'SEALED · finish all Chapter I files to light the jars.') + '</p></div>';
     var rideOpen = all, ride = MK.ride(1);
-    document.getElementById('ride').innerHTML = '<a class="mk-ridetile' + (rideOpen ? '' : ' locked') + '" href="ride.html?from=ch1"><img src="' + R + 'assets/art/cast/cass-examiner.jpg" alt="Cass, the examiner" width="96" height="96"><span><b>CASS ASKS</b><span>' + (rideOpen ? 'Four tiers: Kitchen Bench, Foundry, Refinery and one more nobody mentions. ' + (ride.t1 && ride.t1.passed ? 'Tier 1 passed.' : '') : 'Opens when all five lesson files are done. You can look, but the examiner won\u2019t ask yet.') + '</span></span></a>';
+    document.getElementById('ride').innerHTML = '<a class="mk-ridetile' + (rideOpen ? '' : ' locked') + '" href="ride.html?from=ch1"><img src="' + R + 'assets/art/cast/cass-examiner.jpg" alt="Cass, the examiner" width="96" height="96"><span><b>' + MKIcons.svg('ride', 24) + 'CASS ASKS</b><span>' + (rideOpen ? 'Four tiers: Kitchen Bench, Foundry, Refinery and one more nobody mentions. ' + (ride.t1 && ride.t1.passed ? 'Tier 1 passed.' : '') : 'Opens when all five lesson files are done. You can look, but the examiner won\u2019t ask yet.') + '</span></span></a>';
     document.getElementById('records').innerHTML = MK_RECORDS.list.filter(function (x) {{ return x[0] === 1; }}).map(function (x) {{
       var open = MK.subDone(1, 'f' + x[5]) || MKAdmin.unlockAll(), rec = MK_RECORDS.recs[x[4]];
-      return '<a class="mk-rtile' + (open ? '' : ' sealed') + '" href="' + R + 'archive/record.html?id=' + x[4] + '&amp;from=ch1"><img src="' + rec.thumb.replace('../', R) + '" alt="" width="288" height="216" loading="lazy"><span class="mk-kind">' + esc(x[1]) + (rec.bonus ? ' · BONUS' : '') + '</span><b>' + (open ? esc(x[2]) : 'SEALED · finish I.' + x[5]) + '</b></a>';
+      return '<a class="mk-rtile' + (open ? '' : ' sealed') + '" href="' + R + 'archive/record.html?id=' + x[4] + '&amp;from=ch1"><img src="' + rec.thumb.replace('../', R) + '" alt="" width="288" height="216" loading="lazy"><span class="mk-kind">' + MKIcons.svg('archive', 16) + esc(x[1]) + (rec.bonus ? ' · BONUS' : '') + '</span><b>' + (open ? esc(x[2]) : 'SEALED · finish I.' + x[5]) + '</b></a>';
     }}).join('');
   }}
   paint(); window.addEventListener('mk:restore', paint); window.addEventListener('pageshow', paint);
@@ -61,7 +61,7 @@ picker = HEAD('Matter Kitchen · Chapter I · What Is Stuff?', [r + 'assets/css/
 ride = HEAD('Matter Kitchen · Chapter I · CASS ASKS', [r + 'assets/css/deck.css', r + 'assets/css/ride.css', r + 'assets/css/admin.css']) + f'''<body>
 <header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="index.html">Back</a><h1>CASS ASKS · CHAPTER I <span class="mk-sub">What Is Stuff? · the checkride</span></h1><div class="mk-ribbon"></div></header>
 <main class="mk-wrap"><div id="ride"></div></main>
-<div class="mk-build">build v1</div>
+<div class="mk-build">build v1.1</div>
 {s(r + 'assets/js/store.js')}
 {s(r + 'assets/js/admin.js')}
 {s(r + 'assets/vendor/katex/katex.min.js')}

@@ -6,7 +6,7 @@ Avram and Cass, the colony quartermaster, are stranded at Saltmarsh Landing with
 
 - Repo: https://github.com/albucur/matter-kitchen (public)
 - Live (after publish): https://albucur.github.io/matter-kitchen/index.html (GitHub Pages from main, root, .nojekyll; not Vercel)
-- Current state: v1 (Chapter I complete) verified on the box; not yet published. See STATUS.md.
+- Current state: v1.1 (Chapter I complete, one-screen story pager, tab icons, navy dark mode) verified on the box; not yet published. See STATUS.md.
 - How the work is done: docs/HANDOVER.md. Owner rules: docs/OWNER-RULES-LEDGER.md. Decisions: docs/plans/V1-DECISION-LOG.md. Open fixes: PATCH-LIST.md. Release notes: CHANGES.md.
 
 ## Folder map
@@ -19,8 +19,8 @@ Avram and Cass, the colony quartermaster, are stranded at Saltmarsh Landing with
 | assets/js · assets/css | Engine (store, admin, math, deck, ride, save, intro…) and styles |
 | assets/art/ch1 · assets/art/cast | 54 story panels + 8 STOREROOM thumbnails; cast portraits |
 | assets/vendor/katex | KaTeX 0.16.22 + mhchem (local, no CDN) |
-| sw.js | Service Worker, cache mk-v1, PRE list (tools/gen_pre.py) |
+| sw.js | Service Worker, cache mk-v1.1, PRE list (tools/gen_pre.py) |
 | tests/ | verify_answers.py (SymPy answer-key gate), dump_ch1.js, constants.json, answer-keys/ch1.json, requirements.txt |
-| tools/ | test_v1.py, test_m1a.py, grep_gates.py, gen_pre.py, gen/ (page generators), set_passcodes.sh, art tools, dev fixture |
+| tools/ | test_v1.py, test_fit.py (iPad fit check), test_contrast.py (WCAG AA), test_m1a.py, grep_gates.py, gen_pre.py, gen/ (page generators), set_passcodes.sh, art tools, dev fixture |
 | docs/ | HANDOVER.md, OWNER-RULES-LEDGER.md, plans/ (M0 proposal, Ch I script and checkride plan, V1 decision log) |
 | refs/ | Canonical references and model sheets (keep) |
