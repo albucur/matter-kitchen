@@ -1,4 +1,4 @@
-/* Matter Kitchen · RECIPE CODE cards. Chapter I: 18 cards (docs/plans/ch1-script.md §1.4–5.4).
+/* Matter Kitchen · RECIPE CODE cards. Batch I: 18 cards (docs/plans/ch1-script.md §1.4–5.4).
    Fields: id, ch, sub, kind, title, plain (LITE text), lite (LITE equation), eq (DEEP CODE equation), same (eq shown in both),
    sym [[tex, meaning, unit]], deep (DEEP-only extra), deepNote, example, who, when, limits, stack, bonus, dir (VECTOR audit), tools. */
 window.MK_DECK_CARDS = window.MK_DECK_CARDS || [];
@@ -7,7 +7,7 @@ window.MK_DECK_CARDS.push(
     plain: 'In a sealed system the total mass never changes. Burning and rusting only move atoms between solid and air.',
     lite: 'm_{\\text{before}} = m_{\\text{after}}', eq: 'm_{\\text{reactants}} = m_{\\text{products}}',
     deep: '\\frac{dm_{\\text{total}}}{dt} = 0 \\quad \\text{(sealed system)}',
-    deepNote: 'The only calculus in Chapter I: the total mass does not change with time. Example: \\(\\ce{2Mg + O2 -> 2MgO}\\), 48.61 g + 32.00 g = 80.61 g.',
+    deepNote: 'The only calculus in Batch I: the total mass does not change with time. Example: \\(\\ce{2Mg + O2 -> 2MgO}\\), 48.61 g + 32.00 g = 80.61 g.',
     example: '2.43 g of magnesium burns in an open dish and the dish reads 4.03 g: the extra 1.60 g is oxygen taken from the air.',
     sym: [['m', 'mass', 'g'], ['t', 'time', 's'], ['m_{\\text{reactants}}', 'mass of everything before the reaction', 'g']],
     who: 'Antoine and Marie-Anne Lavoisier', when: '1772 to 1789',
@@ -41,7 +41,7 @@ window.MK_DECK_CARDS.push(
     sym: [['m_O', 'mass of oxygen', 'g'], ['m_H', 'mass of hydrogen', 'g']], who: 'Joseph Proust', when: '1794 to 1799', tools: ['ratio'] },
   { id: 'dalton', ch: 1, sub: 3, kind: 'model', title: 'Dalton\u2019s atomic model', dir: false,
     plain: 'Elements are made of atoms; all atoms of one element weigh the same; compounds join atoms in small whole numbers.',
-    eq: '\\ce{Fe + S -> FeS}', same: true, deepNote: 'Formula = atom count. DEEP CODE adds: atoms of one element can differ in mass (isotopes, Chapter II).',
+    eq: '\\ce{Fe + S -> FeS}', same: true, deepNote: 'Formula = atom count. DEEP CODE adds: atoms of one element can differ in mass (isotopes, Batch II).',
     who: 'John Dalton', when: '1803 to 1808',
     limits: 'Atoms are not unbreakable (Build the Suit Ch VIII) and isotopes break "all atoms weigh the same". The model still holds for chemistry because reactions never touch the nucleus.',
     stack: 'The nucleus and isotopes, Build the Suit Chapter VIII.', tools: [] },

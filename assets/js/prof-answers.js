@@ -33,8 +33,8 @@
       var m = currentMission(sp);
       return '<section class="mk-ans-sec"><h3>' + esc(sp.title || sp.id) + (m ? ' · ' + esc(m.label || m.id) : '') + '</h3>' +
         (m ? '<ol>' + (m.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-          '<button class="mk-btn mk-btn-hot" type="button" data-plug="' + si + '">PLUG THEM IN</button>' : '<p>No missions registered.</p>') + '</section>';
-    }).join('') : '<p class="mk-small">No toy or Batch Test on this tab.</p>';
+          '<button class="mk-btn mk-btn-hot" type="button" data-plug="' + si + '">PLUG THEM IN</button>' : '<p>No orders registered.</p>') + '</section>';
+    }).join('') : '<p class="mk-small">No Bench Run or Batch Test on this tab.</p>';
     d.innerHTML = '<div class="mk-modal-card"><div class="mk-modal-head"><h2>SHOW ANSWERS</h2><button class="mk-x" type="button" aria-label="Close">' + (window.MKIcons ? MKIcons.svg('close', 20) : 'X') + '</button></div><div class="mk-modal-body">' + body + '</div></div>';
     document.body.appendChild(d);
     function close() { d.remove(); }

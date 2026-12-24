@@ -33,7 +33,7 @@
         g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.arc(cx, cy, R, Math.PI * 0.8, Math.PI * 2.2); g.stroke();
         g.strokeStyle = col; g.beginPath(); g.arc(cx, cy, R, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * e)); g.stroke();
         g.lineWidth = 3; g.strokeStyle = '#fff'; var ang = Math.PI * (0.8 + 1.4 * e); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(ang) * (R - 16), cy + Math.sin(ang) * (R - 16)); g.stroke();
-        g.fillStyle = '#fff'; g.font = '600 15px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(Math.round(tK - 273).toLocaleString() + ' °C', cx, cy + R * 0.55);
+        g.fillStyle = '#fff'; g.font = '600 18px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(Math.round(tK - 273).toLocaleString() + ' °C', cx, cy + R * 0.55);
         // flame
         var fh = H * (0.12 + 0.22 * e); g.fillStyle = col; g.beginPath(); g.moveTo(W * 0.14 - 26, H); g.quadraticCurveTo(W * 0.14 - 30, H - fh * 0.6, W * 0.14, H - fh); g.quadraticCurveTo(W * 0.14 + 30, H - fh * 0.6, W * 0.14 + 26, H); g.fill();
         g.fillStyle = 'rgba(31,95,209,0.85)'; g.beginPath(); g.ellipse(W * 0.14, H - 10, 18, fh * 0.18, 0, 0, 6.283); g.fill();

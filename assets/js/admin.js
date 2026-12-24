@@ -115,13 +115,13 @@
   function returnLink(fallback) {
     var from = new URL(location.href).searchParams.get('from') || '';
     var r = root(), m;
-    if (from === 'toys') return { href: r + 'toys.html', label: 'All Toys & Batch Tests', from: from };
-    if (from === 'checkrides') return { href: r + 'checkrides.html', label: 'All Checkrides', from: from };
+    if (from === 'toys') return { href: r + 'toys.html', label: 'All Bench Runs & Batch Tests', from: from };
+    if (from === 'checkrides') return { href: r + 'checkrides.html', label: 'All Acid Tests', from: from };
     if (from === 'deck') return { href: r + 'deck/index.html', label: 'RECIPE CODE', from: from };
     if (from === 'archive') return { href: r + 'archive/index.html', label: 'STOREROOM', from: from };
     if (from === 'hub') return { href: r + 'index.html', label: 'THE KITCHEN', from: from };
     if ((m = /^ch(\d+)f(\d+)$/.exec(from))) return { href: r + 'chapters/ch' + m[1] + '/f' + m[2] + '/index.html' + retHash(from), label: 'Back to ' + ROMAN[+m[1]] + '.' + m[2], from: from };
-    if ((m = /^ch(\d+)$/.exec(from))) return { href: r + 'chapters/ch' + m[1] + '/index.html', label: 'Back to Chapter ' + ROMAN[+m[1]], from: from };
+    if ((m = /^ch(\d+)$/.exec(from))) return { href: r + 'chapters/ch' + m[1] + '/index.html', label: 'Back to Batch ' + ROMAN[+m[1]], from: from };
     if ((m = /^ch(\d+)ride$/.exec(from))) return { href: r + 'chapters/ch' + m[1] + '/ride.html', label: 'Back to CASS ASKS', from: from };
     return fallback || { href: r + 'index.html', label: 'THE KITCHEN', from: '' };
   }
@@ -142,7 +142,7 @@
 
   function init() {
     paintBanner();
-    document.querySelectorAll('.mk-build').forEach(function (el) { el.textContent = 'build ' + (window.MK_BUILD || 'v1.2'); bindBuildLabel(el); });
+    document.querySelectorAll('.mk-build').forEach(function (el) { el.textContent = 'build ' + (window.MK_BUILD || 'v1.3'); bindBuildLabel(el); });
     document.querySelectorAll('[data-demo-btn]').forEach(function (b) {
       if (!SHOW_DEMO_BUTTON) { b.hidden = true; return; }
       b.addEventListener('click', function () { if (isDemo()) { setMode(''); location.reload(); } else dialog('demo'); });
@@ -153,7 +153,7 @@
   window.MKAdmin = {
     mode: mode, isProf: isProf, isDemo: isDemo, readOnly: readOnly, unlockAll: unlockAll, root: root,
     returnLink: returnLink, mountReturns: mountReturns, withFrom: withFrom, saveReturn: saveReturn, getReturn: getReturn, takeReturn: takeReturn,
-    openDialog: dialog, sha256hex: sha256hex, configured: function (k) { return !!HASH[k]; }, SHOW_DEMO_BUTTON: SHOW_DEMO_BUTTON
+    openDialog: dialog, setMode: setMode, sha256hex: sha256hex, configured: function (k) { return !!HASH[k]; }, SHOW_DEMO_BUTTON: SHOW_DEMO_BUTTON
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

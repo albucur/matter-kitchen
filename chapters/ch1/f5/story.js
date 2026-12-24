@@ -3,7 +3,7 @@ window.MK_LESSON_META = {"crisis": "Why do equal balloons of different gases hol
 window.MK_STORY = [
 {
 "img": "../../../assets/art/ch1/p43.jpg",
-"alt": "Late afternoon orange light in the workshop, Avram holding up an empty glass flask against the window, Cass with a brass hand pump.",
+"alt": "Late afternoon orange light in the workshop, {NAME} holding up an empty glass flask against the window, Cass with a brass hand pump.",
 "lines": [
 [
 "n",
@@ -22,7 +22,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p44.jpg",
-"alt": "Avram and Cass at the bench, a glowing holographic outline of an empty hockey rink floating above it filled with faint drifting air molecules, .",
+"alt": "{NAME} and Cass at the bench, a glowing holographic outline of an empty hockey rink floating above it filled with faint drifting air molecules, .",
 "lines": [
 [
 "v",
@@ -86,7 +86,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p48.jpg",
-"alt": "Three identical glass globes on the bench, each with a few widely spaced glowing molecules of different sizes zipping around, Avram leaning in close.",
+"alt": "Three identical glass globes on the bench, each with a few widely spaced glowing molecules of different sizes zipping around, {NAME} leaning in close.",
 "lines": [
 [
 "a",
@@ -101,7 +101,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p49.jpg",
-"alt": "A glowing glass box with bright molecules bouncing off its walls like pucks off boards, motion trails, Avram watching with a grin.",
+"alt": "A glowing glass box with bright molecules bouncing off its walls like pucks off boards, motion trails, {NAME} watching with a grin.",
 "lines": [
 [
 "a",
@@ -146,7 +146,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p52.jpg",
-"alt": "Cass sketching a curve with a glowing stylus in the air over the bench, Avram reading a brass pressure gauge on a sealed flask.",
+"alt": "Cass sketching a curve with a glowing stylus in the air over the bench, {NAME} reading a brass pressure gauge on a sealed flask.",
 "lines": [
 [
 "v",
@@ -161,7 +161,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p53.jpg",
-"alt": "Sunset at Saltmarsh Landing, Avram and Cass on the workshop steps, the glowing jars of water and salt on the shelf behind them.",
+"alt": "Sunset at Saltmarsh Landing, {NAME} and Cass on the workshop steps, the glowing jars of water and salt on the shelf behind them.",
 "lines": [
 [
 "n",
@@ -180,11 +180,11 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p54.jpg",
-"alt": "Cass with a rare small half-smile, arms folded, Avram behind her looking pleased, two jars glowing on the shelf, warm sunset light.",
+"alt": "Cass with a rare small half-smile, arms folded, {NAME} behind her looking pleased, two jars glowing on the shelf, warm sunset light.",
 "lines": [
 [
 "n",
-"CHAPTER I FILES: 5 OF 5. MATERIAL: CLEAN WATER AND SALT."
+"BATCH I BENCH FILES: 5 OF 5. MATERIAL: CLEAN WATER AND SALT."
 ],
 [
 "v",
@@ -225,18 +225,18 @@ window.MK_NOTES = {
 },
 {
 "tag": "LEDGER",
-"t": "chapter balanced, including the air."
+"t": "Batch balanced, including the air."
 },
 {
 "tag": "NEXT",
-"t": "Chapter II, The Outer Shell. Why do the elements fall into families?"
+"t": "Batch II, The Outer Shell. Why do the elements fall into families?"
 }
 ],
 "unlock": {
 "title": "CLEAN WATER AND SALT (ONLINE)",
-"progress": "Chapter I complete",
+"progress": "Batch I complete",
 "chapter": true,
 "online": "Two jars glowing. Colony WATER: green. Next on the shelf: the Element Map.",
-"offline": "SEALED · finish all Chapter I files to light the jars."
+"offline": "SEALED · finish all Batch I Bench Files to light the jars."
 }
 };

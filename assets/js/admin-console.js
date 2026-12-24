@@ -8,10 +8,10 @@
       var ch = (save.chapters || {})[c.n] || {}, subs = ch.subs || {}, req = MK.REQ[c.n] || [];
       var done = req.filter(function (f) { return subs[f] && subs[f].done; }).length;
       var ride = ch.ride || {}, tiers = [1, 2, 3, 4].map(function (t) { var r = ride['t' + t]; return r ? (r.perfect ? 'P' : r.passed ? '✓' : '·') + (r.runs ? '(' + r.runs + ')' : '') : '–'; }).join(' ');
-      var lessons = req.map(function (f) { var s = subs[f]; return f + ':' + (s && s.done ? '✓ toy ' + ((ch.toy || {})[f] || 0) + '★ batch ' + ((ch.ft || {})[f] || 0) + '★' + ((ch.ex || {})[f] ? ' ' + MK.OVERCLOCK : '') : '—'); }).join('<br>');
+      var lessons = req.map(function (f) { var s = subs[f]; return f + ':' + (s && s.done ? '✓ bench run ' + ((ch.toy || {})[f] || 0) + '★ batch ' + ((ch.ft || {})[f] || 0) + '★' + ((ch.ex || {})[f] ? ' ' + MK.OVERCLOCK : '') : '—'); }).join('<br>');
       rows += '<tr><th scope="row">' + esc(c.roman) + ' · ' + esc(c.title) + '</th><td>' + (req.length ? done + ' / ' + req.length : 'not built') + '</td><td class="mk-small">' + (lessons || '—') + '</td><td>' + tiers + '</td></tr>';
     });
-    return '<table class="mk-table"><thead><tr><th>Chapter</th><th>Lessons</th><th>Detail</th><th>CASS ASKS tiers 1–4</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    return '<table class="mk-table"><thead><tr><th>Batch</th><th>Bench Files</th><th>Detail</th><th>CASS ASKS tiers 1–4</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
   function init() {
     var root = document.getElementById('console'); if (!root) return;

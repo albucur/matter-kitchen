@@ -1,2 +1,3 @@
 Matter Kitchen v1.2 suite
-passed 1759 · failed 0
+passed 1742 · failed 1
+FAIL demo: MK_DEMO_PASS is not set in the environment; Demo unlock checks cannot run

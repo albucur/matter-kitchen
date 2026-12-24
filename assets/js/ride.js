@@ -42,12 +42,12 @@
       html += '<button type="button" class="mk-tier' + (cloaked ? ' mk-cloaked' : '') + (open ? '' : ' mk-locked') + '" data-tier="' + tc.tier + '"' + (open && n ? '' : ' aria-disabled="true"') + '>' +
         (cloaked ? '<span class="mk-tier-q" aria-hidden="true">?</span><b>CLOAKED</b><span class="mk-small">A perfect Refinery run reveals it.</span>' :
           '<span class="mk-tier-n">TIER ' + tc.tier + '</span><b>' + esc(tc.name) + '</b><span class="mk-small">' + esc(tc.splash) + ' · draws ' + tc.draw + ', pass ' + tc.pass + '</span>' +
-          (r.passed ? '<span class="mk-stamp">' + (r.perfect ? 'PERFECT' : 'PASSED') + '</span>' : '') + (open ? '' : '<span class="mk-small">' + MKIcons.svg('lock', 16) + ' Pass tier ' + (tc.tier - 1) + ' first</span>') + (n ? '' : '<span class="mk-small">Items arrive with the chapter.</span>')) +
+          (r.passed ? '<span class="mk-stamp">' + (r.perfect ? 'PERFECT' : 'PASSED') + '</span>' : '') + (open ? '' : '<span class="mk-small">' + MKIcons.svg('lock', 16) + ' Pass tier ' + (tc.tier - 1) + ' first</span>') + (n ? '' : '<span class="mk-small">Items arrive with the Batch.</span>')) +
         '</button>';
     });
     html += '</div>';
     if (MK.certified(ch)) html += '<p class="mk-cert">BATCH CERTIFIED · ' + esc(MKCh.get(ch).material) + '</p>';
-    S.root.innerHTML = '<div class="mk-ride-intro"><img src="' + MKAdmin.root() + 'assets/art/cast/cass-examiner.jpg" alt="Cass in her examiner look" width="120" height="120"><div><h2>CASS ASKS · Chapter ' + ROMAN[ch] + '</h2><p>No scratch pad. ' + esc(CFG.standing) + '</p></div></div>' + html;
+    S.root.innerHTML = '<div class="mk-ride-intro"><img src="' + MKAdmin.root() + 'assets/art/cast/cass-examiner.jpg" alt="Cass in her examiner look" width="120" height="120"><div><h2>CASS ASKS · Batch ' + ROMAN[ch] + '</h2><p>No scratch pad. ' + esc(CFG.standing) + '</p></div></div>' + html;
     S.root.querySelectorAll('.mk-tier').forEach(function (b) { b.onclick = function () { if (b.getAttribute('aria-disabled') === 'true') return; start(+b.getAttribute('data-tier')); }; });
   }
 
@@ -263,7 +263,7 @@
       var max = Math.max.apply(null, bars.map(function (b) { return b[1]; }).concat([1e-9])), t0 = performance.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, stop = false;
       window.MK_SIM_SKIP = function () { stop = true; };
       function fr(now) {
-        var p = reduce || stop ? 1 : Math.min(1, (now - t0) / 1400); g.clearRect(0, 0, cv.width, cv.height); g.font = '14px system-ui';
+        var p = reduce || stop ? 1 : Math.min(1, (now - t0) / 1400); g.clearRect(0, 0, cv.width, cv.height); g.font = '18px system-ui';
         bars.forEach(function (b, i) { var y = 20 + i * 44, w = (cv.width - 180) * (b[1] / max) * p; g.fillStyle = i % 2 ? '#1f5fd1' : '#b8652e'; g.fillRect(150, y, w, 26); g.fillStyle = '#2b3440'; g.fillText(b[0], 6, y + 18); if (p === 1) g.fillText(fmtNum(b[1]), 156 + w, y + 18); });
         if (p < 1) requestAnimationFrame(fr); else done();
       }
@@ -273,7 +273,7 @@
   function runSim(cv, it, v, done) { var name = it.sim && it.sim.name || 'bars'; (SIMS[name] || SIMS.bars)(cv, it, v, done); }
 
   function mount(root, data) {
-    S.root = root; S.data = data || window.MK_RIDE; if (!S.data) { root.innerHTML = '<p>No checkride data.</p>'; return; }
+    S.root = root; S.data = data || window.MK_RIDE; if (!S.data) { root.innerHTML = '<p>No Acid Test data.</p>'; return; }
     if (MKAdmin.readOnly()) root.classList.add('mk-ro');
     board();
   }

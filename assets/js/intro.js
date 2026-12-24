@@ -28,7 +28,7 @@
   function open() {
     var old = document.getElementById('mk-intro'); if (old) old.remove();
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var d = document.createElement('div'); d.id = 'mk-intro'; d.className = 'mk-intro' + (reduce ? ' mk-still' : ''); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Intro');
+    var d = document.createElement('div'); d.id = 'mk-intro'; d.className = 'mk-intro' + (reduce ? ' mk-still' : ''); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'First Light');
     d.innerHTML = '<div class="mk-intro-glow" aria-hidden="true"></div><div class="mk-intro-inner"><p class="mk-intro-kicker">A STRANDED-COLONY CHEMISTRY GAME</p><h1 class="mk-intro-title">MATTER KITCHEN</h1>' +
       '<div class="mk-intro-console" aria-live="polite"></div><div class="mk-row mk-intro-btns"><button class="mk-btn mk-btn-hot" type="button" data-skip>ENTER THE KITCHEN</button></div></div>';
     document.body.appendChild(d);

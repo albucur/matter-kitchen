@@ -1,4 +1,4 @@
-/* I.3 TOY · RATIO FORGE. Compounds form in one fixed mass ratio (Proust); find it, predict the leftovers. */
+/* I.3 BENCH RUN · RATIO FORGE. Compounds form in one fixed mass ratio (Proust); find it, predict the leftovers. */
 (function () {
   var K = MK_CH1_KEYS.forge, U = MKCH, root = document.getElementById('toy-root');
   var AW = { Fe: 55.845, S: 32.06, H: 1.008, O: 15.999, Cu: 63.546 };
@@ -25,7 +25,7 @@
   [recipe, ma, mbx, pred, row, brk].forEach(function (x) { ctl.appendChild(x); });
   ma.addEventListener('input', paint); mbx.addEventListener('input', paint);
   var fx = U.el('div', 'mk-fxhost'); ctl.appendChild(fx); MKDeck.fnButton(fx, ['ratio']);
-  var board = U.missions(root.querySelector('.mk-toy'), MISSIONS, function (id) { var m = byId(id); sub = 0; recipe.set(m.r); ma.set(m.a.toFixed(m.a < 2 ? 3 : 2)); if (m.b) mbx.set(m.b.toFixed(2)); else mbx.set(''); pred.set(''); U.say(sayBox, 'n', 'MISSION ' + m.label + ': ' + m.text); paint(); });
+  var board = U.missions(root.querySelector('.mk-toy'), MISSIONS, function (id) { var m = byId(id); sub = 0; recipe.set(m.r); ma.set(m.a.toFixed(m.a < 2 ? 3 : 2)); if (m.b) mbx.set(m.b.toFixed(2)); else mbx.set(''); pred.set(''); U.say(sayBox, 'n', 'ORDER ' + m.label + ': ' + m.text); paint(); });
   function byId(id) { return MISSIONS.filter(function (x) { return x.id === id; })[0]; }
   function react(rk, a, b) {
     var R = RECIPES[rk], ra = R.na * AW[R.a], rb = R.nb * AW[R.b];
@@ -42,7 +42,7 @@
     if (anyRatio) { U.say(sayBox, 'v', out + ' And next batch will be different again. Turn the rule back on to score.'); return; }
     if (!m || board.isDone(m.id)) { U.say(sayBox, 'n', out); return; }
     var wantR = m.kind === 'two' ? (sub ? 'cu2o' : 'cuo') : m.r;
-    if (rk !== wantR || Math.abs(a - m.a) > 1e-6) { U.say(sayBox, 'n', out + ' (Set up the mission: ' + RECIPES[wantR].label + ', ' + m.a + ' g in hopper A.)'); return; }
+    if (rk !== wantR || Math.abs(a - m.a) > 1e-6) { U.say(sayBox, 'n', out + ' (Set up the order: ' + RECIPES[wantR].label + ', ' + m.a + ' g in hopper A.)'); return; }
     var ok;
     if (m.kind === 'left') ok = Math.abs(b - m.b) < 1e-6 && isFinite(p) && Math.abs(p - m.want) <= K.tol + 1e-9;
     else if (m.kind === 'exact') ok = Math.abs(r.la) <= K.tol && Math.abs(r.lb) <= K.tol && isFinite(p) && Math.abs(p - m.want) <= K.tol + 1e-9;
@@ -56,10 +56,10 @@
   function paint(r) {
     var a = ma.get() || 0, b = mbx.get() || 0, R = RECIPES[recipe.get()]; r = r && r.prod != null ? r : null;
     var ha = Math.min(1, a / 12), hb = Math.min(1, b / 12);
-    svg.innerHTML = '<rect x="40" y="40" width="90" height="150" rx="10" fill="#e7dccb" stroke="#e0a070" stroke-width="3"/><rect x="44" y="' + (186 - 142 * ha) + '" width="82" height="' + (142 * ha) + '" fill="#6e6e6e"/><text x="85" y="212" text-anchor="middle" font-size="16" fill="#dfe7ff">' + R.a + '</text>' +
-      '<rect x="290" y="40" width="90" height="150" rx="10" fill="#e7dccb" stroke="#e0a070" stroke-width="3"/><rect x="294" y="' + (186 - 142 * hb) + '" width="82" height="' + (142 * hb) + '" fill="' + (R.b === 'S' ? '#e8c547' : '#9fe3ff') + '"/><text x="335" y="212" text-anchor="middle" font-size="16" fill="#dfe7ff">' + R.b + '</text>' +
+    svg.innerHTML = '<rect x="40" y="40" width="90" height="150" rx="10" fill="#e7dccb" stroke="#e0a070" stroke-width="3"/><rect x="44" y="' + (186 - 142 * ha) + '" width="82" height="' + (142 * ha) + '" fill="#6e6e6e"/><text x="85" y="212" text-anchor="middle" font-size="16" fill="#ECF2F0">' + R.a + '</text>' +
+      '<rect x="290" y="40" width="90" height="150" rx="10" fill="#e7dccb" stroke="#e0a070" stroke-width="3"/><rect x="294" y="' + (186 - 142 * hb) + '" width="82" height="' + (142 * hb) + '" fill="' + (R.b === 'S' ? '#e8c547' : '#9fe3ff') + '"/><text x="335" y="212" text-anchor="middle" font-size="16" fill="#ECF2F0">' + R.b + '</text>' +
       '<path d="M130 120 L180 200 M290 120 L240 200" stroke="#8e9aa6" stroke-width="8"/><rect x="170" y="200" width="80" height="60" rx="10" fill="#5a6470"/><path d="M190 262 q10 -20 20 0 q10 -20 20 0z" fill="#f07a1a"/>' +
-      (r ? '<rect x="175" y="' + (255 - Math.min(50, r.prod * 3)) + '" width="70" height="' + Math.min(50, r.prod * 3) + '" fill="' + (recipe.get() === 'cu2o' ? '#b5442e' : recipe.get() === 'h2o' ? '#2f9db0' : '#6b7694') + '"/>' : '');
+      (r ? '<rect x="175" y="' + (255 - Math.min(50, r.prod * 3)) + '" width="70" height="' + Math.min(50, r.prod * 3) + '" fill="' + (recipe.get() === 'cu2o' ? '#b5442e' : recipe.get() === 'h2o' ? '#2f9db0' : '#99B3B8') + '"/>' : '');
     readout.innerHTML = '<span class="mk-small">FORGE RUNS</span><b>' + runs + '</b><span class="mk-small">par 4</span>' + (r ? '<span class="mk-small">product ' + U.fmt(r.prod) + ' g · left ' + U.fmt(r.la) + ' / ' + U.fmt(r.lb) + ' g</span>' : '');
   }
   board.pick('m1');

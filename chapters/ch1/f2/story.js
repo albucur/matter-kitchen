@@ -3,7 +3,7 @@ window.MK_LESSON_META = {"crisis": "How do you pull drinkable water and salt out
 window.MK_STORY = [
 {
 "img": "../../../assets/art/ch1/p12.jpg",
-"alt": "Avram standing on wet rocks holding a bucket of seawater, Cass behind him with a tablet, bright sea daylight, workshop in the background.",
+"alt": "{NAME} standing on wet rocks holding a bucket of seawater, Cass behind him with a tablet, bright sea daylight, workshop in the background.",
 "lines": [
 [
 "n",
@@ -22,7 +22,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p13.jpg",
-"alt": "Glowing ball-and-cloud water molecules and salt ions swirling together in a glass beaker on the brass bench, Avram peering at it.",
+"alt": "Glowing ball-and-cloud water molecules and salt ions swirling together in a glass beaker on the brass bench, {NAME} peering at it.",
 "lines": [
 [
 "v",
@@ -56,7 +56,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p15.jpg",
-"alt": "The copper pot over the fire with steam rising to a cold flat rock slab that drips into a glass jar, Avram pointing at the drips.",
+"alt": "The copper pot over the fire with steam rising to a cold flat rock slab that drips into a glass jar, {NAME} pointing at the drips.",
 "lines": [
 [
 "v",
@@ -101,7 +101,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p18.jpg",
-"alt": "Cass holding a glowing heat gauge next to the pot while Avram stacks driftwood, sunlight shifting toward afternoon.",
+"alt": "Cass holding a glowing heat gauge next to the pot while {NAME} stacks driftwood, sunlight shifting toward afternoon.",
 "lines": [
 [
 "n",
@@ -154,7 +154,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p21.jpg",
-"alt": "Avram and Cass at the bench, a small inset glow of a smooth clear ice surface reflected in a glass jar of distilled water, .",
+"alt": "{NAME} and Cass at the bench, a small inset glow of a smooth clear ice surface reflected in a glass jar of distilled water, .",
 "lines": [
 [
 "v",
@@ -215,9 +215,9 @@ window.MK_NOTES = {
 ],
 "unlock": {
 "title": "CLEAN WATER AND SALT",
-"progress": "Chapter I unlock",
+"progress": "Batch I unlock",
 "chapter": true,
 "online": "Two jars lit. Colony WATER: green. Status: you will not die of thirst this week.",
-"offline": "SEALED · finish all Chapter I files to light the jars."
+"offline": "SEALED · finish all Batch I Bench Files to light the jars."
 }
 };

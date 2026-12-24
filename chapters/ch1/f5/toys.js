@@ -1,4 +1,4 @@
-/* I.5 TOY · BALLOON BENCH. Equal volumes, equal counts (Avogadro); Boyle and Charles on a bench (±2%). */
+/* I.5 BENCH RUN · BALLOON BENCH. Equal volumes, equal counts (Avogadro); Boyle and Charles on a bench (±2%). */
 (function () {
   var K = MK_CH1_KEYS.balloon, U = MKCH, root = document.getElementById('toy-root'), RL = 0.082057366;
   var GAS = { N2: { label: 'Nitrogen', M: 28.014, col: '#9fb7d6', tex: '\\ce{N2}' }, O2: { label: 'Oxygen', M: 31.998, col: '#9fe3ff', tex: '\\ce{O2}' }, CO2: { label: 'Carbon dioxide', M: 44.009, col: '#c9ccd1', tex: '\\ce{CO2}' }, He: { label: 'Helium', M: 4.0026, col: '#f2c94c', tex: '\\ce{He}' } };
@@ -20,7 +20,7 @@
   var brk = U.toggle({ label: 'BREAK ONE RULE: BIG PARTICLES', cls: 'mk-break', onChange: function (v) { big = v; U.say(sayBox, 'v', v ? 'Particles now take up real room. Squeeze hard and the balloon stops shrinking. Real gases do this near liquefying; at room conditions they don\u2019t.' : 'Rule restored. The particles are tiny next to the gaps.'); paint(); } });
   [gas, vol, pr, tc, pred, row, brk].forEach(function (x) { ctl.appendChild(x); });
   var fxh = U.el('div', 'mk-fxhost'); ctl.appendChild(fxh); MKDeck.fnButton(fxh, ['ratio', 'sqrt']);
-  var mb = U.missions(root.querySelector('.mk-toy'), MISSIONS, function (id) { setup(id); var m = byId(id); U.say(sayBox, 'n', 'MISSION ' + m.label + ': ' + m.text); });
+  var mb = U.missions(root.querySelector('.mk-toy'), MISSIONS, function (id) { setup(id); var m = byId(id); U.say(sayBox, 'n', 'ORDER ' + m.label + ': ' + m.text); });
   function byId(id) { return MISSIONS.filter(function (x) { return x.id === id; })[0]; }
   function cur() { var m = byId(mb.active()); return m ? m.steps[Math.min(stepOf[m.id] || 0, m.steps.length - 1)] : null; }
   function setup(id) { var m = byId(id), s = m.steps[Math.min(stepOf[id] || 0, m.steps.length - 1)]; gas.set(s.gas); vol.set(s.V); pr.set(s.P); tc.set(s.T); pred.set('', m.unit); paint(); }
@@ -38,7 +38,7 @@
     var truth = match ? result(s) : result(live);
     paint(match ? s : null, truth);
     if (big) { U.say(sayBox, 'v', 'With big particles the bench reads ' + U.fmt(truth) + (s && (s.P2 || s.T2 != null) ? ' L' : ' g') + '. Turn the rule back on to score.'); return; }
-    if (!match) { var nn = live.P * live.V / (RL * (live.T + 273.15)); U.say(sayBox, 'n', 'BENCH: ' + U.fmt(nn, 3) + ' mol of ' + GAS[live.gas].label.toLowerCase() + ' = ' + U.fmt(nn * GAS[live.gas].M) + ' g. (Exploring. Reset the active mission to score.)'); return; }
+    if (!match) { var nn = live.P * live.V / (RL * (live.T + 273.15)); U.say(sayBox, 'n', 'BENCH: ' + U.fmt(nn, 3) + ' mol of ' + GAS[live.gas].label.toLowerCase() + ' = ' + U.fmt(nn * GAS[live.gas].M) + ' g. (Exploring. Reset the active order to score.)'); return; }
     if (!isFinite(p)) { U.say(sayBox, 'v', 'Prediction first, with a unit.'); return; }
     var val = u === 'mL' ? p / 1000 : p, okUnit = (m.unit === 'L' && (u === 'L' || u === 'mL')) || (m.unit === 'g' && u === 'g');
     if (okUnit && U.within(val, s.want, K.tol)) {
@@ -59,8 +59,8 @@
     var r = 30 + 70 * Math.cbrt(Math.min(V, 30) / 30);
     svg.innerHTML = '<line x1="210" y1="' + (150 + r) + '" x2="210" y2="280" stroke="#e0a070" stroke-width="2"/><rect x="150" y="270" width="120" height="20" rx="6" fill="#c9a227"/>' +
       '<ellipse cx="210" cy="150" rx="' + r + '" ry="' + (r * 1.12) + '" fill="' + GAS[g].col + '" stroke="#c9d2ee" stroke-width="2" style="transition:all .5s"/>' +
-      '<text x="210" y="156" text-anchor="middle" font-size="18" fill="#dfe7ff">' + g.replace('2', '₂') + '</text>' +
-      '<text x="20" y="30" font-size="14" fill="#dfe7ff">' + U.fmt(pr.get(), 1) + ' atm · ' + tc.get() + ' °C</text>';
+      '<text x="210" y="156" text-anchor="middle" font-size="18" fill="#ECF2F0">' + g.replace('2', '₂') + '</text>' +
+      '<text x="20" y="30" font-size="14" fill="#ECF2F0">' + U.fmt(pr.get(), 1) + ' atm · ' + tc.get() + ' °C</text>';
     readout.innerHTML = '<span class="mk-small">BALLOON</span><b>' + U.fmt(V) + ' L</b>' + (truth != null ? '<span class="mk-small">bench result: ' + U.fmt(truth) + '</span>' : '');
   }
   paint(); mb.pick('m1');

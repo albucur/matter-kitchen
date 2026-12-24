@@ -1,5 +1,11 @@
 # Matter Kitchen · HANDOVER (zero start)
 
+## v1.3 work in progress (Dec 24, 2026 ET): frame and THE KITCHEN
+
+Done: rules and docs; Batch table (nine Batches and the Grand Batch); Swatch C tokens and local fonts; framed home (index.html, assets/js/kitchen.js); name, pop-up, back trail, toast, sound and units modules; 16 px floor on every page; wording gates.
+
+Open: move Batch I pages into the frame (MKUI, MK.backTrail, assets/css/shell.css are ready; shell class is .mk-frame, the Bench Run stage keeps .mk-stage); exact-slot art (Batch banners, opening and closing art); Professor mode hash (still empty); Demo checks need MK_DEMO_PASS in the environment; store backup; push and publish. Nothing in v1.3 is committed to GitHub yet.
+
 Rewritten Dec 13, 2026 (ET) for release v1.2.1 (docs release on top of the live v1.2 app). For a Grok Bot on a different account with no memory, no skills, no box files and no history. Start with README-FIRST.md, then docs/WORKFLOW-RULES.md (the rules are non-negotiable), then this file.
 
 ## Contents

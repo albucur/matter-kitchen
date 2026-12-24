@@ -1,4 +1,4 @@
-/* I.1 TOY · SEALED SCALE. Predict the final reading (±0.05 g) before the balance reveals it. */
+/* I.1 BENCH RUN · SEALED SCALE. Predict the final reading (±0.05 g) before the balance reveals it. */
 (function () {
   var K = MK_CH1_KEYS.sealed, U = MKCH, root = document.getElementById('toy-root');
   var SAMPLES = {
@@ -31,7 +31,7 @@
   var brk = U.toggle({ label: 'BREAK ONE RULE: VANISHING MASS', cls: 'mk-break', onChange: function (v) { vanish = v; U.say(sayBox, 'v', v ? 'Mass now vanishes when things burn. Watch the ledger stop balancing.' : 'Rule restored. Every gram has a receipt again.'); paint(); } });
   [sample, stopper, pred, row, brk].forEach(function (x) { ctl.appendChild(x); });
   var fx = U.el('div', 'mk-fxhost'); ctl.appendChild(fx); MKDeck.fnButton(fx, ['ratio']);
-  mb = U.missions(root.querySelector('.mk-toy'), MISSIONS, function (id) { var m = MISSIONS.filter(function (x) { return x.id === id; })[0]; var i = st.step[id] || 0; U.say(sayBox, 'n', 'MISSION ' + m.label + ': ' + m.text + (m.steps.length > 1 ? ' (part ' + (i + 1) + ' of ' + m.steps.length + ')' : '')); });
+  mb = U.missions(root.querySelector('.mk-toy'), MISSIONS, function (id) { var m = MISSIONS.filter(function (x) { return x.id === id; })[0]; var i = st.step[id] || 0; U.say(sayBox, 'n', 'ORDER ' + m.label + ': ' + m.text + (m.steps.length > 1 ? ' (part ' + (i + 1) + ' of ' + m.steps.length + ')' : '')); });
 
   function curMission() { return MISSIONS.filter(function (m) { return m.id === mb.active(); })[0]; }
   function act(kind) {
@@ -44,7 +44,7 @@
     if (kind === 'react') { st.reacted = true; st.reading = afterReact(); } else { st.opened = true; st.reading = S.after; }
     if (vanish) { st.reading = U.round(st.reading * (0.55 + Math.random() * 0.3), 2); paint(); U.say(sayBox, 'v', 'Now nothing is reproducible. Turn it back on.'); return; }
     paint(true);
-    if (!matches) { U.say(sayBox, 'n', 'READING: ' + U.fmt(st.reading) + ' g. (Exploring. Set up the active mission to score.)'); return; }
+    if (!matches) { U.say(sayBox, 'n', 'READING: ' + U.fmt(st.reading) + ' g. (Exploring. Set up the active order to score.)'); return; }
     if (U.within(p, step.want, 0) || Math.abs(p - step.want) <= K.tol + 1e-9) {
       st.step[m.id] = (st.step[m.id] || 0) + 1;
       if (st.step[m.id] >= m.steps.length) { mb.done(m.id); if (m.bonus) MKCH.expert(); U.say(sayBox, 'v', wrong === 0 && !mb.isDone('m2') ? 'Balanced equation or it didn\u2019t happen. ...It happened.' : 'Logged. The ledger balances.'); }
@@ -62,7 +62,7 @@
   function paint(flash) {
     var S = SAMPLES[st.s], v = S.flask ? 'flask' : (st.sealed ? (S.vessel === 'dome' ? 'dome' : 'jar') : (S.vessel === 'dome' ? 'grate' : 'dish'));
     var col = st.reacted ? (st.s === 'mg' ? '#f4f1ea' : st.s === 'wood' ? '#3a3a3a' : '#a0461e') : (st.s === 'mg' ? '#c9ccd1' : st.s === 'wood' ? '#9a6b3e' : '#6e6e6e');
-    var g = '<rect x="90" y="236" width="240" height="18" rx="6" fill="#c9a227"/><rect x="150" y="254" width="120" height="30" rx="6" fill="#3b4a80"/>';
+    var g = '<rect x="90" y="236" width="240" height="18" rx="6" fill="#c9a227"/><rect x="150" y="254" width="120" height="30" rx="6" fill="#2B4956"/>';
     if (v === 'dish' || v === 'grate') g += '<path d="M150 236 Q210 214 270 236 Z" fill="#e7dccb" stroke="#e0a070"/><circle cx="210" cy="226" r="' + (st.reacted && st.s === 'wood' ? 3 : 9) + '" fill="' + col + '"/>';
     if (v === 'jar') g += '<rect x="160" y="150" width="100" height="86" rx="12" fill="rgba(200,230,255,.35)" stroke="#5b8bd6" stroke-width="3"/><rect x="185" y="138" width="50" height="14" rx="4" fill="#e0a070"/><circle cx="210" cy="222" r="9" fill="' + col + '"/>';
     if (v === 'dome') g += '<path d="M150 236 Q150 130 210 128 Q270 130 270 236 Z" fill="rgba(200,230,255,.3)" stroke="#5b8bd6" stroke-width="3"/><circle cx="210" cy="226" r="7" fill="' + col + '"/>' + (st.reacted ? '<circle cx="190" cy="170" r="6" fill="#9fe3ff" opacity=".8"/><circle cx="228" cy="160" r="6" fill="#9fe3ff" opacity=".8"/>' : '');

@@ -1,4 +1,4 @@
-/* I.2 TOY · STILL & PAN. Separate seawater by property (boiling point) on a fuel budget. */
+/* I.2 BENCH RUN · STILL & PAN. Separate seawater by property (boiling point) on a fuel budget. */
 (function () {
   var K = MK_CH1_KEYS.still, U = MKCH, root = document.getElementById('toy-root');
   var MISSIONS = [
@@ -20,7 +20,7 @@
   var row = U.el('div', 'mk-row'); row.appendChild(U.button('RUN THE STILL', 'mk-btn-hot', run));
   [pour, area, power, hours, cool, solar, row, brk].forEach(function (x) { ctl.appendChild(x); });
   var fx = U.el('div', 'mk-fxhost'); ctl.appendChild(fx); MKDeck.fnButton(fx, ['ratio']);
-  var mb = U.missions(root.querySelector('.mk-toy'), MISSIONS, function (id) { var m = MISSIONS.filter(function (x) { return x.id === id; })[0]; U.say(sayBox, 'n', 'MISSION ' + m.label + ': ' + m.text); });
+  var mb = U.missions(root.querySelector('.mk-toy'), MISSIONS, function (id) { var m = MISSIONS.filter(function (x) { return x.id === id; })[0]; U.say(sayBox, 'n', 'ORDER ' + m.label + ': ' + m.text); });
 
   function model() {
     var P = solar.get() ? K.solarKwPerM2 * area.get() : power.get(), t = hours.get();
@@ -65,8 +65,8 @@
     svg.innerHTML = '<rect x="30" y="170" width="120" height="80" rx="12" fill="#5a6470"/><rect x="40" y="' + (240 - 60 * b) + '" width="100" height="' + (60 * b) + '" fill="#2f9db0" opacity=".8"/>' +
       (solar.get() ? '<circle cx="90" cy="60" r="26" fill="#f2c94c"/>' : '<path d="M60 262 q15 -25 30 0 q15 -25 30 0 z" fill="#f07a1a" opacity="' + Math.min(1, 0.3 + r.P / 6) + '"/>') +
       '<path d="M150 190 L260 150" stroke="' + (cool.get() ? '#5b8bd6' : '#8e9aa6') + '" stroke-width="12" stroke-linecap="round"/><rect x="250" y="150" width="70" height="100" rx="10" fill="rgba(200,230,255,.35)" stroke="#5b8bd6" stroke-width="3"/>' +
-      '<rect x="254" y="' + (246 - 92 * w) + '" width="62" height="' + (92 * w) + '" fill="#9fe3ff"/><text x="285" y="272" font-size="13" text-anchor="middle" fill="#dfe7ff">fresh</text>' +
-      '<rect x="340" y="232" width="' + (40 + 40 * area.get()) + '" height="14" rx="4" fill="#c9a227"/><text x="360" y="272" font-size="13" text-anchor="middle" fill="#dfe7ff">pan</text>';
+      '<rect x="254" y="' + (246 - 92 * w) + '" width="62" height="' + (92 * w) + '" fill="#9fe3ff"/><text x="285" y="272" font-size="15" text-anchor="middle" fill="#ECF2F0">fresh</text>' +
+      '<rect x="340" y="232" width="' + (40 + 40 * area.get()) + '" height="14" rx="4" fill="#c9a227"/><text x="360" y="272" font-size="15" text-anchor="middle" fill="#ECF2F0">pan</text>';
     readout.innerHTML = '<span class="mk-small">PLANNED RUN</span><b>' + U.fmt(r.wood) + ' kg wood · ' + U.fmt(r.t, 2) + ' h</b><span class="mk-small">pan holds ' + U.fmt(r.cap, 1) + ' L</span>' + (last ? '<span class="mk-small">last run: ' + U.fmt(last.water) + ' L water · ' + U.fmt(last.salt, 0) + ' g salt · ' + U.fmt(last.brine) + ' L brine left</span>' : '');
   }
   paint(); mb.pick('m1');

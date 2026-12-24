@@ -1,5 +1,17 @@
 # Matter Kitchen · README FIRST
 
+## Read this first: rules updated Dec 24, 2026 (ET)
+
+These override the older text below. Full list: docs/OWNER-RULES-LEDGER.md section E.
+
+- Swatch C identity, fixed 1180 x 820 frame, 16 px floor (tools/test_typefloor.py).
+- Exact-slot art at 2x, never cropped; cut what is not right.
+- Native naming; "lesson" and school words never on screen; player name is MK.name(), default "Avi".
+- Ice hockey first, then drums and volleyball.
+- Two store backups. Publish with MATTER_KITCHEN_GITHUB_TOKEN on the owner's command; never print or store it.
+- Nine Batches plus the Grand Batch: docs/CURRICULUM-OUTLINE.md.
+- New in v1.3 (in progress): assets/css/theme.css, assets/css/shell.css, assets/js/{name,ui,units,kitchen}.js. Batch I pages still use the older page layout until they move into the frame.
+
 Zero-start entry point. Dated Dec 13, 2026 (ET). Written for a Grok Bot on a different account that has no memory, no skills, no box files and no chat history from the account that built this. Everything you need is in this repository.
 
 **What it is.** Matter Kitchen is a first-principles, interactive chemistry adventure for Avram (14), the son of the owner, **Alex Bucur**. Static, offline-first HTML / CSS / JS for iPad Safari. Sister app of Build the Suit (physics, repo albucur/physics-workshop) and Keep It Alive (biology). Avram and Cass, the colony quartermaster, are stranded at Saltmarsh Landing with rock, air, seawater, sunlight and fire; each chapter Avram derives the chemistry that lets the Matter Synthesizer make a material the colony needs (clean water and salt, the Element Map, glass, soap, iron and steel, ammonia, batteries, polymers, medicine). Nothing is memorised for its own sake.

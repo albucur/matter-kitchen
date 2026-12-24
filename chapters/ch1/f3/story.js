@@ -22,7 +22,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p24.jpg",
-"alt": "Cass holding a small brass scoop over a balance showing two neat piles (grey and yellow) side by side, Avram miming a hockey line change with his hands.",
+"alt": "Cass holding a small brass scoop over a balance showing two neat piles (grey and yellow) side by side, {NAME} miming a hockey line change with his hands.",
 "lines": [
 [
 "v",
@@ -37,7 +37,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p25.jpg",
-"alt": "A sealed glass Synthesizer chamber glowing safely on the bench while Avram and Cass stand back watching a gauge, calm and controlled.",
+"alt": "A sealed glass Synthesizer chamber glowing safely on the bench while {NAME} and Cass stand back watching a gauge, calm and controlled.",
 "lines": [
 [
 "n",
@@ -97,7 +97,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p29.jpg",
-"alt": "Glowing ball-and-cloud models: grey iron spheres snapping one-to-one onto yellow sulfur spheres above the bench, Avram reaching in to grab one.",
+"alt": "Glowing ball-and-cloud models: grey iron spheres snapping one-to-one onto yellow sulfur spheres above the bench, {NAME} reaching in to grab one.",
 "lines": [
 [
 "a",
@@ -150,7 +150,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p32.jpg",
-"alt": "Avram holding a glass of clear water up to the window light, a translucent overlay of bent water molecules glowing inside it, Cass with the hint of a nod.",
+"alt": "{NAME} holding a glass of clear water up to the window light, a translucent overlay of bent water molecules glowing inside it, Cass with the hint of a nod.",
 "lines": [
 [
 "n",
@@ -207,7 +207,7 @@ window.MK_NOTES = {
 ],
 "unlock": {
 "title": "RECIPE BOOK ONLINE",
-"progress": "lesson progress 3 of 5",
+"progress": "bench file progress 3 of 5",
 "online": "The Synthesizer now refuses any recipe that isn't in whole atoms.",
 "offline": "SEALED · finish I.3 to bring the recipe book online."
 }

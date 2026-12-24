@@ -150,7 +150,7 @@ try:
     ctx = br.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block'); page = ctx.new_page()
     page.goto(BASE + 'index.html?demo=wrong-guess&intro=off'); page.wait_for_timeout(400)
     ok('demo=' not in page.url, 'magic link strips ?demo= (' + page.url + ')')
-    ok(page.locator('[data-demo-btn]').count() == 1, 'DEMO MODE button on hub')
+    page.click('#menuBtn'); ok(page.locator('[data-demo-toggle]').count() == 1, 'DEMO MODE button on hub')
     ctx.close()
     # ---- offline with the Service Worker ----
     ctx = br.new_context(viewport={'width': 1024, 'height': 768}); page = ctx.new_page()

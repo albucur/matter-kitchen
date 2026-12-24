@@ -3,7 +3,7 @@ window.MK_LESSON_META = {"crisis": "Burnt wood gets lighter and rusted iron gets
 window.MK_STORY = [
 {
 "img": "../../../assets/art/ch1/p1.jpg",
-"alt": "Dawn at Saltmarsh Landing workshop, a cracked wooden rain tank leaking onto rocks, Avram and Cass looking at it, the brass lab bench and sea behind.",
+"alt": "Dawn at Saltmarsh Landing workshop, a cracked wooden rain tank leaking onto rocks, {NAME} and Cass looking at it, the brass lab bench and sea behind.",
 "lines": [
 [
 "n",
@@ -22,7 +22,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p2.jpg",
-"alt": "Cass taps a brass balance on the bench while Avram holds a charred driftwood log; a campfire glows outside the window.",
+"alt": "Cass taps a brass balance on the bench while {NAME} holds a charred driftwood log; a campfire glows outside the window.",
 "lines": [
 [
 "v",
@@ -120,7 +120,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p8.jpg",
-"alt": "Avram gestures at the balance with a hockey-player stance, imagining a puck tucked behind a net, Cass with arms folded.",
+"alt": "{NAME} gestures at the balance with a hockey-player stance, imagining a puck tucked behind a net, Cass with arms folded.",
 "lines": [
 [
 "a",
@@ -139,7 +139,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p9.jpg",
-"alt": "Glowing ball-and-cloud molecules (carbon dioxide, water) drifting up from a small fire into a glass dome over the bench, Avram and Cass watching.",
+"alt": "Glowing ball-and-cloud molecules (carbon dioxide, water) drifting up from a small fire into a glass dome over the bench, {NAME} and Cass watching.",
 "lines": [
 [
 "v",
@@ -169,7 +169,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p11.jpg",
-"alt": "Cass lays a sealed glass jar on the brass balance with a satisfied look, Avram leaning on the bench grinning, sea light.",
+"alt": "Cass lays a sealed glass jar on the brass balance with a satisfied look, {NAME} leaning on the bench grinning, sea light.",
 "lines": [
 [
 "n",
@@ -230,7 +230,7 @@ window.MK_NOTES = {
 ],
 "unlock": {
 "title": "LEDGER ONLINE",
-"progress": "lesson progress 1 of 5",
+"progress": "bench file progress 1 of 5",
 "online": "The Synthesizer accepts your accounting. It still has nothing to cook.",
 "offline": "SEALED · finish I.1 to bring the ledger online."
 }

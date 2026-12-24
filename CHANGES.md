@@ -1,5 +1,12 @@
 # Matter Kitchen · CHANGES
 
+## v1.3 (in progress, Dec 24, 2026 ET, not yet published)
+- Swatch C identity, local Barlow Semi Condensed and IBM Plex Mono fonts, 16 px type floor.
+- New framed THE KITCHEN home: Batch list, gauges, five drawers, Batch landing pane, one pop-up standard, back trail.
+- Player name (default Avi) editable from the bench menu.
+- Nine Batches and the Grand Batch; native naming; school and sister-app words removed from the screen.
+- New gates: tools/test_typefloor.py, tools/visible_strings.py (inside grep_gates).
+
 ## v1.2.1 · Zero-start handover, docs release (Dec 13, 2026, built on the box; publish waits for Alex)
 No file the app serves changed: the service-worker cache stays mk-v1.2, the build label stays "build v1.2", sw.js and the precache list (178 entries) are byte-identical to v1.2.
 - New: README-FIRST.md (zero-start entry point: what the app is, repo map, boxed WORKFLOW RULES — NON-NEGOTIABLE, first-session checklist with expected gate counts, what's next) and docs/WORKFLOW-RULES.md (every ledger rule in working order, with a coverage map).

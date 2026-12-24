@@ -1,0 +1,19 @@
+/* Matter Kitchen · Swatch C "Apothecary Brass and Midnight Teal". Tokens, local fonts and the 16 px floor.
+   Imported first by shared.css, so every page gets it. No text on screen may compute below 16 px (tools/test_typefloor.py). */
+@font-face { font-family: 'MK Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/barlow-sc-400.woff2') format('woff2'); }
+@font-face { font-family: 'MK Barlow'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('../fonts/barlow-sc-600.woff2') format('woff2'); }
+@font-face { font-family: 'MK Plex'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/plex-mono-400.woff2') format('woff2'); }
+@font-face { font-family: 'MK Plex'; font-style: normal; font-weight: 500 700; font-display: swap; src: url('../fonts/plex-mono-500.woff2') format('woff2'); }
+:root {
+  --mk-void: #060E11; --mk-screen: #0B181E; --mk-panel: #12242C; --mk-raised: #1A323D; --mk-hair: #2B4956;
+  --mk-brass: #E5A93B; --mk-on-brass: #1B1203; --mk-go: #F27430; --mk-gold: #E2C275; --mk-cass: #5AA2E8;
+  --mk-verdigris: #4FD1B5; --mk-paper: #F3ECE0; --mk-ink: #1C2A2E; --mk-text: #ECF2F0; --mk-dim: #99B3B8;
+  --mk-font: 'MK Barlow', 'Barlow Semi Condensed', 'Avenir Next Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --mk-mono: 'MK Plex', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+sub, sup { font-size: max(16px, .75em); }
+small { font-size: max(16px, .85em); }
+/* KaTeX sets sub- and superscripts at 0.7 em: keep the base large enough that they stay at or above 16 px. */
+.katex { font-size: max(23px, 1.21em) !important; }
+.katex .sizing.reset-size6.size1, .katex .sizing.reset-size6.size2, .katex .sizing.reset-size6.size3,
+.katex .sizing.reset-size3.size1, .katex .sizing.reset-size3.size2 { font-size: max(16px, .7em); }

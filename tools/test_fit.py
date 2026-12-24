@@ -98,7 +98,7 @@ try:
                 if words > longest.get((vt, 'len'), (0,))[0] if isinstance(longest.get((vt, 'len')), tuple) else True:
                     longest[(vt, 'len')] = (words, f, i)
                 if f == 1 and i == 1 and (w, h) in ((1180, 750), (820, 1110)): page.screenshot(path=os.path.join(SHOTS, 'f1-story-panel1-%s.png' % vt))
-            ok(page.evaluate("document.querySelector('.mk-snav-next').classList.contains('mk-go')") and 'TOY' in page.inner_text('.mk-snav-next'), '%s f%d: last panel next button reads TOY' % (vt, f))
+            ok(page.evaluate("document.querySelector('.mk-snav-next').classList.contains('mk-go')") and 'BENCH RUN' in page.inner_text('.mk-snav-next'), '%s f%d: last panel next button reads BENCH RUN' % (vt, f))
             for _ in range(N - 1): page.locator('.mk-snav-prev').click()
             ok(page.evaluate("document.querySelector('.mk-count').textContent") == '1 / %d' % N, '%s f%d: prev x%d returns to panel 1' % (vt, f, N - 1))
             page.keyboard.press('ArrowRight'); page.keyboard.press('ArrowRight'); page.keyboard.press('ArrowLeft')
@@ -137,7 +137,7 @@ try:
       const groups = [['.mk-stage', '.mk-controls', '.mk-missions'], ['.mk-top', '.mk-tabs']];
       groups.forEach(g => { const rs = g.map(s => document.querySelector(s)).filter(e => e && vis(e)).map(e => ({s: e.className, r: e.getBoundingClientRect()}));
         for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const a = rs[i].r, b = rs[j].r; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.overlap.push(rs[i].s + ' x ' + rs[j].s); } });
-      const t = document.querySelector('.mk-top'), tb = document.querySelector('.mk-tabs'); out.topbar = t ? Math.round(t.getBoundingClientRect().top) : null; out.tabsTop = tb && vis(tb) ? Math.round(tb.getBoundingClientRect().top) : null; out.katex = document.querySelectorAll('.katex-error').length;
+      const t = document.querySelector('.mk-top, .mk-bar-top'), tb = document.querySelector('.mk-tabs'); out.topbar = t ? Math.round(t.getBoundingClientRect().top) : null; out.tabsTop = tb && vis(tb) ? Math.round(tb.getBoundingClientRect().top) : null; out.katex = document.querySelectorAll('.katex-error').length;
       return out; }"""
     for (w, h, touch) in VIEWPORTS:
         vt = '%dx%d' % (w, h)

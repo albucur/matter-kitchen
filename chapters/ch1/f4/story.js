@@ -3,7 +3,7 @@ window.MK_LESSON_META = {"crisis": "How do you count atoms you cannot see when a
 window.MK_STORY = [
 {
 "img": "../../../assets/art/ch1/p33.jpg",
-"alt": "Avram facing two big crates, one of dark iron powder and one of black charcoal, the Synthesizer console glowing at him, sea light through the window.",
+"alt": "{NAME} facing two big crates, one of dark iron powder and one of black charcoal, the Synthesizer console glowing at him, sea light through the window.",
 "lines": [
 [
 "n",
@@ -37,7 +37,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p35.jpg",
-"alt": "Avram holding up a bucket of black hockey pucks next to the brass balance, grinning, Cass nodding slightly, no logos on the pucks.",
+"alt": "{NAME} holding up a bucket of black hockey pucks next to the brass balance, grinning, Cass nodding slightly, no logos on the pucks.",
 "lines": [
 [
 "a",
@@ -67,7 +67,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p37.jpg",
-"alt": "Avram standing on the colony beach at dusk staring at an endless stretch of sand, a translucent overlay of countless tiny glowing spheres over the shoreline.",
+"alt": "{NAME} standing on the colony beach at dusk staring at an endless stretch of sand, a translucent overlay of countless tiny glowing spheres over the shoreline.",
 "lines": [
 [
 "n",
@@ -146,7 +146,7 @@ window.MK_STORY = [
 },
 {
 "img": "../../../assets/art/ch1/p42.jpg",
-"alt": "The Synthesizer chamber glowing warm gold as two streams of grey and black powder merge neatly, Avram fist-pumping, Cass holding back a smile.",
+"alt": "The Synthesizer chamber glowing warm gold as two streams of grey and black powder merge neatly, {NAME} fist-pumping, Cass holding back a smile.",
 "lines": [
 [
 "n",
@@ -196,7 +196,7 @@ window.MK_NOTES = {
 ],
 "unlock": {
 "title": "SCALE CALIBRATED",
-"progress": "lesson progress 4 of 5",
+"progress": "bench file progress 4 of 5",
 "online": "The Synthesizer counts atoms now. It is insufferable about it.",
 "offline": "SEALED · finish I.4 to calibrate the scale."
 }

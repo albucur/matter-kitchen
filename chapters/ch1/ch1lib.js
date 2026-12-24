@@ -1,10 +1,10 @@
-/* Matter Kitchen · Chapter I lesson library: tabs, story, BATCH NOTES, toy and Batch Test widgets, completion.
+/* Matter Kitchen · Batch I lesson library: tabs, story, BATCH NOTES, toy and Batch Test widgets, completion.
    Load order on a lesson page: store, admin, KaTeX + math, deck-data, deck, decktab, icons, chapters, prof-answers,
    inline MK_LESSON, ch1lib, ch1-keys, story, toys, field, then MKCH.init(). */
 (function () {
   var L = window.MK_LESSON || { ch: 1, f: 1 }, CH = L.ch, F = 'f' + L.f, KEY = 'ch' + CH + 'f' + L.f;
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
-  var WHO = { n: 'CONSOLE', a: 'AVRAM', v: 'CASS', f: 'MO', g: 'ANTOINE' };
+  var WHO = { n: 'CONSOLE', a: '{NAME_UC}', v: 'CASS', f: 'MO', g: 'ANTOINE' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -69,7 +69,7 @@
   /* ---------- mission board ---------- */
   function missions(host, list, onPick) {
     var w = el('div', 'mk-missions'), active = null, done = {};
-    w.innerHTML = '<h3>MISSIONS</h3><ol class="mk-mlist"></ol>';
+    w.innerHTML = '<h3>ORDERS</h3><ol class="mk-mlist"></ol>';
     var ol = w.querySelector('ol');
     list.forEach(function (m) {
       var li = el('li', 'mk-mission' + (m.bonus ? ' mk-bonus' : '')); li.setAttribute('data-m', m.id);
@@ -97,7 +97,7 @@
     var was = MK.realSubDone(CH, F);
     MK.best(CH, 'toy', F, stars); MK.markDone(CH, F);
     var box = $('#toy-result');
-    if (box) { box.hidden = false; box.innerHTML = '<div class="mk-win"><h3>TOY CLEARED ' + starRow(stars) + '</h3><p>' + (MK.readOnly() ? 'Read-only mode: nothing was saved.' : (was ? 'Best stars updated.' : 'File ' + ROMAN[CH] + '.' + L.f + ' is done. Its RECIPE CODE cards just decrypted.')) + '</p><p class="mk-small">The Batch Test is optional, but you need it for the third star on this lesson.</p></div>'; }
+    if (box) { box.hidden = false; box.innerHTML = '<div class="mk-win"><h3>BENCH RUN CLEARED ' + starRow(stars) + '</h3><p>' + (MK.readOnly() ? 'Read-only mode: nothing was saved.' : (was ? 'Best stars updated.' : 'File ' + ROMAN[CH] + '.' + L.f + ' is done. Its RECIPE CODE cards just decrypted.')) + '</p><p class="mk-small">The Batch Test is optional, but you need it for the third star on this Bench File.</p></div>'; }
     paintUnlock();
     if (!was && !MK.readOnly() && window.MKDeck) MKDeck.fileIt(lessonCards());
     try { window.dispatchEvent(new CustomEvent('mk:toywin', { detail: { stars: stars } })); } catch (e) {}
@@ -136,8 +136,8 @@
       prev.disabled = i === 0; prev.setAttribute('aria-disabled', String(i === 0));
       var last = i === N - 1;
       next.classList.toggle('mk-go', last);
-      next.innerHTML = last ? '<span>TOY</span>' + I('arrowr', 22) : I('arrowr', 22);
-      next.setAttribute('aria-label', last ? 'On to the toy' : 'Next panel');
+      next.innerHTML = last ? '<span>BENCH RUN</span>' + I('arrowr', 22) : I('arrowr', 22);
+      next.setAttribute('aria-label', last ? 'On to the Bench Run' : 'Next panel');
       [i + 1, i + 2].forEach(function (k) { if (S[k]) { var pre = new Image(); pre.src = S[k].img; } });   // warm the next two (also fills the offline cache path)
       cap.parentNode.scrollTop = 0;
       try { sessionStorage.setItem('mk.story.' + KEY, String(i)); } catch (e) {}
@@ -197,7 +197,7 @@
     initTabs();
     renderStory(); renderNotes();
     measureTop(); window.addEventListener('resize', measureTop); window.addEventListener('orientationchange', measureTop);
-    MKAdmin.mountReturns({ href: '../index.html', label: 'Chapter ' + ROMAN[CH] });
+    MKAdmin.mountReturns({ href: '../index.html', label: 'Batch ' + ROMAN[CH] });
     // remember tab + scroll when leaving for the vault or the STOREROOM; restore on return
     window.addEventListener('pagehide', function () { MKAdmin.saveReturn(KEY, { tab: (location.hash || '#story').slice(1), y: window.scrollY }); });
     var ret = MKAdmin.takeReturn(KEY); if (ret && ret.y) setTimeout(function () { window.scrollTo(0, ret.y); }, 60);

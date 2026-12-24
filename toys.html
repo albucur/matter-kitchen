@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a1230">
-<title>Matter Kitchen · All Toys & Batch Tests</title>
+<meta name="theme-color" content="#0B181E">
+<title>Matter Kitchen · All Bench Runs & Batch Tests</title>
 <link rel="stylesheet" href="assets/css/shared.css">
 <link rel="stylesheet" href="assets/css/admin.css">
 </head>
 <body>
 <header class="mk-top">
   <a class="mk-btn mk-btn-sm" data-return href="index.html">Back</a>
-  <h1>ALL TOYS &amp; BATCH TESTS <span class="mk-sub">Every toy and Batch Test, by chapter</span></h1>
+  <h1>ALL BENCH RUNS &amp; BATCH TESTS <span class="mk-sub">Every Bench Run and Batch Test, by Batch</span></h1>
 </header>
 <main class="mk-wrap" id="list"></main>
-<div class="mk-build">build v1.2</div>
+<div class="mk-build">build v1.3</div>
 <script src="assets/js/store.js"></script>
+<script src="assets/js/name.js"></script>
 <script src="assets/js/admin.js"></script>
 <script src="assets/js/chapters.js"></script>
 <script src="assets/js/icons.js"></script>
@@ -25,12 +26,12 @@
   MKAdmin.mountReturns({ href: 'index.html', label: 'THE KITCHEN' });
   var html = '';
   MKCh.list.forEach(function (c) {
-    if (!c.lessons || typeof c.lessons[0] !== 'object') { html += '<section class="mk-index-ch"><h2>' + (c.n === 10 ? 'Finale' : 'Chapter ' + c.roman) + ' · ' + esc(c.title) + '</h2><p class="mk-small">Coming soon.</p></section>'; return; }
-    html += '<section class="mk-index-ch"><h2>Chapter ' + c.roman + ' · ' + esc(c.title) + '</h2><div class="mk-index-grid">';
+    if (!c.lessons || typeof c.lessons[0] !== 'object') { html += '<section class="mk-index-ch"><h2>' + (c.n === 10 ? 'Finale' : 'Batch ' + c.roman) + ' · ' + esc(c.title) + '</h2><p class="mk-small">Coming soon.</p></section>'; return; }
+    html += '<section class="mk-index-ch"><h2>Batch ' + c.roman + ' · ' + esc(c.title) + '</h2><div class="mk-index-grid">';
     c.lessons.forEach(function (l) {
       var base = 'chapters/ch' + c.n + '/f' + l.f + '/index.html?from=toys', live = c.built !== false;
       var st = MK.stars(c.n, 'toy', 'f' + l.f), sf = MK.stars(c.n, 'ft', 'f' + l.f);
-      [['TOY', l.toy, '#toy', st], ['BATCH TEST', l.field, '#field', sf]].forEach(function (x) {
+      [['BENCH RUN', l.toy, '#toy', st], ['BATCH TEST', l.field, '#field', sf]].forEach(function (x) {
         var inner = '<span class="mk-kind">' + x[0] + ' · ' + l.code + (l.stretch ? ' · STRETCH' : '') + '</span><b>' + esc(x[1]) + '</b><span class="mk-stars" aria-label="' + x[3] + ' of 3 stars">' + '★★★'.slice(0, x[3]) + '<span class="mk-dim">' + '★★★'.slice(x[3]) + '</span></span>';
         html += live ? '<a class="mk-index-item" href="' + base + x[2] + '">' + inner + '</a>' : '<div class="mk-index-item locked" aria-disabled="true">' + inner + '<span class="mk-small">In the oven</span></div>';
       });

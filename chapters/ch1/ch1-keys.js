@@ -1,4 +1,4 @@
-/* Matter Kitchen · Chapter I answer keys for toys and Batch Tests (one table; tests/verify_answers.py recomputes
+/* Matter Kitchen · Batch I answer keys for toys and Batch Tests (one table; tests/verify_answers.py recomputes
    every value from tests/constants.json and fails on drift). Rounded values are what the UI states and checks. */
 window.MK_CH1_KEYS = {
   sealed: { tol: 0.05, mg: 2.43, mgo: 4.03, flask: 212.40, wool: 1.117, flaskOpen: 212.88, fe: 5.585, rust: 7.98, jar: 150.00, dome: 350.00, chip: 1.62, grate: 0.00 },

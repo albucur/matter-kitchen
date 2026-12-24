@@ -1,5 +1,24 @@
 # Matter Kitchen · WORKFLOW RULES (non-negotiable)
 
+> **Updated Dec 24, 2026 (ET).** The rules below in this block override anything older further down (ledger section E is the authority).
+
+## Standing rules locked Dec 23 to 24, 2026 (ET)
+
+**Where this section differs from an older entry anywhere in this repo, this section wins.**
+
+1. **Visual identity: Swatch C, Apothecary Brass and Midnight Teal.** Void #060E11 · Screen #0B181E · Bench Panel #12242C · Raised #1A323D · Hairline #2B4956 · Burnished Brass #E5A93B (primary action, text #1B1203) · Go Flame Orange #F27430 (Go ring and prompts only) · Stamp Gold #E2C275 · Cass Steel Blue #5AA2E8 (Cass only) · Specimen Verdigris #4FD1B5 · Parchment #F3ECE0 · Text #ECF2F0 · Dim #99B3B8. Type: Barlow Semi Condensed and IBM Plex Mono, vendored in assets/fonts. Tokens live in assets/css/theme.css.
+2. **Frame:** fixed 1180 x 820 iPad landscape stage with no page scroll (64 px top bar, art column, scrolling text column, 64 px Bench Instructions bar with the Go ring), a portrait fallback, one centred pop-up standard with CLOSE, and a full back trail.
+3. **16 px floor everywhere**, including badges, axis labels, subscripts and SVG text. Gate: tools/test_typefloor.py.
+4. **Art:** every picture is made for its exact slot and form factor at 2x retina (banner, full page, thumbnail, panel). Never crop art and never crop sheets. Every Batch has opening and closing art; every landing page has proper thumbnails; molecules, substances and lab apparatus all have rich, real visuals. Nothing cartoonish. If a visual cannot be made right, it is not used. Think of a kid who has no chemistry lab. Keep to the character guide and never mix the characters up (only the player has blue streaks).
+5. **Native naming** (player-facing): THE KITCHEN (home) · BATCHES (Batch I to IX) · BENCH FILES and STEPS · FIRST LIGHT · BENCH RUNS (goals are ORDERS) · BATCH TESTS · ACID TESTS · CASS ASKS (Kitchen Bench, Foundry, Refinery, Kiln / Reactor) · RECIPE CODE, RECIPE CARD, CARD FILED · MEASURES & SYMBOLS · APPARATUS · STOREROOM, COLD CASES · SPECIMEN SHELF · {NAME}'S LAB NOTEBOOK · SIDE BURNER · LEAVE ONE OUT · BENCH INSTRUCTIONS · MATERIAL UNLOCKED · FINALE · THE GRAND BATCH (THE BLANK RUN, THE FINAL ACID TEST, STILL ON THE BENCH).
+6. **"Lesson" is an internal word only. It is banned in anything the player sees**, as are school words (homework, quiz, worksheet, curriculum, grade) and aviation, rocketry or sister-app carry-overs (checkride, all-up, kill one, Main Deck, origin stories, lost memories and the rest of the list in tools/visible_strings.py). Gates: tools/grep_gates.py and tools/test_typefloor.py.
+7. **Player name is dynamic:** MK.name(), default "Avi", set by the player (1 to 16 characters). No hard-coded "Avram" in visible text, data or alt text; write {NAME} or {NAME_UC}.
+8. **Character guide:** ice hockey is the player's primary analogy; drums and volleyball are secondary.
+9. **Curriculum:** nine Batches and the Finale, anchored on a high-school chemistry ladder (docs/CURRICULUM-OUTLINE.md).
+10. **Backups:** keep two store backups (current and previous), each with SHA-256 and manifest.
+11. **Publishing:** direct to GitHub with the fine-grained token in the environment variable MATTER_KITCHEN_GITHUB_TOKEN, on the owner's command. The token is never printed or written to any file. This replaces the cloud-agent publish step. For the overnight run of Dec 23 to 24 the owner ordered tested versions pushed as work progresses and the final version published.
+12. **Milestones** are reasonably sized and numbered; check usage before each new batch of work and stop at about 80 per cent. Decisions taken without the owner go in one Morning Report.
+
 Dated Dec 13, 2026 (ET). Written for a Grok Bot on a different account that knows nothing about this project.
 
 **Authority.** docs/OWNER-RULES-LEDGER.md is the authority. This file restates every ledger rule in working order and adds the operating details learned while building v1 to v1.2. If this file and the ledger ever disagree, follow the ledger, then fix this file the same day. Do not drop or soften a rule when you edit either file; add new owner rules to the ledger the day Alex gives them, and link them here.

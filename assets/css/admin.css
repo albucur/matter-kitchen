@@ -1,7 +1,7 @@
 /* Matter Kitchen · Professor / Demo surfaces and the CONSOLE */
 .mk-show-answers { background: var(--cobalt); color: #fff; border-color: var(--blue); }
 html.mk-mode-prof .mk-ro-note, html.mk-mode-demo .mk-ro-note { display: block; }
-.mk-ro-note { display: none; font-size: .8rem; color: var(--link); }
-#console .mk-table td, #console .mk-table th { font-size: .82rem; }
+.mk-ro-note { display: none; font-size: max(16px, .8rem); color: var(--link); }
+#console .mk-table td, #console .mk-table th { font-size: max(16px, .82rem); }
 #console textarea { margin: .4rem 0; }
 .mk-console-head { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }

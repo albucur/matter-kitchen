@@ -1,0 +1,1 @@
+Barlow Semi Condensed and IBM Plex Mono, SIL Open Font License 1.1. Vendored locally so the app works offline.

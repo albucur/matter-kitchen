@@ -1,4 +1,4 @@
-/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Chapter I: 8 records (docs/plans/ch1-script.md §6). */
+/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). */
 window.MK_RECORDS = {
  "list": [
   [
@@ -94,7 +94,7 @@ window.MK_RECORDS = {
       ],
       [
        "v",
-       "Case open. Chapter V closes it."
+       "Case open. Batch V closes it."
       ]
      ]
     }
@@ -228,7 +228,7 @@ window.MK_RECORDS = {
      "lines": [
       [
        "v",
-       "Dissolved particles get in the way of freezing. That’s concentration, Chapter IV."
+       "Dissolved particles get in the way of freezing. That’s concentration, Batch IV."
       ],
       [
        "v",

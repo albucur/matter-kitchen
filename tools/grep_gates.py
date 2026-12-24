@@ -30,6 +30,13 @@ scan('CDN hosts anywhere', r'cdn\.jsdelivr|unpkg\.com|cdnjs|googleapis\.com|gsta
 scan('raw Markdown leaks in UI (**bold**, ## head)', r'''["'>][^"'<]*\*\*[A-Za-z][^*]*\*\*|["'>]\s*#{2,} ''', ship)
 scan('secret-looking tokens', r'ghp_[A-Za-z0-9]{20,}|github_pat_|gho_[A-Za-z0-9]{20,}|\bsk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY|xox[baprs]-', files)
 scan('password / token assignments', r'''(password|passcode|secret|api[_-]?key|token)\s*[:=]\s*["'][^"']{4,}["']''', ship)
+# Player-facing wording: the word "lesson", school words, sister-app carry-overs and a hard-coded player name
+# must not appear in anything a player can read (comments and code identifiers are not scanned).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import visible_strings
+for label, found in visible_strings.scan().items():
+    print('%-46s %d' % (label, len(found)))
+    if found: fails.append((label, ['%s:%d %s' % (h[0], h[1], h[2]) for h in found[:8]]))
 adm = open(os.path.join(ROOT, 'assets/js/admin.js')).read()
 m1 = re.search(r"'([^']*)'\s*/\*MK_HASH_PROF\*/", adm); m2 = re.search(r"'([^']*)'\s*/\*MK_HASH_DEMO\*/", adm)
 prof_locked = bool(m1 and m1.group(1) == '')

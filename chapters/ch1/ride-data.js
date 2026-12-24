@@ -1,4 +1,4 @@
-/* Matter Kitchen · Chapter I CASS ASKS checkride: 30 items (8 / 8 / 8 / 6), docs/plans/ch1-checkride-plan.md.
+/* Matter Kitchen · Batch I CASS ASKS checkride: 30 items (8 / 8 / 8 / 6), docs/plans/ch1-checkride-plan.md.
    heavy / heavyNote are data only and are never shown. tests/verify_answers.py recomputes every ans() over 200 seeds. */
 (function () {
   var AW = { H: 1.008, C: 12.011, N: 14.007, O: 15.999, Na: 22.990, Mg: 24.305, Cl: 35.45, Fe: 55.845, Cu: 63.546, He: 4.0026 };

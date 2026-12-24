@@ -18,6 +18,7 @@ run "$PY" tools/test_fit.py
 run "$PY" tools/test_v1.py
 run "$PY" tools/test_m1a.py
 run "$PY" tools/test_contrast.py
+run "$PY" tools/test_typefloor.py
 run python3 tools/grep_gates.py
 rm -f /tmp/mk-gate.out
 GG_RC=$GG_RC python3 - <<'PYX'

@@ -1,35 +1,55 @@
-/* Matter Kitchen · chapter table (one place). status: 'open' | 'building' | 'soon'.
-   built:false keeps lesson links inert until the chapter's pages ship. */
+/* Matter Kitchen · the Batch table (one place). Nine Batches and the Finale, THE GRAND BATCH.
+   status: 'open' | 'soon'. built:false keeps Bench File links inert until that Batch ships.
+   (Internal key "lessons" lists the Bench Files; the word never appears on screen.) */
 (function () {
   var C = [
     { n: 1, roman: 'I', title: 'What Is Stuff?', status: 'open', built: true, icon: 'drop', zone: ['water'],
       material: 'Clean water and salt', jars: ['CLEAN WATER', 'SALT'],
+      arc: 'The rain tank split overnight. There is one copper pot, one fire, the sea and six hours of daylight.',
       people: 'Lavoisier · Marie-Anne Paulze Lavoisier · Priestley · Proust · Dalton · Avogadro · Cannizzaro',
       lessons: [
-        { f: 1, code: 'I.1', title: 'The Sealed Scale', toy: 'SEALED SCALE', field: 'The Leaky Ledger' },
-        { f: 2, code: 'I.2', title: 'Seawater Is a Crowd', toy: 'STILL & PAN', field: 'Sundown Ration' },
-        { f: 3, code: 'I.3', title: 'Fixed Ratios', toy: 'RATIO FORGE', field: 'Glaze Lab' },
-        { f: 4, code: 'I.4', title: 'Counting by Weighing', toy: 'MOLE COUNTER', field: 'Cargo Manifest' },
-        { f: 5, code: 'I.5', title: 'Air Has Weight', stretch: true, toy: 'BALLOON BENCH', field: 'Signal Balloon' }
+        { f: 1, code: 'I.1', title: 'The Sealed Scale', toy: 'SEALED SCALE', field: 'The Leaky Ledger', thumb: 'assets/art/ch1/p1.jpg' },
+        { f: 2, code: 'I.2', title: 'Seawater Is a Crowd', toy: 'STILL & PAN', field: 'Sundown Ration', thumb: 'assets/art/ch1/p12.jpg' },
+        { f: 3, code: 'I.3', title: 'Fixed Ratios', toy: 'RATIO FORGE', field: 'Glaze Lab', thumb: 'assets/art/ch1/p23.jpg' },
+        { f: 4, code: 'I.4', title: 'Counting by Weighing', toy: 'MOLE COUNTER', field: 'Cargo Manifest', thumb: 'assets/art/ch1/p34.jpg' },
+        { f: 5, code: 'I.5', title: 'Air Has Weight', stretch: true, toy: 'BALLOON BENCH', field: 'Signal Balloon', thumb: 'assets/art/ch1/p45.jpg' }
       ] },
     { n: 2, roman: 'II', title: 'The Outer Shell', status: 'soon', icon: 'spectrum', zone: ['shelter'], material: 'The Element Map', jars: ['ELEMENT MAP'],
-      people: 'Bunsen · Kirchhoff · Mendeleev · Moseley', lessons: ['Fingerprints of Light', "Mendeleev's Gaps", "Moseley's Numbers", 'Shell Stacker', 'Size and Greed'] },
+      arc: 'The survey crew brings back rocks nobody can name. A shelter needs the right ones.',
+      people: 'Bunsen · Kirchhoff · Mendeleev · Moseley',
+      lessons: ['Same Name, Different Weight', 'Fingerprints of Light', 'The Gaps That Spoke', 'Shell Stacker', 'Size and Greed'] },
     { n: 3, roman: 'III', title: 'Sticking Together', status: 'soon', icon: 'bond', zone: ['shelter', 'water'], material: 'Glass', jars: ['GLASS'],
-      people: 'G. N. Lewis · Pauling', lessons: ['The Tug-of-War', 'Why Salt Cracks', 'Why Metal Bends', 'Sand Into Glass', 'The Bond Ledger'] },
+      arc: 'Jars break, the water store needs vessels, and the beach is all sand.',
+      people: 'G. N. Lewis · Pauling',
+      lessons: ['The Tug-of-War', 'Why Salt Cracks', 'Why Metal Bends', 'Sand Into Glass', 'The Bond Ledger'] },
     { n: 4, roman: 'IV', title: 'Shape Is Everything', status: 'soon', icon: 'soap', zone: ['health'], material: 'Soap', jars: ['SOAP'],
-      people: 'Gillespie · Nyholm · Agnes Pockels', lessons: ['Electron Pairs Push', 'The Weird Water Molecule', 'Like Dissolves Like', 'Two-Faced Molecules', 'The Lye Problem'] },
+      arc: 'Sickness is moving through the colony, water alone will not lift grease, and the steps are iced.',
+      people: 'Gillespie · Nyholm · Agnes Pockels',
+      lessons: ['Electron Pairs Push', 'The Weird Water Molecule', 'Like Dissolves Like', 'The Crowd Changes the Rules', 'Two-Faced Molecules'] },
     { n: 5, roman: 'V', title: 'Downhill', status: 'soon', icon: 'anvil', zone: ['shelter'], material: 'Iron and steel', jars: ['IRON & STEEL'],
-      people: 'Gibbs · Clausius · Darby', lessons: ['Which Way Is Downhill?', 'The Messy Side', "Gibbs' Ledger", 'Stealing Oxygen', 'Carbon Just Right'] },
+      arc: 'The shelter needs nails and beams. The cliff has red ore and the forest has char.',
+      people: 'Gibbs · Clausius · Darby',
+      lessons: ['Who Runs Out First', 'Keeping Score of Heat', 'Every Road, Same Height', 'The Messy Side', 'Stealing Oxygen'] },
     { n: 6, roman: 'VI', title: 'Speed Limits', status: 'soon', icon: 'wheat', zone: ['food'], material: 'Ammonia and fertiliser', jars: ['FERTILISER'],
-      people: 'Haber · Bosch', lessons: ['Collisions', 'The Hill', 'Shortcut Over the Hill', 'Count Equilibrium Pushes Back', 'Bread From Air'] },
-    { n: 7, roman: 'VII', title: 'Electron Traffic', status: 'soon', icon: 'battery', zone: ['power'], material: 'Batteries', jars: ['BATTERY'],
-      people: 'Galvani · Volta · Davy · Faraday', lessons: ['Baron Rust', 'Who Wants Electrons More?', 'The Pile', 'Running It Backwards', 'The Sacrificial Shield'] },
-    { n: 8, roman: 'VIII', title: 'Long Chains', status: 'soon', icon: 'chain', zone: ['food', 'shelter'], material: 'Polymers and fibres', jars: ['FIBRES'],
-      people: 'Wöhler · Kekulé · Staudinger · Carothers', lessons: ["Carbon's Four Arms", 'Rings and Handles', 'No Life Force Required', 'Giant Molecules', 'Stronger Than Steel'] },
-    { n: 9, roman: 'IX', title: 'Molecules That Heal', status: 'soon', icon: 'cross', zone: ['health'], material: 'Medicine', jars: ['MEDICINE'],
-      people: 'Stone · Fleming · Florey · Chain · Heatley · Hodgkin', lessons: ['Willow Bark', 'Lock and Key', 'Seeing With X-rays', 'Designing on Purpose', 'The Arms Race'] },
-    { n: 10, roman: 'F', title: 'Finale · The All-Up', status: 'soon', icon: 'hospital', zone: ['water', 'food', 'shelter', 'power', 'health'], material: 'Field hospital', jars: [],
-      people: 'Every earlier figure · Lise Meitner (STOREROOM)', lessons: ['KILL ONE RULE', 'ALL-UP SYNTHESIS', 'UNFINISHED BLUEPRINTS'] }
+      arc: 'The soil is spent and the seed store will not last. The air above the field is four fifths nitrogen.',
+      people: 'Haber · Bosch',
+      lessons: ['Collisions', 'The Hill', 'A Shortcut Over the Hill', 'The Count Pushes Back', 'Bread From Air'] },
+    { n: 7, roman: 'VII', title: 'Acids and Bases', status: 'soon', icon: 'flask', zone: ['health', 'food'], material: 'Skin-safe soap and kitchen ferments', jars: ['MILD SOAP', 'FERMENTS'],
+      arc: 'The soap stings, food spoils, and the infirmary needs steady conditions.',
+      people: 'Arrhenius · Brønsted · Lowry · Sørensen',
+      lessons: ['What Makes It Sour?', 'A Ladder of Tens', 'Strong Is Not Concentrated', 'The Shock Absorber', 'The Turning Point'] },
+    { n: 8, roman: 'VIII', title: 'Electron Traffic', status: 'soon', icon: 'battery', zone: ['power'], material: 'Batteries and hull protection', jars: ['BATTERY', 'HULL GUARD'],
+      arc: 'The radio is dead and the iron fittings on the boat are rotting.',
+      people: 'Galvani · Volta · Davy · Faraday',
+      lessons: ['Follow the Electron', 'Who Wants Them More?', 'The Pile', 'Running It Backwards', 'The Sacrificial Shield'] },
+    { n: 9, roman: 'IX', title: 'Long Chains and Molecules That Heal', status: 'soon', icon: 'chain', zone: ['food', 'shelter', 'health'], material: 'Fibres and medicine', jars: ['FIBRES', 'MEDICINE'],
+      arc: 'Nets and ropes are failing, and an infection is spreading.',
+      people: 'Wöhler · Kekulé · Carothers · Fleming · Hodgkin',
+      lessons: ["Carbon's Four Arms", 'Handles', 'Giant Chains', 'Lock and Key', 'Seeing, Then Designing'] },
+    { n: 10, roman: 'F', title: 'The Grand Batch', finale: true, status: 'soon', icon: 'hospital', zone: ['water', 'food', 'shelter', 'power', 'health'], material: 'Field hospital', jars: ['FIELD HOSPITAL'],
+      arc: 'A storm, casualties on the way, and only rock, air and seawater. Opens when all nine Batches are sealed.',
+      people: 'Every earlier figure',
+      lessons: ['THE BLANK RUN', 'THE FINAL ACID TEST', 'STILL ON THE BENCH'] }
   ];
   var ZONES = [
     { id: 'water', label: 'WATER' }, { id: 'food', label: 'FOOD' }, { id: 'shelter', label: 'SHELTER' },
