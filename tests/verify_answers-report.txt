@@ -354,8 +354,8 @@ PASS card example vrms N2 298.15 K: key 515.0 matches 515.238 (to 0 dp)
 PASS card example vrms N2 300 K: key 517.0 matches 516.834 (to 0 dp)
 PASS card example density seawater: key 1.025 matches 1.025 (to 3 dp)
 PASS card example mixcomp salt fraction: key 0.035 matches 0.035122 (to 3 dp)
-PASS STOREROOM has 8 Chapter I records
-PASS records unlock after I.1 x3, I.2 x2, I.3, I.4, I.5
+PASS STOREROOM has 7 Batch I records (the rink-salt Cold Case now sits under Batch IV)
+PASS records unlock after I.1 x3, I.2, I.3, I.4, I.5
 PASS every record has panels
 PASS every record thumbnail exists
 PASS unverified (check) facts left out of the records

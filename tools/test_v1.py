@@ -131,7 +131,7 @@ try:
     # chapter picker
     page.goto(BASE + 'chapters/ch1/index.html'); page.wait_for_load_state('networkidle')
     ok(page.locator('.mk-ltile').count() == 5 and page.locator('.mk-ltile.done').count() == 5, 'picker: 5 lesson tiles, all done')
-    ok(page.locator('.mk-rtile').count() == 8 and page.locator('.mk-rtile.sealed').count() == 0, 'picker: 8 STOREROOM thumbnails, all open')
+    ok(page.locator('.mk-rtile').count() == 7 and page.locator('.mk-rtile.sealed').count() == 0, 'picker: 7 Batch I STOREROOM thumbnails, all open (rink-salt Cold Case moved to Batch IV)')
     ok(page.locator('#unlock .mk-unlock.on').count() == 1, 'picker: CLEAN WATER AND SALT online')
     page.screenshot(path=os.path.join(SHOTS, 'flow-picker-done.png'), full_page=True)
     page.goto(BASE + 'archive/record.html?id=phlogcase&from=ch1'); page.wait_for_load_state('networkidle')
@@ -187,7 +187,7 @@ try:
         page = ctx.new_page(); errs, ext, bad = [], [], []; wire(page, errs, ext, bad)
         page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
         # wrong passcode in the unlock UI
-        page.locator('[data-demo-btn]').click(); page.wait_for_selector('#mk-pass-in')
+        page.locator('#menuBtn').click(); page.locator('[data-demo-toggle]').click(); page.wait_for_selector('#mk-pass-in')
         page.fill('#mk-pass-in', 'not-the-passcode'); page.click('#mk-pass form button[type=submit]'); page.wait_for_timeout(500)
         ok('Wrong passcode' in page.inner_text('#mk-pass .mk-pass-msg'), 'demo: wrong passcode in the unlock UI shows Wrong passcode')
         ok(not demo_on(page), 'demo: wrong passcode does not unlock Demo mode')
@@ -195,14 +195,15 @@ try:
         # correct passcode in the unlock UI
         page.wait_for_timeout(2500)   # let the wrong-try lockout expire
         page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
-        page.locator('[data-demo-btn]').click(); page.wait_for_selector('#mk-pass-in')
+        page.locator('#menuBtn').click(); page.locator('[data-demo-toggle]').click(); page.wait_for_selector('#mk-pass-in')
         page.fill('#mk-pass-in', DEMO); page.click('#mk-pass form button[type=submit]')
         ok(wait_demo(page), 'demo: the Demo passcode entered in the unlock UI unlocks Demo mode (banner + mk-mode-demo)')
         ok(page.locator('#mk-pass').count() == 0, 'demo: the unlock dialog closes after a correct passcode')
         ok(page.evaluate("MKAdmin.readOnly()") and page.evaluate("MKAdmin.unlockAll()"), 'demo: Demo mode is read-only and opens everything')
-        ok(page.inner_text('[data-demo-btn]').strip() == 'EXIT DEMO', 'demo: hub button reads EXIT DEMO')
+        ok((page.click('#menuBtn'), page.inner_text('[data-demo-toggle]'))[1].strip() == 'EXIT DEMO', 'demo: hub button reads EXIT DEMO')
         before = page.evaluate("localStorage.getItem('mk.v1')")
         page.evaluate("MK.markDone(1,'f5')")
+        page.keyboard.press('Escape')
         ok(page.evaluate("localStorage.getItem('mk.v1')") == before, 'demo: progress is not saved in Demo mode')
         # what Demo mode does: locked content opens, progress is not saved
         page.goto(BASE + 'chapters/ch1/index.html'); page.wait_for_load_state('networkidle')
@@ -230,16 +231,32 @@ try:
         ok(demo_on(page), 'demo: Demo mode persists across pages in the same tab')
         ok(not errs, 'demo: zero console errors (%s)' % errs[:3]); ok(not ext, 'demo: zero off-site requests')
         ctx.close()
-    # Professor mode stays locked (hash empty): long-press the build label, submit anything
+    # Professor mode (v1.3, M1E): passcode set as a SHA-256 hash; unlock checked with the value from the environment only
+    PROF = os.environ.get('MK_ADMIN_PASSWORD', '') or DEMO
+    def prof_on(pg):
+        return pg.evaluate("document.documentElement.classList.contains('mk-mode-prof') && sessionStorage.getItem('mk.mode') === 'prof'")
     ctx = br.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block')
     page = ctx.new_page(); errs, ext, bad = [], [], []; wire(page, errs, ext, bad)
     page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
+    ok(page.evaluate("MKAdmin.configured('prof')"), 'prof: a Professor passcode is configured on this build')
     b = page.locator('.mk-build').first.bounding_box()
     page.mouse.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2); page.mouse.down(); page.wait_for_timeout(3400); page.mouse.up(); page.wait_for_timeout(300)
     ok(page.locator('#mk-pass').count() == 1 and 'PROFESSOR' in page.inner_text('#mk-pass h2'), 'prof: 3 s long press opens the Professor dialog')
-    page.fill('#mk-pass-in', DEMO or 'anything'); page.click('#mk-pass form button[type=submit]'); page.wait_for_timeout(500)
-    ok('No passcode is set' in page.inner_text('#mk-pass .mk-pass-msg'), 'prof: Professor mode stays locked (no passcode set on this build)')
-    ok(not page.evaluate("document.documentElement.classList.contains('mk-mode-prof')") and page.evaluate("sessionStorage.getItem('mk.mode')") is None, 'prof: nothing unlocks Professor mode, not even the Demo passcode')
+    page.fill('#mk-pass-in', 'not-the-passcode'); page.click('#mk-pass form button[type=submit]'); page.wait_for_timeout(500)
+    ok('Wrong passcode' in page.inner_text('#mk-pass .mk-pass-msg'), 'prof: wrong passcode is refused')
+    ok(not prof_on(page), 'prof: wrong passcode does not unlock Professor mode')
+    page.wait_for_timeout(3000)
+    if not PROF:
+        ok(False, 'prof: no Professor or Demo passcode in the environment; unlock check cannot run')
+    else:
+        if page.locator('#mk-pass-in').count() == 0:
+            b = page.locator('.mk-build').first.bounding_box()
+            page.mouse.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2); page.mouse.down(); page.wait_for_timeout(3400); page.mouse.up(); page.wait_for_timeout(300)
+        page.fill('#mk-pass-in', PROF); page.click('#mk-pass form button[type=submit]'); page.wait_for_timeout(900)
+        ok(prof_on(page), 'prof: the Professor passcode unlocks Professor mode')
+        ok(page.locator('.mk-banner:not([hidden])').count() == 1 and 'PROFESSOR MODE' in page.inner_text('.mk-banner'), 'prof: PROFESSOR MODE banner shows')
+        page.goto(BASE + 'admin/index.html'); page.wait_for_load_state('networkidle')
+        ok(page.locator('#code').count() == 1, 'prof: the Professor console opens in Professor mode')
     ctx.close()
     # ---------- offline with the Service Worker ----------
     ctx = br.new_context(viewport={'width': 1180, 'height': 820})

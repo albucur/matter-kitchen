@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="../../">
+<html lang="en" data-root="../../" class="mk-framed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,19 +9,35 @@
 <link rel="stylesheet" href="../../assets/css/shared.css">
 <link rel="stylesheet" href="../../assets/css/admin.css">
 <link rel="stylesheet" href="ch1.css">
+<link rel="stylesheet" href="../../assets/css/shell.css">
 </head>
 <body>
-<header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="../../index.html">Back</a><h1>BATCH I · WHAT IS STUFF? <span class="mk-sub">Material: clean water and salt</span></h1><div class="mk-ribbon"></div></header>
-<main class="mk-wrap" id="ch">
-  <section class="mk-ch-hero"><img src="../../assets/art/ch1/p1.jpg" alt="{NAME} and Cass at the colony kitchen bench beside a brass balance and a pot of seawater" width="576" height="432">
+<div class="mk-frame mk-page">
+  
+<header class="mk-bar-top mk-top">
+    <a class="mk-key mk-backkey" data-return data-trail-back href="../../index.html">◂ BACK</a>
+    <span class="mk-led" aria-hidden="true"></span>
+    <div class="mk-titles"><div class="mk-kicker">Batch I · Bench Files, Acid Test and Storeroom</div><h1 class="mk-title">Batch I · What Is Stuff?</h1></div>
+    <nav class="mk-strip" aria-label="Controls"><a class="mk-key brass" href="../../index.html">◂ THE KITCHEN</a></nav>
+  </header>
+<div class="mk-fmain"><div class="mk-fscroll" tabindex="0"><main class="mk-wrap" id="ch">
+  <section class="mk-ch-hero"><img class="mk-opener" src="../../assets/art/batch1/opener.webp" alt="Dawn at Saltmarsh Landing: {NAME} and Cass at the coastal bench beside a split rain tank and a copper pot, the sea behind them" width="1280" height="720">
     <div><p class="mk-brief">The colony has seawater, driftwood and a broken Synthesizer. Before it can cook anything, it needs a ledger that balances: what stuff is made of, how much of it there is, and how to count atoms by weighing.</p>
     <p class="mk-small">People in this Batch: Lavoisier · Marie-Anne Paulze Lavoisier · Priestley · Proust · Dalton · Avogadro · Cannizzaro</p>
     <div id="unlock"></div></div></section>
   <h2 class="mk-h2i" data-icon="book">BENCH FILES</h2><div class="mk-lgrid" id="lessons"></div>
   <h2 class="mk-h2i" data-icon="ride">ACID TEST · CASS ASKS</h2><div id="ride"></div>
   <h2 class="mk-h2i" data-icon="archive">STOREROOM · BATCH I</h2><div class="mk-rgrid" id="records"></div>
-</main>
-<div class="mk-build">build v1.2</div>
+  <div id="closer"></div>
+</main></div>
+    <div class="mk-scrollkeys"><button type="button" class="mk-key" data-scroll="up" aria-label="Scroll up">▲</button><button type="button" class="mk-key" data-scroll="down">▼ MORE</button></div>
+</div>
+<footer class="mk-bar-bot">
+    <a class="mk-key" data-return data-trail-back href="../../index.html">◂ BACK</a>
+    <div class="mk-instr"><span class="mk-instr-label">BENCH INSTRUCTIONS</span><span class="mk-go" aria-hidden="true"></span><span class="mk-prompt" id="mkPrompt" role="status">Pick a Bench File, or open the Acid Test when all five are sealed</span></div>
+    <div class="mk-build" title="build label">build v1.3</div>
+  </footer>
+</div>
 <script src="../../assets/js/store.js"></script>
 <script src="../../assets/js/name.js"></script>
 <script src="../../assets/js/admin.js"></script>
@@ -37,10 +53,11 @@
   function paint() {
     document.getElementById('lessons').innerHTML = c.lessons.map(function (l, i) {
       var f = 'f' + l.f, done = MK.subDone(1, f), st = MK.lessonStars(1, f);
-      return '<a class="mk-ltile' + (done ? ' done' : '') + '" href="f' + l.f + '/index.html"><img src="' + R + 'assets/art/ch1/p' + first[i] + '.jpg" alt="" width="576" height="432" loading="lazy"><span class="mk-lbody"><span class="mk-kind">' + MKIcons.svg('story', 16) + l.code + (l.stretch ? ' · STRETCH' : '') + '</span><b>' + esc(l.title) + '</b><span class="mk-small">BENCH RUN: ' + esc(l.toy) + ' · BATCH TEST: ' + esc(l.field) + '</span>' + stars(st) + '</span></a>';
+      return '<a class="mk-ltile' + (done ? ' done' : '') + '" href="f' + l.f + '/index.html"><img src="' + R + l.thumb + '" alt="" width="960" height="720" loading="lazy"><span class="mk-lbody"><span class="mk-kind">' + MKIcons.svg('story', 16) + l.code + (l.stretch ? ' · STRETCH' : '') + '</span><b>' + esc(l.title) + '</b><span class="mk-small">BENCH RUN: ' + esc(l.toy) + ' · BATCH TEST: ' + esc(l.field) + '</span>' + stars(st) + '</span></a>';
     }).join('');
     var all = MK.chapterDone(1) || MKAdmin.unlockAll(), n = c.lessons.filter(function (l) { return MK.subDone(1, 'f' + l.f); }).length;
     document.getElementById('unlock').innerHTML = '<div class="mk-unlock' + (all ? ' on' : '') + '"><span class="mk-kind">' + MKIcons.svg(all ? 'unlock' : 'lock', 16) + 'MATERIAL UNLOCKED · ' + n + ' of 5 files done</span><h3>CLEAN WATER AND SALT' + (all ? ' (ONLINE)' : '') + '</h3><p>' + (all ? 'Two jars glowing. Colony WATER: green.' + (MK.certified(1) ? ' BATCH CERTIFIED.' : ' Pass CASS ASKS tier 3 to certify the batch.') : 'SEALED · finish all Batch I Bench Files to light the jars.') + '</p></div>';
+    document.getElementById('closer').innerHTML = MK.chapterDone(1) ? '<figure class="mk-closer"><img src="' + R + c.closer + '" alt="Sunset: a jar of freshly condensed clean water and a jar of harvested sea salt crystals beside a brass seal, on the coastal bench" width="1280" height="720"><figcaption>BATCH I SEALED · CLEAN WATER AND SALT</figcaption></figure>' : '';
     var rideOpen = all, ride = MK.ride(1);
     document.getElementById('ride').innerHTML = '<a class="mk-ridetile' + (rideOpen ? '' : ' locked') + '" href="ride.html?from=ch1"><img src="' + R + 'assets/art/cast/cass-examiner.jpg" alt="Cass, the examiner" width="96" height="96"><span><b>' + MKIcons.svg('ride', 24) + 'CASS ASKS</b><span>' + (rideOpen ? 'Four tiers: Kitchen Bench, Foundry, Refinery and one more nobody mentions. ' + (ride.t1 && ride.t1.passed ? 'Tier 1 passed.' : '') : 'Opens when all five Bench Files are sealed. You can look, but the examiner won’t ask yet.') + '</span></span></a>';
     document.getElementById('records').innerHTML = MK_RECORDS.list.filter(function (x) { return x[0] === 1; }).map(function (x) {
@@ -51,5 +68,7 @@
   paint(); window.addEventListener('mk:restore', paint); window.addEventListener('pageshow', paint);
 })();
 </script>
+<script src="../../assets/js/ui.js"></script>
+<script src="../../assets/js/frame.js"></script>
 </body>
 </html>

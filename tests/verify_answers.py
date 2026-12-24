@@ -216,13 +216,15 @@ for label, val, want, dp in EX: near(float(want), sp.N(val), dp, 'card example '
 
 # ---------- STOREROOM ----------
 rec = D['records']; rows = [r for r in rec['list'] if r[0] == 1]
-ok(len(rows) == 8, 'STOREROOM has 8 Chapter I records')
-ok(sorted(r[5] for r in rows) == [1, 1, 1, 2, 2, 3, 4, 5], 'records unlock after I.1 x3, I.2 x2, I.3, I.4, I.5')
+ok(len(rows) == 7, 'STOREROOM has 7 Batch I records (the rink-salt Cold Case now sits under Batch IV)')
+ok(sorted(r[5] for r in rows) == [1, 1, 1, 2, 3, 4, 5], 'records unlock after I.1 x3, I.2, I.3, I.4, I.5')
 ok(all(r[4] in rec['recs'] and rec['recs'][r[4]]['panels'] for r in rows), 'every record has panels')
 ok(all(os.path.exists(os.path.join(ROOT, 'archive', rec['recs'][r[4]]['thumb'])) for r in rows), 'every record thumbnail exists')
 blob = json.dumps(rec)
 ok('Jacques-Louis David' not in blob and '(check' not in blob, 'unverified (check) facts left out of the records')
-ok(sum(1 for r in rows if rec['recs'][r[4]].get('closedIn')) == 2, 'two cold cases carry CLOSED IN links')
+ok(sum(1 for r in rec['list'] if rec['recs'][r[4]].get('closedIn')) == 2, 'two cold cases carry CLOSED IN links')
+rink = [r for r in rec['list'] if r[4] == 'rinksalt']
+if not (len(rink) == 1 and rink[0][0] == 4 and rink[0][5] == 4 and 'IV.4' in rec['recs']['rinksalt']['closedIn']['label']): fails.append('the rink-salt Cold Case is not filed under Batch IV / IV.4')
 
 os.makedirs(os.path.join(HERE, 'answer-keys'), exist_ok=True)
 json.dump({'chapter': 1, 'tolDefault': TOL, 'items': key_out, 'toyKeys': K}, open(os.path.join(HERE, 'answer-keys', 'ch1.json'), 'w'), indent=1)

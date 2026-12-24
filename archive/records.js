@@ -34,12 +34,12 @@ window.MK_RECORDS = {
    2
   ],
   [
-   1,
+   4,
    "COLD CASE",
    "Why does salt melt the rink steps?",
    "The arena crew salts icy steps. Why does that work below 0 °C?",
    "rinksalt",
-   2
+   4
   ],
   [
    1,
@@ -239,7 +239,7 @@ window.MK_RECORDS = {
    ],
    "closedIn": {
     "href": "../index.html",
-    "label": "CLOSED IN Ch IV › (IV.3, concentration)"
+    "label": "CLOSED IN BATCH IV › (IV.4, the crowd changes the rules)"
    }
   },
   "colourblind": {

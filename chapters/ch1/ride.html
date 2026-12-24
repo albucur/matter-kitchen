@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="../../">
+<html lang="en" data-root="../../" class="mk-framed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,11 +10,26 @@
 <link rel="stylesheet" href="../../assets/css/deck.css">
 <link rel="stylesheet" href="../../assets/css/ride.css">
 <link rel="stylesheet" href="../../assets/css/admin.css">
+<link rel="stylesheet" href="../../assets/css/shell.css">
 </head>
 <body>
-<header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="index.html">Back</a><h1>CASS ASKS · BATCH I <span class="mk-sub">What Is Stuff? · the Acid Test</span></h1><div class="mk-ribbon"></div></header>
-<main class="mk-wrap"><div id="ride"></div></main>
-<div class="mk-build">build v1.2</div>
+<div class="mk-frame mk-page">
+  
+<header class="mk-bar-top mk-top">
+    <a class="mk-key mk-backkey" data-return data-trail-back href="../../index.html">◂ BACK</a>
+    <span class="mk-led" aria-hidden="true"></span>
+    <div class="mk-titles"><div class="mk-kicker">Acid Test I · What Is Stuff?</div><h1 class="mk-title">Cass Asks · Batch I</h1></div>
+    <nav class="mk-strip" aria-label="Controls"><a class="mk-key brass" href="../../index.html">◂ THE KITCHEN</a></nav>
+  </header>
+<div class="mk-fmain"><div class="mk-fscroll" tabindex="0"><main class="mk-wrap"><div id="ride"></div></main></div>
+    <div class="mk-scrollkeys"><button type="button" class="mk-key" data-scroll="up" aria-label="Scroll up">▲</button><button type="button" class="mk-key" data-scroll="down">▼ MORE</button></div>
+</div>
+<footer class="mk-bar-bot">
+    <a class="mk-key" data-return data-trail-back href="../../index.html">◂ BACK</a>
+    <div class="mk-instr"><span class="mk-instr-label">BENCH INSTRUCTIONS</span><span class="mk-go" aria-hidden="true"></span><span class="mk-prompt" id="mkPrompt" role="status">Cass asks: answer each question with its units</span></div>
+    <div class="mk-build" title="build label">build v1.3</div>
+  </footer>
+</div>
 <script src="../../assets/js/store.js"></script>
 <script src="../../assets/js/name.js"></script>
 <script src="../../assets/js/admin.js"></script>
@@ -39,5 +54,7 @@ MKAdmin.mountReturns({ href: 'index.html', label: 'Batch I' });
   host.innerHTML = '<div class="mk-card mk-ride-locked"><h2>THE EXAMINER IS WAITING</h2><p>CASS ASKS opens when all five Batch I Bench Files are sealed. You have ' + n + ' of 5.</p><p><a class="mk-btn mk-btn-hot" href="index.html">BACK TO BATCH I</a></p></div>';
 })();
 </script>
+<script src="../../assets/js/ui.js"></script>
+<script src="../../assets/js/frame.js"></script>
 </body>
 </html>

@@ -39,11 +39,11 @@ for label, found in visible_strings.scan().items():
     if found: fails.append((label, ['%s:%d %s' % (h[0], h[1], h[2]) for h in found[:8]]))
 adm = open(os.path.join(ROOT, 'assets/js/admin.js')).read()
 m1 = re.search(r"'([^']*)'\s*/\*MK_HASH_PROF\*/", adm); m2 = re.search(r"'([^']*)'\s*/\*MK_HASH_DEMO\*/", adm)
-prof_locked = bool(m1 and m1.group(1) == '')
+prof_set = bool(m1 and re.fullmatch(r'[0-9a-f]{64}', m1.group(1)))   # v1.3 (M1E): Professor mode enabled, stored as a SHA-256 hash only
 demo_set = bool(m2 and re.fullmatch(r'[0-9a-f]{64}', m2.group(1)))
-print('%-46s %s' % ('Professor hash empty (locked)', 'yes' if prof_locked else 'NO'))
+print('%-46s %s' % ('Professor hash is a SHA-256 hex (set)', 'yes' if prof_set else 'NO'))
 print('%-46s %s' % ('Demo hash is a SHA-256 hex (set)', 'yes' if demo_set else 'NO'))
-if not prof_locked: fails.append(('Professor hash is not empty', []))
+if not prof_set: fails.append(('Professor hash missing or not a SHA-256 hex', []))
 if not demo_set: fails.append(('Demo hash missing or not a SHA-256 hex', []))
 envs = [v for v in (os.environ.get('MK_ADMIN_PASSWORD'), os.environ.get('MK_DEMO_PASSCODE')) if v]
 if os.environ.get('MK_DEMO_PASS'): envs.append(os.environ['MK_DEMO_PASS'])

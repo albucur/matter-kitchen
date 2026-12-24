@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="../../../">
+<html lang="en" data-root="../../../" class="mk-framed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,16 +10,32 @@
 <link rel="stylesheet" href="../../../assets/css/deck.css">
 <link rel="stylesheet" href="../../../assets/css/admin.css">
 <link rel="stylesheet" href="../ch1.css">
+<link rel="stylesheet" href="../../../assets/css/shell.css">
 </head>
 <body class="mk-lesson">
-<header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="../index.html">Back</a><h1><span class="mk-eyebrow">Batch I · Bench File I.3</span><span class="mk-ttl"><span class="mk-code">I.3</span> FIXED RATIOS</span></h1><div class="mk-ribbon"></div><div class="mk-build">build v1.2</div></header>
-<main class="mk-wrap">
-  <nav class="mk-tabs" role="tablist" aria-label="Bench File sections"><button type="button" data-tab="story" role="tab">STORY</button><button type="button" data-tab="toy" role="tab">BENCH RUN</button><button type="button" data-tab="field" role="tab">BATCH TEST</button><button type="button" data-tab="log" role="tab">BATCH NOTES</button></nav>
+<div class="mk-frame mk-page">
+  
+<header class="mk-bar-top mk-top">
+    <a class="mk-key mk-backkey" data-return data-trail-back href="../../../index.html">◂ BACK</a>
+    <span class="mk-led" aria-hidden="true"></span>
+    <div class="mk-titles"><div class="mk-kicker">Batch I · Bench File I.3</div><h1 class="mk-title"><span class="mk-code">I.3</span> FIXED RATIOS</h1></div>
+    <nav class="mk-strip" aria-label="Controls"><a class="mk-key brass" href="../../../index.html">◂ THE KITCHEN</a></nav>
+  </header>
+<div class="mk-fmain"><div class="mk-fscroll" tabindex="0"><main class="mk-wrap">
+  <nav class="mk-tabs" role="tablist" aria-label="Bench File sections"><button type="button" data-tab="story" role="tab">STORY</button><button type="button" data-tab="toy" role="tab">BENCH RUN</button><button type="button" data-tab="field" role="tab">BATCH TEST</button><button type="button" data-tab="log" role="tab">LAB NOTEBOOK</button></nav>
   <section data-panel="story" id="story" class="mk-tabpanel"><div id="story-root"></div></section>
   <section data-panel="toy" id="toy" class="mk-tabpanel" hidden><h2 class="mk-paneltitle">BENCH RUN · RATIO FORGE</h2><div id="toy-root"></div></section>
   <section data-panel="field" id="field" class="mk-tabpanel" hidden><h2 class="mk-paneltitle">BATCH TEST · The Glaze Lab</h2><div id="field-root"></div></section>
-  <section data-panel="log" id="log" class="mk-tabpanel" hidden><h2 class="mk-paneltitle">BATCH NOTES</h2><div id="log-root"></div></section>
-</main>
+  <section data-panel="log" id="log" class="mk-tabpanel" hidden><h2 class="mk-paneltitle">LAB NOTEBOOK</h2><div id="log-root"></div></section>
+</main></div>
+    <div class="mk-scrollkeys"><button type="button" class="mk-key" data-scroll="up" aria-label="Scroll up">▲</button><button type="button" class="mk-key" data-scroll="down">▼ MORE</button></div>
+</div>
+<footer class="mk-bar-bot">
+    <a class="mk-key" data-return data-trail-back href="../../../index.html">◂ BACK</a>
+    <div class="mk-instr"><span class="mk-instr-label">BENCH INSTRUCTIONS</span><span class="mk-go" aria-hidden="true"></span><span class="mk-prompt" id="mkPrompt" role="status">Read the story, then step to the Bench Run</span></div>
+    <div class="mk-build" title="build label">build v1.3</div>
+  </footer>
+</div>
 <script src="../../../assets/js/store.js"></script>
 <script src="../../../assets/js/name.js"></script>
 <script src="../../../assets/js/admin.js"></script>
@@ -40,5 +56,7 @@
 <script src="toys.js"></script>
 <script src="field.js"></script>
 <script>MKCH.init();</script>
+<script src="../../../assets/js/ui.js"></script>
+<script src="../../../assets/js/frame.js"></script>
 </body>
 </html>

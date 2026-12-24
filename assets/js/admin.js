@@ -4,7 +4,7 @@
    An empty hash means that mode cannot be unlocked on this build. Never put a plaintext passcode anywhere. */
 (function () {
   var HASH = {
-    prof: '' /*MK_HASH_PROF*/,
+    prof: '04efaf080f5a3e74e1c29d1ca6a48569382cbbcd324e8d59d2b83ef21c039f00' /*MK_HASH_PROF*/,
     demo: '04efaf080f5a3e74e1c29d1ca6a48569382cbbcd324e8d59d2b83ef21c039f00' /*MK_HASH_DEMO*/
   };
   var SHOW_DEMO_BUTTON = true;   // one constant hides the hub DEMO MODE button

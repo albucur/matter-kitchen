@@ -1,8 +1,8 @@
 /* Matter Kitchen · fixed-frame shell. Landscape: a 1180×820 stage, no page scroll, never scaled (so 16 px stays 16 px);
    narrower landscape screens flex the columns. Portrait: the same parts stack and the page scrolls. */
-html.mk-framed { font-size: 16px; }
+html.mk-framed.mk-home { font-size: 16px; }   /* home only: framed Batch pages keep the v1.1 root size, so story dialogue size is untouched */
 html.mk-framed body { margin: 0; padding: var(--banner-h) 0 0; min-height: 100vh; min-height: 100dvh; background: var(--mk-void); color: var(--mk-text);
-  font-family: var(--mk-font); font-size: 18px; line-height: 1.35; display: flex; align-items: center; justify-content: center; }
+  font-family: var(--mk-font); line-height: 1.35; display: flex; align-items: center; justify-content: center; }
 .mk-frame { width: min(100vw, 1180px); height: min(100vh, 820px); height: min(100dvh, 820px); display: grid;
   grid-template-rows: 64px minmax(0, 1fr) 64px; grid-template-columns: minmax(0, 1fr); background: var(--mk-screen); overflow: hidden; position: relative; }
 .mk-frame button, .mk-frame a.mk-hit { font-family: var(--mk-font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -46,7 +46,7 @@ html.mk-framed body { margin: 0; padding: var(--banner-h) 0 0; min-height: 100vh
 }
 @keyframes mk-ring { 50% { box-shadow: 0 0 20px rgba(242,116,48,.95); } }
 @keyframes mk-glow { 50% { text-shadow: 0 0 12px rgba(242,116,48,.7); } }
-.mk-frame .mk-build { position: static; font-family: var(--mk-mono); font-size: 16px; color: var(--mk-dim); white-space: nowrap; min-height: 44px; display: flex; align-items: center; margin: 0; background: none; border: 0; padding: 0; }
+.mk-frame .mk-build { flex: none; position: static; font-family: var(--mk-mono); font-size: 16px; color: var(--mk-dim); white-space: nowrap; min-height: 44px; display: flex; align-items: center; margin: 0; background: none; border: 0; padding: 0; right: auto; bottom: auto; }
 .mk-toast { position: absolute; right: 16px; bottom: 72px; z-index: 30; max-width: 420px; padding: 12px 16px; border-radius: 10px; background: var(--mk-paper); color: var(--mk-ink); font-weight: 600; font-size: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 
 /* THE KITCHEN home */
@@ -139,3 +139,119 @@ html.mk-framed body { margin: 0; padding: var(--banner-h) 0 0; min-height: 100vh
 .mk-frame { height: min(calc(100vh - var(--banner-h)), 820px); height: min(calc(100dvh - var(--banner-h)), 820px); }
 html.mk-framed body { min-height: calc(100dvh - var(--banner-h)); }
 @media (orientation: portrait), (max-width: 900px) { .mk-frame { height: auto; } }
+
+/* ======================= M1D: every Batch I and auxiliary page inside the fixed frame ======================= */
+.mk-frame.mk-page .mk-bar-top.mk-top { position: static; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--mk-panel); border-bottom: 1px solid var(--mk-hair); backdrop-filter: none; -webkit-backdrop-filter: none; flex-wrap: nowrap; }
+.mk-frame .mk-backkey { flex: none; }
+.mk-frame.mk-page h1.mk-title { font-size: 24px; margin: 0; flex: none; color: var(--mk-paper); }
+.mk-frame.mk-page h1.mk-title .mk-code { color: var(--mk-brass); margin-right: .25rem; }
+.mk-frame.mk-page h1.mk-title .mk-sub { display: inline; font-size: 16px; color: var(--mk-dim); margin-left: .4rem; }
+.mk-fmain { min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.mk-fscroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.mk-fmain > .mk-scrollkeys { flex: none; }
+.mk-frame.mk-page main.mk-wrap { padding-top: .6rem; padding-bottom: 1.2rem; }
+.mk-frame .mk-bar-bot > .mk-key { flex: none; }
+
+/* Bench File pages: tabs stay put, the open tab scrolls inside the frame (story fits without scrolling) */
+body.mk-lesson .mk-fscroll { display: flex; flex-direction: column; overflow: hidden; }
+body.mk-lesson .mk-fscroll > main.mk-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; padding-bottom: .5rem; }
+body.mk-lesson .mk-tabs { position: static; flex: none; }
+body.mk-lesson .mk-tabpanel { flex: 1 1 auto; min-height: 0; }
+body.mk-lesson .mk-tabpanel:not([data-panel="story"]) { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+body.mk-lesson .mk-tabpanel[data-panel="story"] { display: flex; flex-direction: column; padding-top: 0; }
+body.mk-lesson .mk-tabpanel[hidden] { display: none !important; }
+body.mk-lesson #story-root { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+@media (orientation: landscape) and (min-width: 901px) { body.mk-lesson .mk-story { grid-template-columns: minmax(0, min(58%, calc((100vh - 17rem) * 1.3333))) minmax(0, 1fr); grid-template-columns: minmax(0, min(58%, calc((100dvh - 17rem) * 1.3333))) minmax(0, 1fr); } }
+body.mk-lesson .mk-fmain > .mk-scrollkeys { display: none; }
+body.mk-lesson.mk-fit { height: auto; display: block; overflow: visible; }
+
+/* Batch I landing: opener art (16:9) and closer art (16:9), never cropped */
+.mk-ch-hero { align-items: start; }
+.mk-ch-hero .mk-opener { aspect-ratio: 16 / 9; width: 100%; height: auto; object-fit: contain; border-radius: var(--radius); border: 1px solid var(--mk-hair); background: var(--mk-screen); }
+.mk-closer { margin: .4rem 0 1.2rem; }
+.mk-closer img { display: block; width: 100%; max-width: 760px; aspect-ratio: 16 / 9; height: auto; object-fit: contain; border-radius: var(--radius); border: 1px solid var(--mk-brass); margin: 0 auto; }
+.mk-closer figcaption { text-align: center; margin-top: .4rem; color: var(--mk-gold); font-weight: 600; }
+.mk-ltile img, .mk-rtile img, .mk-thumb img { object-fit: contain; background: var(--mk-screen); }
+
+@media (orientation: portrait), (max-width: 900px) {
+  .mk-frame.mk-page .mk-bar-top.mk-top { flex-wrap: wrap; padding: 8px 12px; }
+  .mk-fscroll, body.mk-lesson .mk-fscroll, body.mk-lesson .mk-tabpanel:not([data-panel="story"]) { overflow: visible; }
+  body.mk-lesson .mk-fscroll { display: block; }
+  body.mk-lesson .mk-tabpanel[data-panel="story"] { min-height: 60vh; }
+  .mk-fmain > .mk-scrollkeys { display: none; }
+}
+
+/* M1E: Batch banner art at its own 16:9 ratio, never cropped. On the home pane the banner is narrowed so the first row of
+   BENCH FILES cards shows its full title line above the scroll keys at 1180x820. */
+.mk-banner-slot.has-art { aspect-ratio: 16 / 9; background: var(--mk-screen); }
+.mk-banner-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.mk-banner-slot.has-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,14,17,.88) 0%, rgba(6,14,17,.35) 38%, rgba(6,14,17,0) 62%); pointer-events: none; }
+.mk-banner-slot.has-art .mk-banner-text { z-index: 1; }
+.mk-right .mk-banner-slot.has-art { width: 320px; max-width: 100%; margin: 0 auto; }
+.mk-right .mk-banner-slot.has-art .mk-banner-text { left: 10px; right: 10px; bottom: 8px; }
+.mk-right .mk-banner-slot.has-art .mk-banner-text h2 { font-size: 22px; }
+.mk-right .mk-scroll { padding: 8px 12px; }
+.mk-right .mk-brieftext { margin: 6px 0; }
+.mk-right .mk-tileline { padding: 8px 12px; }
+.mk-right .mk-h { margin: 8px 0 6px; }
+.mk-file img { object-fit: contain; }
+
+/* M1D: Apparatus and Specimen Shelf drawers */
+.mk-app-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.mk-app { margin: 0; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 14px; align-items: start; padding: 10px; border: 1px solid var(--mk-hair); border-radius: 12px; background: var(--mk-screen); }
+.mk-frame .mk-app-art, .mk-app-art { padding: 0; border: 1px solid var(--mk-hair); border-radius: 10px; background: var(--mk-screen); width: 100%; aspect-ratio: 420 / 300; cursor: zoom-in; }
+.mk-app-art svg, .mk-app-big svg { display: block; width: 100%; height: 100%; }
+.mk-app-big { width: min(720px, 100%); aspect-ratio: 420 / 300; margin: 0 auto 10px; }
+.mk-app figcaption b { display: block; color: var(--mk-gold); font-size: 20px; margin-bottom: 4px; }
+.mk-app figcaption ul { margin: 0 0 6px; padding-left: 1.2em; }
+.mk-app figcaption p { margin: 0; }
+.mk-shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.mk-spec { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 6px; border: 1px solid var(--mk-hair); border-radius: 10px; background: var(--mk-raised); color: var(--mk-text); font: inherit; text-align: left; cursor: pointer; min-height: 44px; }
+.mk-spec-art { display: block; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: var(--mk-screen); }
+.mk-spec-art svg, .mk-spec-big svg { display: block; width: 100%; height: 100%; }
+.mk-spec-big { width: 260px; aspect-ratio: 1 / 1; margin: 0 auto 10px; border-radius: 10px; overflow: hidden; }
+.mk-spec-kind { font-family: var(--mk-mono); font-size: 16px; color: var(--mk-verdigris); letter-spacing: .06em; }
+.mk-spec b { font-size: 17px; line-height: 1.15; }
+@media (max-width: 700px) { .mk-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk-app { grid-template-columns: minmax(0, 1fr); } }
+/* M1D: Batch I landing at 1180x820: five Bench File tiles in one row, so each 4:3 thumbnail is smaller (never cropped)
+   and every tile shows its full title above the scroll keys. */
+@media (orientation: landscape) and (min-width: 901px) {
+  #ch .mk-lgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #ch .mk-ch-hero { margin: .4rem 0; }
+  #ch h2.mk-h2i { margin-top: .6rem; }
+}
+html.mk-home body { font-size: 18px; }
+/* framed Bench File pages: no gap between the top bar and the tab row */
+body.mk-lesson .mk-frame.mk-page main.mk-wrap { padding-top: 0; }
+@media (orientation: portrait), (max-width: 900px) {
+  /* portrait fallback: a Bench File story still fits one screen; the frame fills the viewport and nothing is covered */
+  body.mk-lesson .mk-frame.mk-page { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  body.mk-lesson .mk-frame.mk-page .mk-bar-bot { position: static; flex-wrap: nowrap; }
+  body.mk-lesson .mk-frame.mk-page .mk-instr { flex-basis: auto; order: 0; }
+  body.mk-lesson .mk-fscroll { overflow: hidden; display: flex; flex-direction: column; }
+  body.mk-lesson .mk-tabpanel[data-panel="story"] { flex: 1 1 auto; min-height: 0; }
+  body.mk-lesson:not(.mk-fit) .mk-frame.mk-page { height: auto; overflow: visible; }
+  body.mk-lesson:not(.mk-fit) .mk-fscroll { overflow: visible; display: block; }
+}
+@media (orientation: portrait), (max-width: 900px) {
+  .mk-frame.mk-page .mk-bar-bot { flex-wrap: wrap; }
+  .mk-frame.mk-page .mk-instr { flex-basis: 100%; order: -1; height: auto; min-height: 48px; }
+  body.mk-lesson .mk-tabs { gap: .3rem; }
+  body.mk-lesson .mk-tabs button { padding-left: .3rem; padding-right: .3rem; min-width: 0; }
+}
+@media (orientation: landscape) and (min-width: 901px) {
+  #ch .mk-lgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; }
+  #ch .mk-ltile img { aspect-ratio: 4 / 3; height: auto; width: 100%; object-fit: contain; }
+  #ch .mk-ltile .mk-lbody { padding: .45rem .6rem .55rem; }
+  #ch .mk-ltile .mk-small { font-size: 16px; }
+}
+/* M1E: Batch I landing at 1180x820: the 16:9 opener is narrowed to 420px (its height follows, never cropped) and the
+   vertical gaps are tightened, so all five Bench File tiles show their full 4:3 thumbnail and every text line above the scroll keys. */
+@media (orientation: landscape) and (min-width: 901px) {
+  #ch.mk-wrap { padding-top: 4px; }
+  #ch .mk-ch-hero { grid-template-columns: 420px minmax(0, 1fr); margin: 2px 0; }
+  #ch .mk-ch-hero .mk-opener { width: 420px; }
+  #ch h2.mk-h2i { margin-top: .3rem; margin-bottom: .3rem; }
+  #ch .mk-ltile .mk-lbody { padding: .3rem .6rem .35rem; gap: 1px; }
+  #ch .mk-ltile .mk-stars { line-height: 1.1; }
+}

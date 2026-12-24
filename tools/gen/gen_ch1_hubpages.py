@@ -18,7 +18,7 @@ HEAD = lambda title, css: f'''<!doctype html>
 picker = HEAD('Matter Kitchen · Chapter I · What Is Stuff?', [r + 'assets/css/admin.css', 'ch1.css']) + f'''<body>
 <header class="mk-top"><a class="mk-btn mk-btn-sm" data-return href="{r}index.html">Back</a><h1>CHAPTER I · WHAT IS STUFF? <span class="mk-sub">Material: clean water and salt</span></h1><div class="mk-ribbon"></div></header>
 <main class="mk-wrap" id="ch">
-  <section class="mk-ch-hero"><img src="{r}assets/art/ch1/p1.jpg" alt="Avram and Cass at the colony kitchen bench beside a brass balance and a pot of seawater" width="576" height="432">
+  <section class="mk-ch-hero"><img src="{r}assets/art/ch1/p1.jpg" alt="{NAME} and Cass at the colony kitchen bench beside a brass balance and a pot of seawater" width="576" height="432">
     <div><p class="mk-brief">The colony has seawater, driftwood and a broken Synthesizer. Before it can cook anything, it needs a ledger that balances: what stuff is made of, how much of it there is, and how to count atoms by weighing.</p>
     <p class="mk-small">People in this chapter: Lavoisier · Marie-Anne Paulze Lavoisier · Priestley · Proust · Dalton · Avogadro · Cannizzaro</p>
     <div id="unlock"></div></div></section>

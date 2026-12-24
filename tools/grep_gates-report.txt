@@ -7,9 +7,13 @@ CDN hosts anywhere                             0
 raw Markdown leaks in UI (**bold**, ## head)   0
 secret-looking tokens                          0
 password / token assignments                   0
-Professor hash empty (locked)                  yes
+player-facing "lesson"                         0
+player-facing school words                     0
+aviation / sister-app carry-overs              0
+hard-coded "Avram"                             0
+Professor hash is a SHA-256 hex (set)          yes
 Demo hash is a SHA-256 hex (set)               yes
-files containing the passcode as a word (info) 12
+files containing the passcode as a word (info) 36
   (standalone occurrences, checked by context below) 
 plaintext Demo passcode in passcode contexts   0
-files scanned: 56 shipped (77 total incl. vendor and docs)
+files scanned: 64 shipped (86 total incl. vendor and docs)

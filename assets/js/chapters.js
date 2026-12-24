@@ -5,14 +5,15 @@
   var C = [
     { n: 1, roman: 'I', title: 'What Is Stuff?', status: 'open', built: true, icon: 'drop', zone: ['water'],
       material: 'Clean water and salt', jars: ['CLEAN WATER', 'SALT'],
+      banner: 'assets/art/batch1/banner.webp', opener: 'assets/art/batch1/opener.webp', closer: 'assets/art/batch1/closer.webp',
       arc: 'The rain tank split overnight. There is one copper pot, one fire, the sea and six hours of daylight.',
       people: 'Lavoisier · Marie-Anne Paulze Lavoisier · Priestley · Proust · Dalton · Avogadro · Cannizzaro',
       lessons: [
-        { f: 1, code: 'I.1', title: 'The Sealed Scale', toy: 'SEALED SCALE', field: 'The Leaky Ledger', thumb: 'assets/art/ch1/p1.jpg' },
-        { f: 2, code: 'I.2', title: 'Seawater Is a Crowd', toy: 'STILL & PAN', field: 'Sundown Ration', thumb: 'assets/art/ch1/p12.jpg' },
-        { f: 3, code: 'I.3', title: 'Fixed Ratios', toy: 'RATIO FORGE', field: 'Glaze Lab', thumb: 'assets/art/ch1/p23.jpg' },
-        { f: 4, code: 'I.4', title: 'Counting by Weighing', toy: 'MOLE COUNTER', field: 'Cargo Manifest', thumb: 'assets/art/ch1/p34.jpg' },
-        { f: 5, code: 'I.5', title: 'Air Has Weight', stretch: true, toy: 'BALLOON BENCH', field: 'Signal Balloon', thumb: 'assets/art/ch1/p45.jpg' }
+        { f: 1, code: 'I.1', title: 'The Sealed Scale', toy: 'SEALED SCALE', field: 'The Leaky Ledger', thumb: 'assets/art/batch1/thumb-i1.webp' },
+        { f: 2, code: 'I.2', title: 'Seawater Is a Crowd', toy: 'STILL & PAN', field: 'Sundown Ration', thumb: 'assets/art/batch1/thumb-i2.webp' },
+        { f: 3, code: 'I.3', title: 'Fixed Ratios', toy: 'RATIO FORGE', field: 'Glaze Lab', thumb: 'assets/art/batch1/thumb-i3.webp' },
+        { f: 4, code: 'I.4', title: 'Counting by Weighing', toy: 'MOLE COUNTER', field: 'Cargo Manifest', thumb: 'assets/art/batch1/thumb-i4.webp' },
+        { f: 5, code: 'I.5', title: 'Air Has Weight', stretch: true, toy: 'BALLOON BENCH', field: 'Signal Balloon', thumb: 'assets/art/batch1/thumb-i5.webp' }
       ] },
     { n: 2, roman: 'II', title: 'The Outer Shell', status: 'soon', icon: 'spectrum', zone: ['shelter'], material: 'The Element Map', jars: ['ELEMENT MAP'],
       arc: 'The survey crew brings back rocks nobody can name. A shelter needs the right ones.',

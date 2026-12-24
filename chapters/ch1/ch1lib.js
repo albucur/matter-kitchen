@@ -1,4 +1,4 @@
-/* Matter Kitchen · Batch I lesson library: tabs, story, BATCH NOTES, toy and Batch Test widgets, completion.
+/* Matter Kitchen · Batch I lesson library: tabs, story, LAB NOTEBOOK, toy and Batch Test widgets, completion.
    Load order on a lesson page: store, admin, KaTeX + math, deck-data, deck, decktab, icons, chapters, prof-answers,
    inline MK_LESSON, ch1lib, ch1-keys, story, toys, field, then MKCH.init(). */
 (function () {
@@ -162,7 +162,7 @@
     if (!(start >= 0 && start < N)) start = 0;
     show(start);
   }
-  /* ---------- BATCH NOTES ---------- */
+  /* ---------- LAB NOTEBOOK ---------- */
   var TAGS = ['NEW FEATURE', 'HARDWARE', 'THE NUMBERS', 'DEPRECATED', 'ROLLED BACK', 'WONTFIX', 'KEPT / FIX', 'SIDE EFFECT', 'LEDGER', 'NEXT'];
   function renderNotes() {
     var host = $('#log-root'), N = window.MK_NOTES; if (!host || !N) return;

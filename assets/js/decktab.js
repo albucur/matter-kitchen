@@ -1,9 +1,9 @@
 /* Matter Kitchen · inserts the RECIPE CODE tab into a lesson page and renumbers the tabs.
    Lesson markup: <nav class="mk-tabs" role="tablist"><button data-tab="story">…</button><button data-tab="toy">…</button>
    <button data-tab="field">…</button><button data-tab="log">…</button></nav> and sections <section data-panel="story">…
-   Must load before the page's own tab logic. Fixed order: STORY · BENCH RUN · RECIPE CODE · BATCH TEST · BATCH NOTES. */
+   Must load before the page's own tab logic. Fixed order: STORY · BENCH RUN · RECIPE CODE · BATCH TEST · LAB NOTEBOOK. */
 (function () {
-  var LABELS = { story: 'STORY', toy: 'BENCH RUN', code: 'RECIPE CODE', field: 'BATCH TEST', log: 'BATCH NOTES' };
+  var LABELS = { story: 'STORY', toy: 'BENCH RUN', code: 'RECIPE CODE', field: 'BATCH TEST', log: 'LAB NOTEBOOK' };
   var ICONS = { story: 'story', toy: 'toy', code: 'deck', field: 'flask', log: 'notes' };   // same names as the hub buttons use
   var ORDER = ['story', 'toy', 'code', 'field', 'log'];
   function mount(opts) {

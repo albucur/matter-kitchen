@@ -51,7 +51,7 @@
 
   function paintPane() {
     var c = MKCh.get(selected), nx = nextItem(), recs = ((window.MK_RECORDS || {}).list || []).filter(function (r) { return r[0] === c.n; });
-    var h = '<div class="mk-banner-slot">' + MKIcons.svg(c.icon, 76) + '<div class="mk-banner-text"><span>' + batchLabel(c) + ' · UNLOCKS ' + esc(c.material.toUpperCase()) + '</span><h2>' + esc(c.title) + '</h2></div></div>' +
+    var h = '<div class="mk-banner-slot' + (c.banner ? ' has-art' : '') + '">' + (c.banner ? '<img class="mk-banner-art" src="' + c.banner + '" width="1280" height="720" alt="">' : MKIcons.svg(c.icon, 76)) + '<div class="mk-banner-text"><span>' + batchLabel(c) + ' · UNLOCKS ' + esc(c.material.toUpperCase()) + '</span><h2>' + esc(c.title) + '</h2></div></div>' +
       '<p class="mk-brieftext">' + esc(c.arc) + '</p>';
     if (c.built) h += '<a class="mk-tileline" data-go href="' + MKAdmin.withFrom('chapters/ch' + c.n + '/index.html', 'hub') + '">' + MKIcons.svg('flask', 28) + '<div><b>OPEN ' + batchLabel(c) + '</b><span>Story, Bench Runs, Batch Tests and Recipe Cards</span></div></a>';
     h += '<h3 class="mk-h">' + (c.finale ? 'Three parts' : 'Bench Files') + '</h3><div class="mk-files">' + fileCards(c, nx) + '</div>';
@@ -113,12 +113,8 @@
     }).join('');
     MKUI.modal({ title: MK.name() + "'s Lab Notebook", narrow: true, html: '<div class="mk-paper">' + rows + '</div>' });
   }
-  function apparatus() {
-    MKUI.modal({ title: 'Apparatus', narrow: true, html: '<p>Live diagrams of the bench hardware. Each one is mounted here as its Batch opens.</p><p>Until then, the working hardware is inside the Bench Runs.</p><p><a class="mk-key" href="toys.html" data-go>ALL BENCH RUNS</a></p>' });
-  }
-  function shelf() {
-    MKUI.modal({ title: 'Specimen Shelf', narrow: true, html: '<p>Molecules, substances and glassware, one card each. The shelf is empty for now: cards are placed here as they are drawn and checked.</p>' });
-  }
+  function apparatus() { MKDrawers.apparatus(); }
+  function shelf() { MKDrawers.shelf(); }
   function card() {
     MKUI.modal({ title: 'Recipe Card · Conservation of mass', html: '<div class="mk-two"><div><p>\\[ m_{\\text{before}} = m_{\\text{after}} \\]</p><p>\\[ \\ce{2Cu + O2 -> 2CuO} \\]</p><p>Measures: <button type="button" class="mk-unit" data-unit="g">g</button> <button type="button" class="mk-unit" data-unit="kg">kg</button> <button type="button" class="mk-unit" data-unit="mol">mol</button></p></div>' +
       '<div class="mk-paper"><p><strong>CONSERVATION OF MASS</strong></p><p>In a sealed vessel, the mass before a change equals the mass after. Atoms rearrange; none are made and none are lost.</p></div></div>' });

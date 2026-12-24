@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="">
+<html lang="en" data-root="" class="mk-framed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,14 +7,26 @@
 <title>Matter Kitchen · All Bench Runs & Batch Tests</title>
 <link rel="stylesheet" href="assets/css/shared.css">
 <link rel="stylesheet" href="assets/css/admin.css">
+<link rel="stylesheet" href="assets/css/shell.css">
 </head>
 <body>
-<header class="mk-top">
-  <a class="mk-btn mk-btn-sm" data-return href="index.html">Back</a>
-  <h1>ALL BENCH RUNS &amp; BATCH TESTS <span class="mk-sub">Every Bench Run and Batch Test, by Batch</span></h1>
-</header>
-<main class="mk-wrap" id="list"></main>
-<div class="mk-build">build v1.3</div>
+<div class="mk-frame mk-page">
+  
+<header class="mk-bar-top mk-top">
+    <a class="mk-key mk-backkey" data-return data-trail-back href="index.html">◂ BACK</a>
+    <span class="mk-led" aria-hidden="true"></span>
+    <div class="mk-titles"><div class="mk-kicker">Every Bench Run and Batch Test, by Batch</div><h1 class="mk-title">All Bench Runs &amp; Batch Tests</h1></div>
+    <nav class="mk-strip" aria-label="Controls"><a class="mk-key brass" href="index.html">◂ THE KITCHEN</a></nav>
+  </header>
+<div class="mk-fmain"><div class="mk-fscroll" tabindex="0"><main class="mk-wrap" id="list"></main></div>
+    <div class="mk-scrollkeys"><button type="button" class="mk-key" data-scroll="up" aria-label="Scroll up">▲</button><button type="button" class="mk-key" data-scroll="down">▼ MORE</button></div>
+</div>
+<footer class="mk-bar-bot">
+    <a class="mk-key" data-return data-trail-back href="index.html">◂ BACK</a>
+    <div class="mk-instr"><span class="mk-instr-label">BENCH INSTRUCTIONS</span><span class="mk-go" aria-hidden="true"></span><span class="mk-prompt" id="mkPrompt" role="status">Pick a Bench Run or a Batch Test</span></div>
+    <div class="mk-build" title="build label">build v1.3</div>
+  </footer>
+</div>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/name.js"></script>
 <script src="assets/js/admin.js"></script>
@@ -42,5 +54,7 @@
 })();
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }</script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/frame.js"></script>
 </body>
 </html>
