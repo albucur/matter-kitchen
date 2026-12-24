@@ -13,7 +13,7 @@ aviation / sister-app carry-overs              0
 hard-coded "Avram"                             0
 Professor hash is a SHA-256 hex (set)          yes
 Demo hash is a SHA-256 hex (set)               yes
-files containing the passcode as a word (info) 36
+files containing the passcode as a word (info) 20
   (standalone occurrences, checked by context below) 
 plaintext Demo passcode in passcode contexts   0
-files scanned: 64 shipped (86 total incl. vendor and docs)
+files scanned: 92 shipped (114 total incl. vendor and docs)

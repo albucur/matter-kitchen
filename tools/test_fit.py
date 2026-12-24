@@ -142,14 +142,15 @@ try:
     for (w, h, touch) in VIEWPORTS:
         vt = '%dx%d' % (w, h)
         ctx = br.new_context(viewport={'width': w, 'height': h}, has_touch=touch, service_workers='block'); page = ctx.new_page(); errs, ext = [], []; wire(page, errs, ext)
-        page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); }")
-        pages = ['index.html?intro=off', 'chapters/ch1/index.html', 'chapters/ch1/ride.html'] + ['chapters/ch1/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')] + ['toys.html', 'checkrides.html', 'deck/index.html?ch=1&from=hub', 'archive/index.html']
+        page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); MK.markDone(2,'f'+i); MK.best(2,'toy','f'+i,3); MK.best(2,'ft','f'+i,3); }")
+        pages = ['index.html?intro=off', 'chapters/ch1/index.html', 'chapters/ch1/ride.html'] + ['chapters/ch1/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')] + ['toys.html', 'checkrides.html', 'deck/index.html?ch=1&from=hub', 'archive/index.html'] + \
+            ['chapters/ch2/index.html', 'chapters/ch2/ride.html', 'deck/index.html?ch=2&from=hub'] + ['chapters/ch2/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')]
         for pg in pages:
             page.goto(BASE + pg); page.wait_for_load_state('networkidle'); page.wait_for_timeout(120)
             s = page.evaluate(SCREEN); tag = '%s %s' % (vt, pg)
             ok(s['ow'] <= 1, '%s: horizontal overflow %d' % (tag, s['ow'])); ok(not s['clip'], '%s: clipped %s' % (tag, s['clip'][:3])); ok(not s['overlap'], '%s: overlap %s' % (tag, s['overlap']))
             ok(s['topbar'] == 0, '%s: header not at the top (%s)' % (tag, s['topbar'])); ok(s['katex'] == 0, '%s: katex error' % tag)
-            if '#' in pg and 'f' in pg.split('/')[2] if pg.startswith('chapters/ch1/f') else False:
+            if '#' in pg and 'f' in pg.split('/')[2] if pg.startswith(('chapters/ch1/f', 'chapters/ch2/f')) else False:
                 ok(not page.evaluate("document.body.classList.contains('mk-fit')"), '%s: fit mode only on story' % tag)
                 if page.evaluate("document.querySelector('.mk-tabs') !== null"):
                     ok(s['tabsTop'] is not None and s['tabsTop'] >= 40, '%s: tab bar below the header (%s)' % (tag, s['tabsTop']))

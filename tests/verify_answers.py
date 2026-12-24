@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Matter Kitchen · Chapter I answer-key gate. Exit 0 only if every check passes.
+"""Matter Kitchen · Chapter I answer-key gate (plus Batch II checks from tests/verify_ch2.py). Exit 0 only if every check passes.
 - Recomputes all 30 CASS ASKS answers independently in SymPy over 200 seeds (values from the shipped JS via node).
 - Checks item structure (formats, units, tolerance, traps, bug lines, plan steps, stances, tier pools, heavy flags).
 - Checks every Celsius / wrong-unit trap lands outside tolerance.
@@ -226,10 +226,18 @@ ok(sum(1 for r in rec['list'] if rec['recs'][r[4]].get('closedIn')) == 2, 'two c
 rink = [r for r in rec['list'] if r[4] == 'rinksalt']
 if not (len(rink) == 1 and rink[0][0] == 4 and rink[0][5] == 4 and 'IV.4' in rec['recs']['rinksalt']['closedIn']['label']): fails.append('the rink-salt Cold Case is not filed under Batch IV / IV.4')
 
+# ---------- Batch II (M2A): SymPy checks live in tests/verify_ch2.py and share this report ----------
+import verify_ch2
+_n1 = sum(1 for l in lines if l.startswith('PASS'))
+lines.append('')
+lines.append('--- Batch II · The Outer Shell ---')
+verify_ch2.run(ok)
+CH2_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n1
+
 os.makedirs(os.path.join(HERE, 'answer-keys'), exist_ok=True)
 json.dump({'chapter': 1, 'tolDefault': TOL, 'items': key_out, 'toyKeys': K}, open(os.path.join(HERE, 'answer-keys', 'ch1.json'), 'w'), indent=1)
 passed = sum(1 for l in lines if l.startswith('PASS'))
-report = ['Matter Kitchen · Chapter I answer-key gate', 'checks passed: %d · failed: %d' % (passed, len(fails)), ''] + lines
+report = ['Matter Kitchen · Chapter I answer-key gate', 'checks passed: %d · failed: %d' % (passed, len(fails)), 'Batch I checks passed: %d · Batch II checks passed: %d' % (passed - CH2_PASS, CH2_PASS), ''] + lines
 open(os.path.join(HERE, 'verify_answers-report.txt'), 'w').write('\n'.join(report) + '\n')
 print('\n'.join(report[:2])); [print(f) for f in fails]
 sys.exit(1 if fails else 0)

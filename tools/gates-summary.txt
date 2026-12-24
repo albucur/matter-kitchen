@@ -1,1 +1,1 @@
-verify_answers 359/359 · test_fit 5823/5823 · test_v1 1763/1763 · test_m1a 397/397 · test_contrast 0 failures · grep_gates clean
+verify_answers 525/525 · test_fit 6288/6288 · test_v1 1763/1763 · test_m1a 397/397 · test_contrast 0 failures · test_ch2 4179/4179 · grep_gates clean

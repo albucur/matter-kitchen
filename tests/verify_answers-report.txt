@@ -1,5 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 359 · failed: 0
+checks passed: 525 · failed: 0
+Batch I checks passed: 359 · Batch II checks passed: 166
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -360,3 +361,171 @@ PASS every record has panels
 PASS every record thumbnail exists
 PASS unverified (check) facts left out of the records
 PASS two cold cases carry CLOSED IN links
+
+--- Batch II · The Outer Shell ---
+PASS Batch II: Acid Test data is filed under chapter 2
+PASS Batch II: Acid Test has 30 items (got 30)
+PASS Batch II: tier pools 8/8/8/6
+PASS Batch II c1: has an independent formula
+PASS Batch II c1: answer unit offered among at least 3 unit choices
+PASS Batch II c1: names Recipe Cards that exist
+PASS Batch II c1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II c1: no $ delimiters
+PASS Batch II c2: has an independent formula
+PASS Batch II c2: answer unit offered among at least 3 unit choices
+PASS Batch II c2: names Recipe Cards that exist
+PASS Batch II c2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II c2: no $ delimiters
+PASS Batch II c3: argue stances scored
+PASS Batch II c3: no $ delimiters
+PASS Batch II c4: has an independent formula
+PASS Batch II c4: answer unit offered among at least 3 unit choices
+PASS Batch II c4: names Recipe Cards that exist
+PASS Batch II c4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II c4: no $ delimiters
+PASS Batch II c5: argue stances scored
+PASS Batch II c5: no $ delimiters
+PASS Batch II c6: has an independent formula
+PASS Batch II c6: answer unit offered among at least 3 unit choices
+PASS Batch II c6: names Recipe Cards that exist
+PASS Batch II c6: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II c6: no $ delimiters
+PASS Batch II f1: has an independent formula
+PASS Batch II f1: answer unit offered among at least 3 unit choices
+PASS Batch II f1: names Recipe Cards that exist
+PASS Batch II f1: 200 seeds match SymPy (worst rel err 2.0e-16)
+PASS Batch II f1: no $ delimiters
+PASS Batch II f2: has an independent formula
+PASS Batch II f2: answer unit offered among at least 3 unit choices
+PASS Batch II f2: names Recipe Cards that exist
+PASS Batch II f2: 200 seeds match SymPy (worst rel err 3.4e-14)
+PASS Batch II f2: no $ delimiters
+PASS Batch II f3: has an independent formula
+PASS Batch II f3: answer unit offered among at least 3 unit choices
+PASS Batch II f3: names Recipe Cards that exist
+PASS Batch II f3: 200 seeds match SymPy (worst rel err 2.4e-16)
+PASS Batch II f3: no $ delimiters
+PASS Batch II f4: has an independent formula
+PASS Batch II f4: answer unit offered among at least 3 unit choices
+PASS Batch II f4: names Recipe Cards that exist
+PASS Batch II f4: 200 seeds match SymPy (worst rel err 1.9e-16)
+PASS Batch II f4: no $ delimiters
+PASS Batch II f5: has an independent formula
+PASS Batch II f5: answer unit offered among at least 3 unit choices
+PASS Batch II f5: names Recipe Cards that exist
+PASS Batch II f5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II f5: no $ delimiters
+PASS Batch II f6: bug line valid, exactly one right reason
+PASS Batch II f6: no $ delimiters
+PASS Batch II f7: has an independent formula
+PASS Batch II f7: answer unit offered among at least 3 unit choices
+PASS Batch II f7: names Recipe Cards that exist
+PASS Batch II f7: 200 seeds match SymPy (worst rel err 1.6e-16)
+PASS Batch II f7: no $ delimiters
+PASS Batch II f8: has an independent formula
+PASS Batch II f8: answer unit offered among at least 3 unit choices
+PASS Batch II f8: names Recipe Cards that exist
+PASS Batch II f8: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II f8: commit prediction key valid
+PASS Batch II f8: no $ delimiters
+PASS Batch II k1: has an independent formula
+PASS Batch II k1: answer unit offered among at least 3 unit choices
+PASS Batch II k1: names Recipe Cards that exist
+PASS Batch II k1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II k1: no $ delimiters
+PASS Batch II k2: has an independent formula
+PASS Batch II k2: answer unit offered among at least 3 unit choices
+PASS Batch II k2: names Recipe Cards that exist
+PASS Batch II k2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II k2: no $ delimiters
+PASS Batch II k3: has an independent formula
+PASS Batch II k3: answer unit offered among at least 3 unit choices
+PASS Batch II k3: names Recipe Cards that exist
+PASS Batch II k3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II k3: no $ delimiters
+PASS Batch II k4: has an independent formula
+PASS Batch II k4: answer unit offered among at least 3 unit choices
+PASS Batch II k4: names Recipe Cards that exist
+PASS Batch II k4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II k4: no $ delimiters
+PASS Batch II k5: has an independent formula
+PASS Batch II k5: answer unit offered among at least 3 unit choices
+PASS Batch II k5: names Recipe Cards that exist
+PASS Batch II k5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II k5: no $ delimiters
+PASS Batch II k6: bug line valid, exactly one right reason
+PASS Batch II k6: no $ delimiters
+PASS Batch II k7: has an independent formula
+PASS Batch II k7: answer unit offered among at least 3 unit choices
+PASS Batch II k7: names Recipe Cards that exist
+PASS Batch II k7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II k7: no $ delimiters
+PASS Batch II k8: plan has >= 4 steps and >= 2 decoys
+PASS Batch II k8: no $ delimiters
+PASS Batch II r1: has an independent formula
+PASS Batch II r1: answer unit offered among at least 3 unit choices
+PASS Batch II r1: names Recipe Cards that exist
+PASS Batch II r1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II r1: no $ delimiters
+PASS Batch II r2: has an independent formula
+PASS Batch II r2: answer unit offered among at least 3 unit choices
+PASS Batch II r2: names Recipe Cards that exist
+PASS Batch II r2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II r2: no $ delimiters
+PASS Batch II r3: has an independent formula
+PASS Batch II r3: answer unit offered among at least 3 unit choices
+PASS Batch II r3: names Recipe Cards that exist
+PASS Batch II r3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II r3: no $ delimiters
+PASS Batch II r4: has an independent formula
+PASS Batch II r4: answer unit offered among at least 3 unit choices
+PASS Batch II r4: names Recipe Cards that exist
+PASS Batch II r4: 200 seeds match SymPy (worst rel err 1.7e-16)
+PASS Batch II r4: no $ delimiters
+PASS Batch II r5: has an independent formula
+PASS Batch II r5: answer unit offered among at least 3 unit choices
+PASS Batch II r5: names Recipe Cards that exist
+PASS Batch II r5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II r5: no $ delimiters
+PASS Batch II r6: bug line valid, exactly one right reason
+PASS Batch II r6: no $ delimiters
+PASS Batch II r7: has an independent formula
+PASS Batch II r7: answer unit offered among at least 3 unit choices
+PASS Batch II r7: names Recipe Cards that exist
+PASS Batch II r7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch II r7: no $ delimiters
+PASS Batch II r8: plan has >= 4 steps and >= 2 decoys
+PASS Batch II r8: no $ delimiters
+PASS Batch II: Acid Test has no multiple-choice items ({'tools': 22, 'bug': 3, 'plan': 2, 'commit': 1, 'argue': 2})
+PASS Batch II key ISOTOPE SORTER chlorine-35 share (master plan 0.7576): 75.76 matches 75.76 (to 2 dp)
+PASS ISOTOPE SORTER chlorine weighted average 0.7576 × 34.969 + 0.2424 × 36.966 = 35.4531 rounds to 35.45
+PASS ISOTOPE SORTER chlorine-35 share solved from the rounded map value 75.91 agrees within 0.2 points
+PASS Batch II key ISOTOPE SORTER neon-20 share: 90.6 matches 90.5953 (to 1 dp)
+PASS Batch II key BATCH TEST Two Coppers: copper-63 share (%): 69 matches 69 (to 0 dp)
+PASS BATCH TEST Two Coppers: neutrons 34 and 36
+PASS Batch II key SPECTRUM BENCH sodium photon energy (1e-19 J): 3.371 matches 3.37086 (to 3 dp)
+PASS Batch II key BATCH TEST Rock Without a Name: strongest line energy (1e-19 J): 4.312 matches 4.3118 (to 3 dp)
+PASS BATCH TEST Rock Without a Name: blend is strontium + sodium and 460.7 nm is a strontium line
+PASS Batch II key CARD TABLE germanium mass prediction: 72.86 matches 72.86 (to 2 dp)
+PASS Batch II key CARD TABLE germanium density prediction: 5.32 matches 5.3275 (to 1 dp)
+PASS CARD TABLE / BATCH TEST: germanium oxide is GeO2
+PASS Batch II key BATCH TEST Predict the Missing One: measured germanium mass: 72.63 matches 72.63 (to 2 dp)
+PASS BATCH TEST Predict the Missing One: neighbour prediction 72.86 is within 0.5% of measured 72.63
+PASS BATCH TEST Predict the Missing One: density within 0.05 of the neighbour average
+PASS Batch II data: 20 elements, shells add up to Z
+PASS Batch II data: shell pattern 2, 8, 8, 2 up to Z = 20
+PASS Batch II data: no shell holds more than 2n²
+PASS Batch II data: radii grow down group 1
+PASS Batch II data: radii shrink across row 3
+PASS Batch II data: first ionisation energy falls down group 1
+PASS TREND PULLER: the great jump follows the outer-electron count for Li Na K Mg Ca Al Si
+PASS BATCH TEST Mystery Jumps: jump after 2, column 2, chloride MgCl2
+PASS BATCH TEST Ion Forecast: at least 3 forecasts needed
+PASS Batch II: 10 RECIPE CODE cards, two per Bench File (got 10)
+PASS Batch II: every card has LITE text and LITE code
+PASS STOREROOM has 5 Batch II records (got 5)
+PASS STOREROOM Batch II titles match the master plan
+PASS Batch II: every record has its 2 panels
+PASS Batch II: every record thumbnail and panel image exists
+PASS Batch II: page art and thumbnails exist
+PASS Batch II: all 50 story panels exist

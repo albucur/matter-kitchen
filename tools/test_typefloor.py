@@ -15,7 +15,9 @@ PORT = _free_port(); BASE = 'http://127.0.0.1:%d/' % PORT
 VIEWPORTS = [(1024, 768), (1180, 820), (768, 1024), (1440, 900)]
 PAGES = ['index.html?intro=off', 'index.html?intro=on', 'toys.html', 'checkrides.html', 'deck/index.html?from=hub', 'deck/index.html?ch=1&from=hub',
          'admin/index.html', 'archive/index.html', 'archive/record.html?id=none', 'archive/record.html?id=phlogcase', 'archive/record.html?id=oxygen',
-         'chapters/ch1/index.html', 'chapters/ch1/ride.html'] + ['chapters/ch1/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')]
+         'chapters/ch1/index.html', 'chapters/ch1/ride.html'] + ['chapters/ch1/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
+         ['deck/index.html?ch=2&from=hub', 'chapters/ch2/index.html', 'chapters/ch2/ride.html'] + ['chapters/ch2/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
+         ['archive/record.html?id=' + r for r in ('twoneons', 'spa', 'sunfirst', 'holes', 'numbering')]
 
 PROBE = r"""() => {
   const bad = [], seen = new Set();
@@ -82,6 +84,19 @@ try:
                     page.keyboard.press('Escape')
                     if page.locator('.mk-veil').count(): fails.append(tag + ' pop-up did not close: ' + sel)
                 page.click('#menuBtn'); page.click('#saveBtn'); check(page, tag + ' save panel')
+                # Batch II drawer states: Apparatus and Specimen Shelf, Batch I and Batch II tabs, one look-closer view
+                page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
+                for sel, kind in (('#appBtn', 'app'), ('#shelfBtn', 'shelf')):
+                    page.click(sel); page.wait_for_timeout(120)
+                    page.locator('.mk-veil [data-b="2"]').first.click(); page.wait_for_timeout(150)
+                    check(page, tag + ' Batch II drawer ' + kind)
+                    big = page.locator('.mk-veil [data-app2="3"]') if kind == 'app' else page.locator('.mk-veil .mk-spec button, .mk-veil .mk-spec').first
+                    if big.count():
+                        big.first.click(); page.wait_for_timeout(150); check(page, tag + ' Batch II drawer ' + kind + ' look closer')
+                        if kind == 'app' and page.locator('.mk-veil .b2-cell[data-sym="Na"]').count():
+                            page.locator('.mk-veil .b2-cell[data-sym="Na"]').last.click(); page.wait_for_timeout(80); check(page, tag + ' Batch II Element Map tapped')
+                    while page.locator('.mk-veil').count():
+                        page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
                 ctx.close()
         br.close()
 finally:

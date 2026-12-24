@@ -46,13 +46,15 @@ JS = r"""() => {
   });
   return out; }"""
 PAGES = ['index.html?intro=off', 'chapters/ch1/index.html', 'chapters/ch1/ride.html', 'toys.html', 'checkrides.html', 'deck/index.html?ch=1&from=hub', 'archive/index.html', 'archive/record.html?id=oxygen&from=ch1', 'admin/index.html'] + \
-        ['chapters/ch1/f%d/index.html#%s' % (f, t) for f in (1, 3) for t in ('story/1', 'toy', 'code', 'field', 'log')]
+        ['chapters/ch1/f%d/index.html#%s' % (f, t) for f in (1, 3) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
+        ['chapters/ch2/index.html', 'chapters/ch2/ride.html', 'deck/index.html?ch=2&from=hub'] + ['chapters/ch2/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
+        ['archive/record.html?id=' + r for r in ('twoneons', 'spa', 'sunfirst', 'holes', 'numbering')]
 fails = []; n = 0
 try:
   with sync_playwright() as p:
     br = p.chromium.launch(); ctx = br.new_context(viewport={'width': 1180, 'height': 750}, service_workers='block'); page = ctx.new_page()
     for state in ('fresh', 'done'):
-        if state == 'done': page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); }")
+        if state == 'done': page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); MK.markDone(2,'f'+i); MK.best(2,'toy','f'+i,3); MK.best(2,'ft','f'+i,3); }")
         for pg in PAGES:
             page.goto(BASE + pg); page.wait_for_load_state('networkidle'); page.wait_for_timeout(200)
             if pg.endswith('ride.html') and state == 'done':

@@ -73,7 +73,7 @@ try:
     page.goto(BASE + 'index.html?intro=off')
     page.click('[data-batch="1"]'); ok(page.locator('#pane a[href^="chapters/ch1/index.html"]').count() == 1, 'hub: Batch I pane links to the Batch (built:true)')
     ok(page.evaluate("MKCh.get(1).built") is True, 'chapters.js built:true')
-    ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.3', 'build label "build v1.3"')
+    ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.4', 'build label "build v1.4"')
     page.goto(BASE + 'chapters/ch1/ride.html'); page.wait_for_load_state('networkidle')
     ok(page.locator('.mk-ride-locked').count() == 1 and page.locator('.mk-tier').count() == 0, 'ride: locked until all five lesson files are done')
     for f in range(1, 6):
@@ -271,7 +271,7 @@ try:
     page.goto(BASE + 'chapters/ch1/f3/index.html#toy'); page.wait_for_timeout(400)
     ok(page.evaluate("!!window.MK_TOY_RATIOFORGE && typeof katex !== 'undefined'"), 'offline: toy + KaTeX run from cache')
     ok(page.evaluate("document.querySelectorAll('.mk-panel img').length") >= 0, 'offline: page alive')
-    ok(page.evaluate("caches.keys().then(k => k.indexOf('mk-v1.3') >= 0 && k.indexOf('mk-v1.2') < 0 && k.indexOf('mk-v1.1') < 0 && k.indexOf('mk-v1') < 0)"), 'offline: Service Worker cache is mk-v1.3 and the old mk-v1.2, mk-v1.1 and mk-v1 are gone')
+    ok(page.evaluate("caches.keys().then(k => k.indexOf('mk-v1.4') >= 0 && k.indexOf('mk-v1.3') < 0 && k.indexOf('mk-v1.2') < 0 && k.indexOf('mk-v1.1') < 0 && k.indexOf('mk-v1') < 0)"), 'offline: Service Worker cache is mk-v1.4 and the old mk-v1.3, mk-v1.2, mk-v1.1 and mk-v1 are gone')
     ok(not [e for e in errs if 'ERR_INTERNET_DISCONNECTED' not in e], 'offline: zero console errors (%s)' % errs[:3]); ok(not ext, 'offline: zero off-site requests')
     page.goto(BASE + 'chapters/ch1/f2/index.html#story'); page.wait_for_timeout(600)
     page.screenshot(path=os.path.join(SHOTS, 'offline-f2-story.png'))

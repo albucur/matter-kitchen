@@ -1,4 +1,4 @@
-/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). */
+/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). Batch II: 5 records (master plan, Section 4). */
 window.MK_RECORDS = {
  "list": [
   [
@@ -64,7 +64,47 @@ window.MK_RECORDS = {
    "Avogadro’s idea sat unused for half a century.",
    "ignored",
    5
-  ]
+  ],
+[
+   2,
+   "DELETED SCENE",
+   "Two kinds of neon",
+   "Thomson saw hints; Aston separated masses 20 and 22.",
+   "twoneons",
+   1
+ ],
+[
+   2,
+   "FIELD NOTE",
+   "The element found in a spa",
+   "Two blue lines in Dürkheim mineral water named caesium.",
+   "spa",
+   2
+ ],
+[
+   2,
+   "COLD CASE",
+   "An element in the Sun first",
+   "A yellow line that matched nothing on Earth.",
+   "sunfirst",
+   2
+ ],
+[
+   2,
+   "HOLO-RECORD",
+   "The man who left holes",
+   "He left gaps and predicted what would fill them.",
+   "holes",
+   3
+ ],
+[
+   2,
+   "FIELD NOTE",
+   "Numbering the elements",
+   "X-rays revealed a whole number for every element.",
+   "numbering",
+   3
+ ]
  ],
  "recs": {
   "phlogcase": {
@@ -325,6 +365,201 @@ window.MK_RECORDS = {
       [
        "v",
        "A good idea can sit on a shelf for fifty years. Keep your notes."
+      ]
+     ]
+    }
+   ]
+  },
+  "twoneons": {
+   "title": "Two kinds of neon",
+   "type": "DELETED SCENE",
+   "thumb": "../assets/art/ch2/rec-twoneons-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch2/rec-twoneons-1.svg",
+     "alt": "A mass-spectrum chart of neon: a tall bar at mass 20 and a small bar at mass 22.",
+     "lines": [
+      [
+       "n",
+       "DELETED SCENE"
+      ],
+      [
+       "x",
+       "In 1913 the word isotope, meaning same place, was suggested by Margaret Todd, a doctor and family friend, and used by Frederick Soddy."
+      ],
+      [
+       "x",
+       "J. J. Thomson’s apparatus gave hints that neon came in two kinds."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch2/rec-twoneons-2.svg",
+     "alt": "A glass discharge tube glowing red-orange in brass end caps.",
+     "lines": [
+      [
+       "x",
+       "In 1919 Francis Aston’s mass spectrograph separated neon into clean traces at masses 20 and 22."
+      ],
+      [
+       "v",
+       "Same place on the map, different mass. That is why the map can show 20.180 for neon."
+      ]
+     ]
+    }
+   ]
+  },
+  "spa": {
+   "title": "The element found in a spa",
+   "type": "FIELD NOTE",
+   "thumb": "../assets/art/ch2/rec-spa-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch2/rec-spa-1.svg",
+     "alt": "A dark spectrum strip with two blue lines close together.",
+     "lines": [
+      [
+       "n",
+       "FIELD NOTE"
+      ],
+      [
+       "x",
+       "In Heidelberg, Robert Bunsen and Gustav Kirchhoff built a spectroscope and looked at the light of heated samples."
+      ],
+      [
+       "x",
+       "In mineral water from Dürkheim they saw two unfamiliar blue lines, and named the new element caesium, from the Latin for bluish grey, in 1860."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch2/rec-spa-2.svg",
+     "alt": "A burner flame glowing violet on the bench.",
+     "lines": [
+      [
+       "x",
+       "Rubidium, named for its red lines, followed in 1861. There was so little of these elements that a chemical works had to boil down about 12,000 gallons of the water."
+      ],
+      [
+       "v",
+       "A line spectrum is evidence, even before there is anything to hold."
+      ]
+     ]
+    }
+   ]
+  },
+  "sunfirst": {
+   "title": "An element in the Sun first",
+   "type": "COLD CASE",
+   "thumb": "../assets/art/ch2/rec-sunfirst-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch2/rec-sunfirst-1.svg",
+     "alt": "The helium line spectrum with its yellow line near 588 nm.",
+     "lines": [
+      [
+       "n",
+       "COLD CASE"
+      ],
+      [
+       "x",
+       "In 1868, during eclipse and daylight observations, Jules Janssen and Norman Lockyer saw a yellow line in sunlight that matched nothing known on Earth."
+      ],
+      [
+       "x",
+       "Lockyer’s side named it helium, from the Greek for the Sun."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch2/rec-sunfirst-2.svg",
+     "alt": "Survey crates of rocks on the bench under the lamp.",
+     "lines": [
+      [
+       "x",
+       "Helium stayed a solar rumour until William Ramsay released it from a uranium mineral in 1895."
+      ],
+      [
+       "v",
+       "The same atoms give the same lines anywhere, even 150 million km away."
+      ]
+     ]
+    }
+   ]
+  },
+  "holes": {
+   "title": "The man who left holes",
+   "type": "HOLO-RECORD",
+   "thumb": "../assets/art/ch2/rec-holes-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch2/rec-holes-1.svg",
+     "alt": "Parchment cards for silicon and tin with a dashed empty slot.",
+     "lines": [
+      [
+       "n",
+       "HOLO-RECORD"
+      ],
+      [
+       "x",
+       "In 1869 Dmitri Mendeleev arranged the known elements by weight and behaviour. Where the families did not line up, he left gaps."
+      ],
+      [
+       "x",
+       "He predicted the properties of the missing elements."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch2/rec-holes-2.svg",
+     "alt": "Parchment cards for gallium and germanium.",
+     "lines": [
+      [
+       "x",
+       "Gallium was found in 1875. When its reported density looked too low, Mendeleev said so, and better purification raised it from 4.7 to about 5.9. Scandium followed in 1879 and germanium in 1886."
+      ],
+      [
+       "v",
+       "Not every one of his predictions came true. A pattern earns trust by risking being wrong."
+      ]
+     ]
+    }
+   ]
+  },
+  "numbering": {
+   "title": "Numbering the elements",
+   "type": "FIELD NOTE",
+   "thumb": "../assets/art/ch2/rec-numbering-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch2/rec-numbering-1.svg",
+     "alt": "A dark strip with one sharp X-ray line.",
+     "lines": [
+      [
+       "n",
+       "FIELD NOTE"
+      ],
+      [
+       "x",
+       "In 1913 Henry Moseley measured the characteristic X-rays of the elements. Their frequencies climb in regular steps from one element to the next."
+      ],
+      [
+       "x",
+       "The steps revealed a whole number for every element, and marked the holes where elements were still missing."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch2/rec-numbering-2.svg",
+     "alt": "The Element Map glowing on a stone wall.",
+     "lines": [
+      [
+       "x",
+       "Moseley was killed at Gallipoli on 10 August 1915, aged 27."
+      ],
+      [
+       "v",
+       "Proton number, not weight, orders the table. Argon before potassium stopped being a puzzle."
       ]
      ]
     }
