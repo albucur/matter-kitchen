@@ -1,4 +1,4 @@
-/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). Batch II: 5 records (master plan, Section 4). Batch III: 5 records (master plan, Section 4). */
+/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). Batch II: 5 records (master plan, Section 4). Batch III: 5 records (master plan, Section 4). Batch IV: 5 records plus the Batch I rink-salt Cold Case filed under Batch IV (master plan, Section 4). */
 window.MK_RECORDS = {
  "list": [
   [
@@ -144,6 +144,46 @@ window.MK_RECORDS = {
  "A cut-down battery jar became heat-proof bakeware.",
  "cake",
  4
+],
+ [
+ 4,
+ "HOLO-RECORD",
+ "The physicist of the kitchen sink",
+ "A home-made trough, a letter, and a paper in Nature.",
+ "pockels",
+ 5
+],
+ [
+ 4,
+ "FIELD NOTE",
+ "What is in the fat?",
+ "Soaps taken apart showed that fats are compounds.",
+ "chevreul",
+ 5
+],
+ [
+ 4,
+ "RIVALRY FILE",
+ "The thesis they nearly sank",
+ "A low mark for the idea that salts split into ions.",
+ "arrhenius",
+ 3
+],
+ [
+ 4,
+ "COLD CASE",
+ "Frozen points and counted particles",
+ "Why salt keeps the steps wet below zero.",
+ "frozenpoints",
+ 4
+],
+ [
+ 4,
+ "DELETED SCENE",
+ "Shapes from a lecture",
+ "How the rules of molecular shape were built.",
+ "shapeslecture",
+ 1
 ]
  ],
  "recs": {
@@ -783,6 +823,182 @@ window.MK_RECORDS = {
       [
        "v",
        "Whether glass survives a hot oven depends on its structure."
+      ]
+     ]
+    }
+   ]
+  },
+  "pockels": {
+   "title": "The physicist of the kitchen sink",
+   "type": "HOLO-RECORD",
+   "thumb": "../assets/art/ch4/rec-pockels-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch4/rec-pockels-1.svg",
+     "alt": "A shallow kitchen trough of water with a small barrier and a button on a thread.",
+     "lines": [
+      [
+       "n",
+       "HOLO-RECORD"
+      ],
+      [
+       "x",
+       "Kept from university, Agnes Pockels studied surface films with a home-made trough while running the household."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch4/rec-pockels-2.svg",
+     "alt": "A letter on a desk beside a copy of the journal Nature.",
+     "lines": [
+      [
+       "x",
+       "She wrote to Lord Rayleigh, who sent her letter to Nature, where it appeared in 1891."
+      ],
+      [
+       "v",
+       "Surfaces can be measured with almost nothing."
+      ]
+     ]
+    }
+   ]
+  },
+  "chevreul": {
+   "title": "What is in the fat?",
+   "type": "FIELD NOTE",
+   "thumb": "../assets/art/ch4/rec-chevreul-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch4/rec-chevreul-1.svg",
+     "alt": "A block of tallow beside a dish of pale soap and a small flask of glycerol.",
+     "lines": [
+      [
+       "n",
+       "FIELD NOTE"
+      ],
+      [
+       "x",
+       "Chevreul took soaps apart and showed that fats are compounds of glycerol and fatty acids, so soap-making is a reaction, not a mixing."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch4/rec-chevreul-2.svg",
+     "alt": "A bound book on a laboratory bench beside glass flasks.",
+     "lines": [
+      [
+       "x",
+       "His book on fats appeared in 1823. He lived to 102."
+      ],
+      [
+       "v",
+       "Taking something apart can show what it was made from."
+      ]
+     ]
+    }
+   ]
+  },
+  "arrhenius": {
+   "title": "The thesis they nearly sank",
+   "type": "RIVALRY FILE",
+   "thumb": "../assets/art/ch4/rec-arrhenius-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch4/rec-arrhenius-1.svg",
+     "alt": "A thesis manuscript beside a conductivity lamp with probes in a beaker.",
+     "lines": [
+      [
+       "n",
+       "RIVALRY FILE"
+      ],
+      [
+       "x",
+       "Arrhenius argued that salts split into charged particles in water even with no current flowing. His doctoral examiners gave it a low mark."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch4/rec-arrhenius-2.svg",
+     "alt": "A brass medal on a velvet case beside a lamp circuit.",
+     "lines": [
+      [
+       "x",
+       "Ostwald and van ’t Hoff saw its worth, and in 1903 it won him the Nobel Prize."
+      ],
+      [
+       "v",
+       "Charged particles in solution explain electrolytes and particle counting."
+      ]
+     ]
+    }
+   ]
+  },
+  "frozenpoints": {
+   "title": "Frozen points and counted particles",
+   "type": "COLD CASE",
+   "thumb": "../assets/art/ch4/rec-frozenpoints-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch4/rec-frozenpoints-1.svg",
+     "alt": "Icy steps sprinkled with salt, with small wet patches, in cold blue light.",
+     "lines": [
+      [
+       "n",
+       "COLD CASE"
+      ],
+      [
+       "x",
+       "Early experimenters saw that dissolved salt lowers water’s freezing point, and Blagden found it grows with the amount."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch4/rec-frozenpoints-2.svg",
+     "alt": "A graph of freezing point against amount dissolved, with separate lines for different solutes.",
+     "lines": [
+      [
+       "x",
+       "Raoult’s careful measurements across many solutes showed that what matters is how many particles are dissolved."
+      ],
+      [
+       "v",
+       "Cold Case closed: dissolved particles lower the freezing point of the rink steps."
+      ]
+     ]
+    }
+   ],
+   "stamp": "COLD CASE CLOSED · IV.4"
+  },
+  "shapeslecture": {
+   "title": "Shapes from a lecture",
+   "type": "DELETED SCENE",
+   "thumb": "../assets/art/ch4/rec-shapeslecture-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch4/rec-shapeslecture-1.svg",
+     "alt": "Ball-and-stick models of methane, ammonia and water on a lecture bench.",
+     "lines": [
+      [
+       "n",
+       "DELETED SCENE"
+      ],
+      [
+       "x",
+       "Sidgwick and Powell linked shape to the number of electron pairs in 1940."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch4/rec-shapeslecture-2.svg",
+     "alt": "A tetrahedral model with one shaded lone-pair lobe, squeezing the bonds.",
+     "lines": [
+      [
+       "x",
+       "Gillespie and Nyholm sharpened it into the rules taught today, adding that lone pairs push harder."
+      ],
+      [
+       "v",
+       "Count the pairs, then let them push."
       ]
      ]
     }

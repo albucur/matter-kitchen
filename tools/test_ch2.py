@@ -67,7 +67,7 @@ try:
                 ok(not r['broken'], lab + ': broken images %s' % r['broken'][:3]); ok(r['katex'] == 0, lab + ': KaTeX errors')
                 ok(r['overflow'] <= 1, lab + ': horizontal overflow %d px' % r['overflow'])
                 ok(page.locator('.mk-frame').count() == 1, lab + ': one .mk-frame shell')
-                ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.5', lab + ': build label v1.5')
+                ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.6', lab + ': build label v1.6')
             # story panels fit one screen (all panels of every file), landscape and portrait
             for f in range(1, 6):
                 for i in range(1, PANELS[f] + 1):

@@ -37,10 +37,17 @@
         { f: 4, code: 'III.4', title: 'Sand Into Glass', toy: 'FLUX FURNACE', field: 'Furnace Order', thumb: 'assets/art/batch3/thumb-iii4.webp' },
         { f: 5, code: 'III.5', title: 'The Bond Ledger', stretch: true, toy: 'BOND LEDGER', field: 'Fuel Audit', thumb: 'assets/art/batch3/thumb-iii5.webp' }
       ] },
-    { n: 4, roman: 'IV', title: 'Shape Is Everything', status: 'soon', icon: 'soap', zone: ['health'], material: 'Soap', jars: ['SOAP'],
+    { n: 4, roman: 'IV', title: 'Shape Is Everything', status: 'open', built: true, icon: 'soap', zone: ['health'], material: 'Soap', jars: ['SOAP'],
+      banner: 'assets/art/batch4/banner.svg', opener: 'assets/art/batch4/opener.svg', closer: 'assets/art/batch4/closer.svg',
       arc: 'Sickness is moving through the colony, water alone will not lift grease, and the steps are iced.',
       people: 'Gillespie · Nyholm · Agnes Pockels',
-      lessons: ['Electron Pairs Push', 'The Weird Water Molecule', 'Like Dissolves Like', 'The Crowd Changes the Rules', 'Two-Faced Molecules'] },
+      lessons: [
+        { f: 1, code: 'IV.1', title: 'Electron Pairs Push', toy: 'PAIR PUSHER', field: 'Shape Call', thumb: 'assets/art/batch4/thumb-iv1.svg' },
+        { f: 2, code: 'IV.2', title: 'The Weird Water Molecule', toy: 'HEATING CURVE', field: 'Thaw Budget', thumb: 'assets/art/batch4/thumb-iv2.svg' },
+        { f: 3, code: 'IV.3', title: 'Like Dissolves Like', toy: 'DISSOLVE TANK', field: 'Ward Saline', thumb: 'assets/art/batch4/thumb-iv3.svg' },
+        { f: 4, code: 'IV.4', title: 'The Crowd Changes the Rules', toy: 'FREEZE STEPS', field: 'Steps at Minus Six', thumb: 'assets/art/batch4/thumb-iv4.svg' },
+        { f: 5, code: 'IV.5', title: 'Two-Faced Molecules', stretch: true, toy: 'SOAP BENCH', field: 'Scrub Trial', thumb: 'assets/art/batch4/thumb-iv5.svg' }
+      ] },
     { n: 5, roman: 'V', title: 'Downhill', status: 'soon', icon: 'anvil', zone: ['shelter'], material: 'Iron and steel', jars: ['IRON & STEEL'],
       arc: 'The shelter needs nails and beams. The cliff has red ore and the forest has char.',
       people: 'Gibbs · Clausius · Darby',

@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 723 · failed: 0
-Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198
+checks passed: 917 · failed: 0
+Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -729,3 +729,199 @@ PASS Batch III: every record thumbnail and panel image exists
 PASS Batch III records: no brand names
 PASS Batch III: page art and thumbnail slots exist
 PASS Batch III: all 50 story panels exist
+
+--- Batch IV · Shape Is Everything ---
+PASS Batch IV: Acid Test data is filed under chapter 4
+PASS Batch IV: Acid Test has 30 items (got 30)
+PASS Batch IV: tier pools 8/8/8/6
+PASS Batch IV c1: has an independent formula
+PASS Batch IV c1: answer unit offered among at least 3 unit choices
+PASS Batch IV c1: names Recipe Cards that exist
+PASS Batch IV c1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV c1: no $ delimiters
+PASS Batch IV c2: has an independent formula
+PASS Batch IV c2: answer unit offered among at least 3 unit choices
+PASS Batch IV c2: names Recipe Cards that exist
+PASS Batch IV c2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV c2: no $ delimiters
+PASS Batch IV c3: argue stances scored
+PASS Batch IV c3: no $ delimiters
+PASS Batch IV c4: has an independent formula
+PASS Batch IV c4: answer unit offered among at least 3 unit choices
+PASS Batch IV c4: names Recipe Cards that exist
+PASS Batch IV c4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV c4: no $ delimiters
+PASS Batch IV c5: argue stances scored
+PASS Batch IV c5: no $ delimiters
+PASS Batch IV c6: has an independent formula
+PASS Batch IV c6: answer unit offered among at least 3 unit choices
+PASS Batch IV c6: names Recipe Cards that exist
+PASS Batch IV c6: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV c6: no $ delimiters
+PASS Batch IV f1: has an independent formula
+PASS Batch IV f1: answer unit offered among at least 3 unit choices
+PASS Batch IV f1: names Recipe Cards that exist
+PASS Batch IV f1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV f1: no $ delimiters
+PASS Batch IV f2: has an independent formula
+PASS Batch IV f2: answer unit offered among at least 3 unit choices
+PASS Batch IV f2: names Recipe Cards that exist
+PASS Batch IV f2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV f2: no $ delimiters
+PASS Batch IV f3: has an independent formula
+PASS Batch IV f3: answer unit offered among at least 3 unit choices
+PASS Batch IV f3: names Recipe Cards that exist
+PASS Batch IV f3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV f3: no $ delimiters
+PASS Batch IV f4: has an independent formula
+PASS Batch IV f4: answer unit offered among at least 3 unit choices
+PASS Batch IV f4: names Recipe Cards that exist
+PASS Batch IV f4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV f4: no $ delimiters
+PASS Batch IV f5: has an independent formula
+PASS Batch IV f5: answer unit offered among at least 3 unit choices
+PASS Batch IV f5: names Recipe Cards that exist
+PASS Batch IV f5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV f5: no $ delimiters
+PASS Batch IV f6: bug line valid, exactly one right reason
+PASS Batch IV f6: no $ delimiters
+PASS Batch IV f7: has an independent formula
+PASS Batch IV f7: answer unit offered among at least 3 unit choices
+PASS Batch IV f7: names Recipe Cards that exist
+PASS Batch IV f7: 200 seeds match SymPy (worst rel err 5.0e-16)
+PASS Batch IV f7: no $ delimiters
+PASS Batch IV f8: has an independent formula
+PASS Batch IV f8: answer unit offered among at least 3 unit choices
+PASS Batch IV f8: names Recipe Cards that exist
+PASS Batch IV f8: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV f8: commit prediction key valid
+PASS Batch IV f8: no $ delimiters
+PASS Batch IV k1: has an independent formula
+PASS Batch IV k1: answer unit offered among at least 3 unit choices
+PASS Batch IV k1: names Recipe Cards that exist
+PASS Batch IV k1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV k1: no $ delimiters
+PASS Batch IV k2: has an independent formula
+PASS Batch IV k2: answer unit offered among at least 3 unit choices
+PASS Batch IV k2: names Recipe Cards that exist
+PASS Batch IV k2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV k2: no $ delimiters
+PASS Batch IV k3: has an independent formula
+PASS Batch IV k3: answer unit offered among at least 3 unit choices
+PASS Batch IV k3: names Recipe Cards that exist
+PASS Batch IV k3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV k3: no $ delimiters
+PASS Batch IV k4: has an independent formula
+PASS Batch IV k4: answer unit offered among at least 3 unit choices
+PASS Batch IV k4: names Recipe Cards that exist
+PASS Batch IV k4: 200 seeds match SymPy (worst rel err 1.4e-16)
+PASS Batch IV k4: no $ delimiters
+PASS Batch IV k5: has an independent formula
+PASS Batch IV k5: answer unit offered among at least 3 unit choices
+PASS Batch IV k5: names Recipe Cards that exist
+PASS Batch IV k5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV k5: no $ delimiters
+PASS Batch IV k6: bug line valid, exactly one right reason
+PASS Batch IV k6: no $ delimiters
+PASS Batch IV k7: has an independent formula
+PASS Batch IV k7: answer unit offered among at least 3 unit choices
+PASS Batch IV k7: names Recipe Cards that exist
+PASS Batch IV k7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV k7: no $ delimiters
+PASS Batch IV k8: plan has >= 4 steps and >= 2 decoys
+PASS Batch IV k8: no $ delimiters
+PASS Batch IV r1: has an independent formula
+PASS Batch IV r1: answer unit offered among at least 3 unit choices
+PASS Batch IV r1: names Recipe Cards that exist
+PASS Batch IV r1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV r1: no $ delimiters
+PASS Batch IV r2: has an independent formula
+PASS Batch IV r2: answer unit offered among at least 3 unit choices
+PASS Batch IV r2: names Recipe Cards that exist
+PASS Batch IV r2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV r2: no $ delimiters
+PASS Batch IV r3: has an independent formula
+PASS Batch IV r3: answer unit offered among at least 3 unit choices
+PASS Batch IV r3: names Recipe Cards that exist
+PASS Batch IV r3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV r3: no $ delimiters
+PASS Batch IV r4: has an independent formula
+PASS Batch IV r4: answer unit offered among at least 3 unit choices
+PASS Batch IV r4: names Recipe Cards that exist
+PASS Batch IV r4: 200 seeds match SymPy (worst rel err 1.5e-16)
+PASS Batch IV r4: no $ delimiters
+PASS Batch IV r5: has an independent formula
+PASS Batch IV r5: answer unit offered among at least 3 unit choices
+PASS Batch IV r5: names Recipe Cards that exist
+PASS Batch IV r5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV r5: no $ delimiters
+PASS Batch IV r6: bug line valid, exactly one right reason
+PASS Batch IV r6: no $ delimiters
+PASS Batch IV r7: has an independent formula
+PASS Batch IV r7: answer unit offered among at least 3 unit choices
+PASS Batch IV r7: names Recipe Cards that exist
+PASS Batch IV r7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch IV r7: no $ delimiters
+PASS Batch IV r8: plan has >= 4 steps and >= 2 decoys
+PASS Batch IV r8: no $ delimiters
+PASS Batch IV: Acid Test has no multiple-choice items ({'tools': 22, 'bug': 3, 'plan': 2, 'commit': 1, 'argue': 2})
+PASS Batch IV: bug-hunt items present in tiers 1 to 3
+PASS Batch IV key PAIR PUSHER CO2 domains: 2 matches 2
+PASS Batch IV key PAIR PUSHER CO2 angle: 180 matches 180
+PASS Batch IV key PAIR PUSHER BF3 domains: 3 matches 3
+PASS Batch IV key PAIR PUSHER BF3 angle: 120 matches 120
+PASS Batch IV key PAIR PUSHER CH4 domains: 4 matches 4
+PASS Batch IV key PAIR PUSHER CH4 angle: 109.5 matches 109.5
+PASS Batch IV key PAIR PUSHER NH3 domains: 4 matches 4
+PASS Batch IV key PAIR PUSHER NH3 angle: 107 matches 107
+PASS Batch IV key PAIR PUSHER H2O domains: 4 matches 4
+PASS Batch IV key PAIR PUSHER H2O angle: 104.5 matches 104.5
+PASS BATCH TEST Shape Call: shapes linear, trigonal planar, tetrahedral, trigonal pyramidal, bent
+PASS BATCH TEST Shape Call: angles 180, 120, 109.5, 107, 104.5
+PASS VSEPR: lone pairs squeeze the angle (CH4 > NH3 > H2O)
+PASS VSEPR: tetrahedral angle arccos(-1/3) = 109.47° rounds to 109.5°
+PASS Batch IV key HEATING CURVE segment 1 (J): 10450 matches 10450
+PASS Batch IV key HEATING CURVE segment 2 (J): 167000 matches 167000
+PASS Batch IV key HEATING CURVE segment 3 (J): 209200 matches 209200
+PASS Batch IV key HEATING CURVE segment 4 (J): 1128500 matches 1128500
+PASS Batch IV key HEATING CURVE total (J): 1515150 matches 1515150
+PASS Batch IV key HEATING CURVE total (kJ): 1515.15 matches 30303/20
+PASS BATCH TEST Thaw Budget: total about 1,515 kJ (master plan)
+PASS BATCH TEST Thaw Budget: boiling is the greediest segment
+PASS Batch IV key ice density: 0.917 matches 0.917
+PASS ice is less dense than water, so it floats
+PASS Batch IV key DISSOLVE TANK 5.85 g salt in 500 mL (3 decimals): 0.2 matches 195/974
+PASS DISSOLVE TANK: master plan 0.200 mol/L
+PASS DISSOLVE TANK dilution target 0.50 mol/L
+PASS DISSOLVE TANK bonus: 100 mL of 2.0 mol/L to 0.50 mol/L needs 400 mL
+PASS DISSOLVE TANK: like dissolves like table
+PASS Batch IV key BATCH TEST Ward Saline moles: 0.308 matches 77/250
+PASS Batch IV key BATCH TEST Ward Saline grams: 18 matches 17.9995
+PASS BATCH TEST Ward Saline: master plan 18.0 g
+PASS Batch IV key FREEZE STEPS 1.0 mol/kg salt: 3.72 matches 93/25
+PASS FREEZE STEPS: master plan about −3.7 °C
+PASS Batch IV key FREEZE STEPS 1.0 mol/kg sugar: 1.86 matches 93/50
+PASS Batch IV key FREEZE STEPS 1.0 mol/kg calcium chloride: 5.58 matches 279/50
+PASS Batch IV key FREEZE STEPS dose for −6 °C: 94.3 matches 2922/31
+PASS Batch IV key FREEZE STEPS dose rounded: 94 matches 94
+PASS BATCH TEST Steps at Minus Six: master plan about 94 g per kg
+PASS Batch IV key STEPS sodium chloride: 94.3 matches 2922/31
+PASS Batch IV key STEPS calcium chloride: 119.3 matches 358/3
+PASS Batch IV key STEPS potassium chloride: 120.2 matches 7455/62
+PASS STEPS: fails at −25 °C
+PASS STEPS: −25 °C would need about 393 g/kg of salt
+PASS Batch IV key SOAP BENCH best score: 100 matches 100
+PASS Batch IV key SOAP BENCH hard water: 70 matches 70
+PASS Batch IV key SOAP BENCH short tail: 40 matches 40
+PASS Batch IV key SOAP BENCH uncharged head: 50 matches 50
+PASS Batch IV key SCRUB TRIAL very hard water: 30 matches 30
+PASS SOAP BENCH: softening restores cleaning; very hard water and short tails fail
+PASS Batch IV: RECIPE CODE cards cover all five Bench Files (got 11)
+PASS Batch IV: every card has LITE text and LITE code
+PASS STOREROOM has the 5 Batch IV dossiers (got 5)
+PASS STOREROOM Batch IV titles match the master plan
+PASS Batch IV: every record has its 2 panels
+PASS Batch IV: all 15 record thumbnails and panel images exist
+PASS Batch IV: page art and thumbnail slots exist (SVG placeholders or WebP)
+PASS Batch IV: all 50 story panels exist
+PASS Batch IV: story and record SVG text is at least 32 units on the 1280-wide canvas (16 px at 640 px wide)
