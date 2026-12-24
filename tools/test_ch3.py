@@ -68,7 +68,7 @@ try:
                 ok(not r['broken'], lab + ': broken images %s' % r['broken'][:3]); ok(r['katex'] == 0, lab + ': KaTeX errors')
                 ok(r['overflow'] <= 1, lab + ': horizontal overflow %d px' % r['overflow'])
                 ok(page.locator('.mk-frame').count() == 1, lab + ': one .mk-frame shell')
-                ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.5', lab + ': build label v1.5')
+                ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.6', lab + ': build label v1.6')
             # story panels fit one screen (all panels of every file), landscape and portrait
             for f in range(1, 6):
                 for i in range(1, PANELS[f] + 1):
@@ -93,12 +93,12 @@ try:
         ok(page.locator('#pane a[href*="chapters/ch3/f"]').count() == 5, tag + ' home: five Batch III Bench File links')
         ok(page.locator('#pane a[href*="chapters/ch3/ride.html"]').count() == 1, tag + ' home: Batch III Acid Test link')
         ok(page.locator('#pane img[src*="batch3/banner"]').count() == 1, tag + ' home: Batch III banner shown')
-        # drawers: Batch I / II / III switch, Lewis builder, 32 cards
+        # drawers: Batch I / II / III / IV switch, Lewis builder, 32 cards
         def close_all():
             while page.locator('.mk-veil').count():
                 page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(120)
         page.click('#appBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 3, tag + ' apparatus drawer: Batch I / II / III switch present')
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 4, tag + ' apparatus drawer: Batch I / II / III / IV switch present')
         page.locator('.mk-veil [data-b="3"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('.mk-veil').count() == 1 and 'BATCH III' in page.locator('.mk-veil .mk-pop-head h2').last.inner_text(), tag + ' apparatus drawer: Batch III view, one drawer open')
         ok(page.locator('.mk-veil .mk-app').count() == 2, tag + ' apparatus drawer: Lewis builder and bond pull scale (got %d)' % page.locator('.mk-veil .mk-app').count())

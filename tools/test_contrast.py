@@ -50,13 +50,15 @@ PAGES = ['index.html?intro=off', 'chapters/ch1/index.html', 'chapters/ch1/ride.h
         ['chapters/ch2/index.html', 'chapters/ch2/ride.html', 'deck/index.html?ch=2&from=hub'] + ['chapters/ch2/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
         ['archive/record.html?id=' + r for r in ('twoneons', 'spa', 'sunfirst', 'holes', 'numbering')] + \
         ['chapters/ch3/index.html', 'chapters/ch3/ride.html', 'deck/index.html?ch=3&from=hub'] + ['chapters/ch3/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
-        ['archive/record.html?id=' + r for r in ('cube', 'pauling', 'beach', 'salt', 'cake')]
+        ['archive/record.html?id=' + r for r in ('cube', 'pauling', 'beach', 'salt', 'cake')] + \
+        ['chapters/ch4/index.html', 'chapters/ch4/ride.html', 'deck/index.html?ch=4&from=hub'] + ['chapters/ch4/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
+        ['archive/record.html?id=' + r for r in ('pockels', 'chevreul', 'arrhenius', 'frozenpoints', 'shapeslecture', 'rinksalt')]
 fails = []; n = 0
 try:
   with sync_playwright() as p:
     br = p.chromium.launch(); ctx = br.new_context(viewport={'width': 1180, 'height': 750}, service_workers='block'); page = ctx.new_page()
     for state in ('fresh', 'done'):
-        if state == 'done': page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); MK.markDone(2,'f'+i); MK.best(2,'toy','f'+i,3); MK.best(2,'ft','f'+i,3); MK.markDone(3,'f'+i); MK.best(3,'toy','f'+i,3); MK.best(3,'ft','f'+i,3); }")
+        if state == 'done': page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); MK.markDone(2,'f'+i); MK.best(2,'toy','f'+i,3); MK.best(2,'ft','f'+i,3); MK.markDone(3,'f'+i); MK.best(3,'toy','f'+i,3); MK.best(3,'ft','f'+i,3); MK.markDone(4,'f'+i); MK.best(4,'toy','f'+i,3); MK.best(4,'ft','f'+i,3); }")
         for pg in PAGES:
             page.goto(BASE + pg); page.wait_for_load_state('networkidle'); page.wait_for_timeout(200)
             if pg.endswith('ride.html') and state == 'done':

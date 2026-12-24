@@ -1,5 +1,12 @@
 # Matter Kitchen · CHANGES
 
+## v1.6.0 · Batch IV · Shape Is Everything (Dec 24, 2026 ET, published on main)
+- New Batch IV: landing page, 5 Bench Files (IV.1 Electron Pairs Push, IV.2 The Weird Water Molecule, IV.3 Like Dissolves Like, IV.4 The Crowd Changes the Rules, IV.5 Two-Faced Molecules), 5 interactive Bench Runs, 5 non-multiple-choice Batch Tests, Acid Test IV · Cass Asks, Storeroom records (plus the rink-salt cold case), Apparatus, 32 Specimen Shelf cards.
+- 9 exact-slot painterly WebP visuals in assets/art/batch4 (banner, opener, closer, 6 thumbnails).
+- Home, drawers and service worker wired for Batch IV (cache mk-v1.6, label "build v1.6").
+- tools/test_fit.py, tools/test_contrast.py and tools/test_typefloor.py now cover the chapters/ch4 routes and Batch IV Storeroom records; tools/test_ch3.py build-label and Apparatus-switch expectations moved to v1.6 / four Batches. Scratch files tools/x4_*.py removed.
+- Gates: verify_answers 917/917 (194 Batch IV) · test_ch4 4303/4303 · test_fit 7218/7218 · test_contrast 0 failures (238 states) · test_typefloor 0 failures (1432 states) · test_m1a 397/397 · test_ch2 4179/4179 · test_ch3 4224/4224 · test_v1 1763/1763 · grep_gates 0 failures (148 shipped files).
+
 ## v1.5.0 · Batch III · Sticking Together (Dec 24, 2026 ET, published on main)
 - New Batch III: landing page, 5 Bench Files (III.1 The Tug-of-War, III.2 Why Salt Cracks, III.3 Why Metal Bends, III.4 Sand Into Glass, III.5 The Bond Ledger), 5 interactive Bench Runs, 5 non-multiple-choice Batch Tests, Acid Test III · Cass Asks, 5 Storeroom records, Apparatus, 32 Specimen Shelf cards.
 - 9 exact-slot painterly WebP visuals (banner, opener, closer, 6 thumbnails); 50 story panels.

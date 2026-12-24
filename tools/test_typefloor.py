@@ -19,7 +19,9 @@ PAGES = ['index.html?intro=off', 'index.html?intro=on', 'toys.html', 'checkrides
          ['deck/index.html?ch=2&from=hub', 'chapters/ch2/index.html', 'chapters/ch2/ride.html'] + ['chapters/ch2/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
          ['archive/record.html?id=' + r for r in ('twoneons', 'spa', 'sunfirst', 'holes', 'numbering')] + \
          ['deck/index.html?ch=3&from=hub', 'chapters/ch3/index.html', 'chapters/ch3/ride.html'] + ['chapters/ch3/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
-         ['archive/record.html?id=' + r for r in ('cube', 'pauling', 'beach', 'salt', 'cake')]
+         ['archive/record.html?id=' + r for r in ('cube', 'pauling', 'beach', 'salt', 'cake')] + \
+         ['deck/index.html?ch=4&from=hub', 'chapters/ch4/index.html', 'chapters/ch4/ride.html'] + ['chapters/ch4/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
+         ['archive/record.html?id=' + r for r in ('pockels', 'chevreul', 'arrhenius', 'frozenpoints', 'shapeslecture', 'rinksalt')]
 
 PROBE = r"""() => {
   const bad = [], seen = new Set();
