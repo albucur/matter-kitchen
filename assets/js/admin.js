@@ -142,7 +142,7 @@
 
   function init() {
     paintBanner();
-    document.querySelectorAll('.mk-build').forEach(function (el) { el.textContent = 'build ' + (window.MK_BUILD || 'v1.6'); bindBuildLabel(el); });
+    document.querySelectorAll('.mk-build').forEach(function (el) { el.textContent = 'build ' + (window.MK_BUILD || 'v1.7'); bindBuildLabel(el); });
     document.querySelectorAll('[data-demo-btn]').forEach(function (b) {
       if (!SHOW_DEMO_BUTTON) { b.hidden = true; return; }
       b.addEventListener('click', function () { if (isDemo()) { setMode(''); location.reload(); } else dialog('demo'); });

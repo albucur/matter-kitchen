@@ -250,10 +250,18 @@ lines.append('--- Batch IV · Shape Is Everything ---')
 verify_ch4.run(ok)
 CH4_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n3
 
+# ---------- Batch V (M5A): SymPy checks live in tests/verify_ch5.py and share this report ----------
+import verify_ch5
+_n4 = sum(1 for l in lines if l.startswith('PASS'))
+lines.append('')
+lines.append('--- Batch V · Downhill ---')
+verify_ch5.run(ok)
+CH5_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n4
+
 os.makedirs(os.path.join(HERE, 'answer-keys'), exist_ok=True)
 json.dump({'chapter': 1, 'tolDefault': TOL, 'items': key_out, 'toyKeys': K}, open(os.path.join(HERE, 'answer-keys', 'ch1.json'), 'w'), indent=1)
 passed = sum(1 for l in lines if l.startswith('PASS'))
-report = ['Matter Kitchen · Chapter I answer-key gate', 'checks passed: %d · failed: %d' % (passed, len(fails)), 'Batch I checks passed: %d · Batch II checks passed: %d · Batch III checks passed: %d · Batch IV checks passed: %d' % (passed - CH2_PASS - CH3_PASS - CH4_PASS, CH2_PASS, CH3_PASS, CH4_PASS), ''] + lines
+report = ['Matter Kitchen · Chapter I answer-key gate', 'checks passed: %d · failed: %d' % (passed, len(fails)), 'Batch I checks passed: %d · Batch II checks passed: %d · Batch III checks passed: %d · Batch IV checks passed: %d · Batch V checks passed: %d' % (passed - CH2_PASS - CH3_PASS - CH4_PASS - CH5_PASS, CH2_PASS, CH3_PASS, CH4_PASS, CH5_PASS), ''] + lines
 open(os.path.join(HERE, 'verify_answers-report.txt'), 'w').write('\n'.join(report) + '\n')
 print('\n'.join(report[:2])); [print(f) for f in fails]
 sys.exit(1 if fails else 0)

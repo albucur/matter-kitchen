@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 917 · failed: 0
-Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194
+checks passed: 1124 · failed: 0
+Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 207
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -925,3 +925,212 @@ PASS Batch IV: all 15 record thumbnails and panel images exist
 PASS Batch IV: page art and thumbnail slots exist
 PASS Batch IV: all 50 story panels exist
 PASS Batch IV: story and record SVG text is at least 32 units on the 1280-wide canvas (16 px at 640 px wide)
+
+--- Batch V · Downhill ---
+PASS molar mass of Fe2O3 = 2 Fe + 3 O (159687/1000)
+PASS Batch V: Acid Test data is filed under chapter 5
+PASS Batch V is open and built with 5 Bench Files
+PASS Batch V Bench File titles match the master plan
+PASS Batch V key Mo ore mol: 100.196 matches 100.196
+PASS Batch V key Mo char mol: 166.514 matches 166.514
+PASS Batch V key Mo ore ratio: 50.098 matches 50.098
+PASS Batch V key Mo char ratio: 55.505 matches 55.5047
+PASS Mo load: the ore is the limiting reagent
+PASS Batch V key Mo iron at best (kg): 11.191 matches 11.1909
+PASS master plan: 11.19 kg iron at best (11.191)
+PASS Batch V key Mo char left (kg): 0.195 matches 0.1948
+PASS master plan: about 0.195 kg char left (0.1948)
+PASS Mo load: no ore left
+PASS Bench Run M4: 10.0 kg ore and 0.50 kg char, char runs out first
+PASS Bench Run bonus: stoichiometric load leaves nothing
+PASS Batch V key percent yield 9.51 of 11.19 kg: 85 matches 84.9798
+PASS Batch V key Nail Order theoretical iron: 777.778 matches 777.7778
+PASS Batch V key Nail Order iron mol: 13927.4 matches 13927.438
+PASS Batch V key Nail Order ore kg: 1112 matches 1112.0154
+PASS Batch V key Nail Order char kg: 125.5 matches 125.4618
+PASS Nail Order: the keyed load makes the theoretical 777.8 kg at best (777.8)
+PASS Batch V key q = mcΔT for 200 g water up 15 K (kJ): 12.552 matches 12.552
+PASS master plan: about 12.5 kJ
+PASS Batch V key Fuel Trial A kJ/g with cup: 33.55 matches 33.5512
+PASS Batch V key Fuel Trial A kJ/g without cup: 28.45 matches 28.4512
+PASS Batch V key Fuel Trial B kJ/g: 14.4 matches 14.3825
+PASS Fuel Trial: char gives more than twice the heat per gram of dry wood
+PASS Batch V key Hess: C + ½ O₂ → CO: -110.5 matches -110.5
+PASS master plan: −110.5 kJ
+PASS Batch V key formation enthalpies: Fe2O3 + 3 CO → 2 Fe + 3 CO2: -24.8 matches -24.8
+PASS master plan: about −25 kJ (-24.8)
+PASS Missing Rung tile route gives the same ΔH as formation enthalpies
+PASS Hess Ladder tile D (+24.8 kJ) is the reverse of the ore reaction
+PASS Shuffle Box: W = C(cells, particles): C(4,2)=6, C(9,3)=84
+PASS Shuffle Box: ln 84 ≈ 4.43
+PASS Batch V key melting crossover (K): 273.2 matches 273.1818
+PASS Batch V key melting crossover (°C): 0 matches 0.0318
+PASS ice melts above about 273 K
+PASS Batch V key ΔG melting at 25 °C: -0.55 matches -0.5493
+PASS melting ice is favoured at 25 °C
+PASS Batch V key ΔG splitting water at 25 °C: 474.3 matches 474.2838
+PASS splitting water is not favoured at 25 °C
+PASS Will It Go: burning char is favoured at every temperature (never flips)
+PASS Will It Go: melt has a crossover (ΔH and ΔS same sign)
+PASS Will It Go: freeze has a crossover (ΔH and ΔS same sign)
+PASS Will It Go: smelt has a crossover (ΔH and ΔS same sign)
+PASS Batch V key smelting crossover (K): 907.9 matches 907.919
+PASS Batch V key smelting crossover (°C): 634.8 matches 634.769
+PASS master plan: crossover near 910 K (about 635 °C): 907.9 K
+PASS smelting is not favoured at 25 °C (shelf)
+PASS smelting is favoured at 1200 K
+PASS iron-carbon bands: mild steel, medium steel, cast iron, pure iron
+PASS Batch V: Acid Test has 30 items (got 30)
+PASS Batch V: tier pools 8/8/8/6
+PASS Batch V c1: has an independent formula
+PASS Batch V c1: answer unit offered among at least 3 unit choices
+PASS Batch V c1: names Recipe Cards that exist
+PASS Batch V c1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V c1: no $ delimiters
+PASS Batch V c2: has an independent formula
+PASS Batch V c2: answer unit offered among at least 3 unit choices
+PASS Batch V c2: names Recipe Cards that exist
+PASS Batch V c2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V c2: no $ delimiters
+PASS Batch V c3: argue stances scored
+PASS Batch V c3: no $ delimiters
+PASS Batch V c4: has an independent formula
+PASS Batch V c4: answer unit offered among at least 3 unit choices
+PASS Batch V c4: names Recipe Cards that exist
+PASS Batch V c4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V c4: no $ delimiters
+PASS Batch V c5: argue stances scored
+PASS Batch V c5: no $ delimiters
+PASS Batch V c6: has an independent formula
+PASS Batch V c6: answer unit offered among at least 3 unit choices
+PASS Batch V c6: names Recipe Cards that exist
+PASS Batch V c6: 200 seeds match SymPy (worst rel err 2.1e-16)
+PASS Batch V c6: no $ delimiters
+PASS Batch V f1: has an independent formula
+PASS Batch V f1: answer unit offered among at least 3 unit choices
+PASS Batch V f1: names Recipe Cards that exist
+PASS Batch V f1: 200 seeds match SymPy (worst rel err 1.6e-16)
+PASS Batch V f1: no $ delimiters
+PASS Batch V f2: has an independent formula
+PASS Batch V f2: answer unit offered among at least 3 unit choices
+PASS Batch V f2: names Recipe Cards that exist
+PASS Batch V f2: 200 seeds match SymPy (worst rel err 2.4e-15)
+PASS Batch V f2: no $ delimiters
+PASS Batch V f3: has an independent formula
+PASS Batch V f3: answer unit offered among at least 3 unit choices
+PASS Batch V f3: names Recipe Cards that exist
+PASS Batch V f3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V f3: no $ delimiters
+PASS Batch V f4: has an independent formula
+PASS Batch V f4: answer unit offered among at least 3 unit choices
+PASS Batch V f4: names Recipe Cards that exist
+PASS Batch V f4: 200 seeds match SymPy (worst rel err 1.5e-16)
+PASS Batch V f4: no $ delimiters
+PASS Batch V f5: has an independent formula
+PASS Batch V f5: answer unit offered among at least 3 unit choices
+PASS Batch V f5: names Recipe Cards that exist
+PASS Batch V f5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V f5: no $ delimiters
+PASS Batch V f6: bug line valid, exactly one right reason
+PASS Batch V f6: no $ delimiters
+PASS Batch V f7: has an independent formula
+PASS Batch V f7: answer unit offered among at least 3 unit choices
+PASS Batch V f7: names Recipe Cards that exist
+PASS Batch V f7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V f7: no $ delimiters
+PASS Batch V f8: has an independent formula
+PASS Batch V f8: answer unit offered among at least 3 unit choices
+PASS Batch V f8: names Recipe Cards that exist
+PASS Batch V f8: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V f8: commit prediction key valid
+PASS Batch V f8: no $ delimiters
+PASS Batch V k1: has an independent formula
+PASS Batch V k1: answer unit offered among at least 3 unit choices
+PASS Batch V k1: names Recipe Cards that exist
+PASS Batch V k1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V k1: no $ delimiters
+PASS Batch V k2: has an independent formula
+PASS Batch V k2: answer unit offered among at least 3 unit choices
+PASS Batch V k2: names Recipe Cards that exist
+PASS Batch V k2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V k2: no $ delimiters
+PASS Batch V k3: has an independent formula
+PASS Batch V k3: answer unit offered among at least 3 unit choices
+PASS Batch V k3: names Recipe Cards that exist
+PASS Batch V k3: 200 seeds match SymPy (worst rel err 1.5e-16)
+PASS Batch V k3: no $ delimiters
+PASS Batch V k4: has an independent formula
+PASS Batch V k4: answer unit offered among at least 3 unit choices
+PASS Batch V k4: names Recipe Cards that exist
+PASS Batch V k4: 200 seeds match SymPy (worst rel err 1.4e-16)
+PASS Batch V k4: no $ delimiters
+PASS Batch V k5: has an independent formula
+PASS Batch V k5: answer unit offered among at least 3 unit choices
+PASS Batch V k5: names Recipe Cards that exist
+PASS Batch V k5: 200 seeds match SymPy (worst rel err 1.4e-16)
+PASS Batch V k5: no $ delimiters
+PASS Batch V k6: bug line valid, exactly one right reason
+PASS Batch V k6: no $ delimiters
+PASS Batch V k7: has an independent formula
+PASS Batch V k7: answer unit offered among at least 3 unit choices
+PASS Batch V k7: names Recipe Cards that exist
+PASS Batch V k7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V k7: no $ delimiters
+PASS Batch V k8: plan has >= 4 steps and >= 2 decoys
+PASS Batch V k8: no $ delimiters
+PASS Batch V r1: has an independent formula
+PASS Batch V r1: answer unit offered among at least 3 unit choices
+PASS Batch V r1: names Recipe Cards that exist
+PASS Batch V r1: 200 seeds match SymPy (worst rel err 1.9e-15)
+PASS Batch V r1: no $ delimiters
+PASS Batch V r2: has an independent formula
+PASS Batch V r2: answer unit offered among at least 3 unit choices
+PASS Batch V r2: names Recipe Cards that exist
+PASS Batch V r2: 200 seeds match SymPy (worst rel err 6.1e-16)
+PASS Batch V r2: no $ delimiters
+PASS Batch V r3: has an independent formula
+PASS Batch V r3: answer unit offered among at least 3 unit choices
+PASS Batch V r3: names Recipe Cards that exist
+PASS Batch V r3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V r3: no $ delimiters
+PASS Batch V r4: has an independent formula
+PASS Batch V r4: answer unit offered among at least 3 unit choices
+PASS Batch V r4: names Recipe Cards that exist
+PASS Batch V r4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V r4: no $ delimiters
+PASS Batch V r5: has an independent formula
+PASS Batch V r5: answer unit offered among at least 3 unit choices
+PASS Batch V r5: names Recipe Cards that exist
+PASS Batch V r5: 200 seeds match SymPy (worst rel err 1.2e-16)
+PASS Batch V r5: no $ delimiters
+PASS Batch V r6: bug line valid, exactly one right reason
+PASS Batch V r6: no $ delimiters
+PASS Batch V r7: has an independent formula
+PASS Batch V r7: answer unit offered among at least 3 unit choices
+PASS Batch V r7: names Recipe Cards that exist
+PASS Batch V r7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch V r7: no $ delimiters
+PASS Batch V r8: plan has >= 4 steps and >= 2 decoys
+PASS Batch V r8: no $ delimiters
+PASS Batch V: Acid Test has no multiple-choice items ({'tools': 22, 'bug': 3, 'plan': 2, 'commit': 1, 'argue': 2})
+PASS Batch V: bug-hunt items present in tiers 1 to 3
+PASS Batch V: tier 4 asks whether a downhill claim means it will happen
+PASS Batch V: RECIPE CODE cards cover all five Bench Files (got 10)
+PASS Batch V: every card has LITE text and LITE code
+PASS STOREROOM has the 5 Batch V records (got 5)
+PASS STOREROOM Batch V titles match the master plan
+PASS Batch V: every record has its 2 panels
+PASS Batch V: all 15 record thumbnails and panel images exist
+PASS Batch V: all 9 page art and thumbnail slots exist (placeholder SVG or painterly WebP)
+PASS Batch V slot opener is 1280 × 720
+PASS Batch V slot closer is 1280 × 720
+PASS Batch V slot banner is 1280 × 720
+PASS Batch V slot thumb-v1 is 960 × 720
+PASS Batch V slot thumb-v2 is 960 × 720
+PASS Batch V slot thumb-v3 is 960 × 720
+PASS Batch V slot thumb-v4 is 960 × 720
+PASS Batch V slot thumb-v5 is 960 × 720
+PASS Batch V slot thumb-acid is 960 × 720
+PASS Batch V: all 50 story panels exist
+PASS Batch V: story, record and slot SVG text is at least 32 units on the 1280-wide canvas (16 px at 640 px wide) []
+PASS Batch V: no hardcoded player name or banned carry-over words in chapter sources []

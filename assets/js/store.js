@@ -2,10 +2,10 @@
    Per chapter: { subs:{f1:{done:1,at:<unix s>}}, toy:{f1:3}, ft:{f1:2}, ex:{f1:1}, ride:{t1:{passed,best,perfect,runs}} }.
    Writes are refused while Professor or Demo Mode is on (read-only review). */
 (function () {
-  var MK_BUILD = 'v1.6';
+  var MK_BUILD = 'v1.7';
   var KEY = 'mk.v1', UI = 'mk.ui.v1', SC = 'mk.scmode';
   var OVERCLOCK = 'OVERCLOCK';            // expert-mission label (missions marked BONUS)
-  var REQ = { 1: ['f1', 'f2', 'f3', 'f4', 'f5'], 2: ['f1', 'f2', 'f3', 'f4', 'f5'], 3: ['f1', 'f2', 'f3', 'f4', 'f5'], 4: ['f1', 'f2', 'f3', 'f4', 'f5'] }; // lessons each chapter needs; add a chapter when it is built
+  var REQ = { 1: ['f1', 'f2', 'f3', 'f4', 'f5'], 2: ['f1', 'f2', 'f3', 'f4', 'f5'], 3: ['f1', 'f2', 'f3', 'f4', 'f5'], 4: ['f1', 'f2', 'f3', 'f4', 'f5'], 5: ['f1', 'f2', 'f3', 'f4', 'f5'] }; // lessons each chapter needs; add a chapter when it is built
   var listeners = [];
 
   function readJSON(k, dflt) { try { var v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : dflt; } catch (e) { return dflt; } }

@@ -1,4 +1,4 @@
-/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). Batch II: 5 records (master plan, Section 4). Batch III: 5 records (master plan, Section 4). Batch IV: 5 records plus the Batch I rink-salt Cold Case filed under Batch IV (master plan, Section 4). */
+/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). Batch II: 5 records (master plan, Section 4). Batch III: 5 records (master plan, Section 4). Batch IV: 5 records plus the Batch I rink-salt Cold Case filed under Batch IV (master plan, Section 4). Batch V: 5 records (master plan, Section 4). */
 window.MK_RECORDS = {
  "list": [
   [
@@ -65,126 +65,166 @@ window.MK_RECORDS = {
    "ignored",
    5
   ],
-[
+  [
    2,
    "DELETED SCENE",
    "Two kinds of neon",
    "Thomson saw hints; Aston separated masses 20 and 22.",
    "twoneons",
    1
- ],
-[
+  ],
+  [
    2,
    "FIELD NOTE",
    "The element found in a spa",
    "Two blue lines in Dürkheim mineral water named caesium.",
    "spa",
    2
- ],
-[
+  ],
+  [
    2,
    "COLD CASE",
    "An element in the Sun first",
    "A yellow line that matched nothing on Earth.",
    "sunfirst",
    2
- ],
-[
+  ],
+  [
    2,
    "HOLO-RECORD",
    "The man who left holes",
    "He left gaps and predicted what would fill them.",
    "holes",
    3
- ],
-[
+  ],
+  [
    2,
    "FIELD NOTE",
    "Numbering the elements",
    "X-rays revealed a whole number for every element.",
    "numbering",
    3
- ],
-[
- 3,
- "FIELD NOTE",
- "The cube in the margin",
- "Lewis drew atoms as cubes; the shared pair survived.",
- "cube",
- 4
-],
-[
- 3,
- "RIVALRY FILE",
- "Two Nobels and a wrong helix",
- "Pauling built the pull scale, then drew a DNA that could not hold.",
- "pauling",
- 1
-],
-[
- 3,
- "MYTH BUSTED",
- "Glass discovered on a beach?",
- "Pliny’s traders, natron blocks and a cooking fire.",
- "beach",
- 4
-],
-[
- 3,
- "COLD CASE",
- "No salt molecules?",
- "X-rays found a chequered lattice; one chemist kept protesting.",
- "salt",
- 2
-],
-[
- 3,
- "FIELD NOTE",
- "The cake in the battery jar",
- "A cut-down battery jar became heat-proof bakeware.",
- "cake",
- 4
-],
- [
- 4,
- "HOLO-RECORD",
- "The physicist of the kitchen sink",
- "A home-made trough, a letter, and a paper in Nature.",
- "pockels",
- 5
-],
- [
- 4,
- "FIELD NOTE",
- "What is in the fat?",
- "Soaps taken apart showed that fats are compounds.",
- "chevreul",
- 5
-],
- [
- 4,
- "RIVALRY FILE",
- "The thesis they nearly sank",
- "A low mark for the idea that salts split into ions.",
- "arrhenius",
- 3
-],
- [
- 4,
- "COLD CASE",
- "Frozen points and counted particles",
- "Why salt keeps the steps wet below zero.",
- "frozenpoints",
- 4
-],
- [
- 4,
- "DELETED SCENE",
- "Shapes from a lecture",
- "How the rules of molecular shape were built.",
- "shapeslecture",
- 1
-]
+  ],
+  [
+   3,
+   "FIELD NOTE",
+   "The cube in the margin",
+   "Lewis drew atoms as cubes; the shared pair survived.",
+   "cube",
+   4
+  ],
+  [
+   3,
+   "RIVALRY FILE",
+   "Two Nobels and a wrong helix",
+   "Pauling built the pull scale, then drew a DNA that could not hold.",
+   "pauling",
+   1
+  ],
+  [
+   3,
+   "MYTH BUSTED",
+   "Glass discovered on a beach?",
+   "Pliny’s traders, natron blocks and a cooking fire.",
+   "beach",
+   4
+  ],
+  [
+   3,
+   "COLD CASE",
+   "No salt molecules?",
+   "X-rays found a chequered lattice; one chemist kept protesting.",
+   "salt",
+   2
+  ],
+  [
+   3,
+   "FIELD NOTE",
+   "The cake in the battery jar",
+   "A cut-down battery jar became heat-proof bakeware.",
+   "cake",
+   4
+  ],
+  [
+   4,
+   "HOLO-RECORD",
+   "The physicist of the kitchen sink",
+   "A home-made trough, a letter, and a paper in Nature.",
+   "pockels",
+   5
+  ],
+  [
+   4,
+   "FIELD NOTE",
+   "What is in the fat?",
+   "Soaps taken apart showed that fats are compounds.",
+   "chevreul",
+   5
+  ],
+  [
+   4,
+   "RIVALRY FILE",
+   "The thesis they nearly sank",
+   "A low mark for the idea that salts split into ions.",
+   "arrhenius",
+   3
+  ],
+  [
+   4,
+   "COLD CASE",
+   "Frozen points and counted particles",
+   "Why salt keeps the steps wet below zero.",
+   "frozenpoints",
+   4
+  ],
+  [
+   4,
+   "DELETED SCENE",
+   "Shapes from a lecture",
+   "How the rules of molecular shape were built.",
+   "shapeslecture",
+   1
+  ],
+  [
+   5,
+   "FIELD NOTE",
+   "A word for the arithmetic",
+   "Richter counted the fixed amounts in which substances react.",
+   "richter",
+   1
+  ],
+  [
+   5,
+   "FIELD NOTE",
+   "The ice and the guinea pig",
+   "Heat measured by the ice it melted.",
+   "icecalorimeter",
+   2
+  ],
+  [
+   5,
+   "HOLO-RECORD",
+   "Coke at Coalbrookdale",
+   "Darby smelted iron with coke made from coal.",
+   "coalbrookdale",
+   5
+  ],
+  [
+   5,
+   "DELETED SCENE",
+   "The equation hidden in Connecticut",
+   "Gibbs’s long paper sat in a small academy’s transactions.",
+   "gibbsconnecticut",
+   4
+  ],
+  [
+   5,
+   "FIELD NOTE",
+   "A map for furnaces",
+   "Ellingham plotted oxide lines against temperature.",
+   "ellinghammap",
+   5
+  ]
  ],
  "recs": {
   "phlogcase": {
@@ -999,6 +1039,201 @@ window.MK_RECORDS = {
       [
        "v",
        "Count the pairs, then let them push."
+      ]
+     ]
+    }
+   ]
+  },
+  "richter": {
+   "title": "A word for the arithmetic",
+   "type": "FIELD NOTE",
+   "thumb": "../assets/art/ch5/rec-richter-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch5/rec-richter-1.svg",
+     "alt": "A page of notes on acids and bases combining in fixed amounts.",
+     "lines": [
+      [
+       "n",
+       "FIELD NOTE"
+      ],
+      [
+       "x",
+       "Richter, convinced chemistry was a branch of applied mathematics, studied the fixed amounts in which acids and bases neutralise and coined the word stoichiometry from the Greek for measuring elements."
+      ],
+      [
+       "x",
+       "Jeremias Benjamin Richter · 1792"
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch5/rec-richter-2.svg",
+     "alt": "Crates of ore and char counted by the equation ratio.",
+     "lines": [
+      [
+       "x",
+       "The same idea rules the furnace: coefficients are particle ratios."
+      ],
+      [
+       "v",
+       "Ratios rule the furnace (V.1)."
+      ]
+     ]
+    }
+   ]
+  },
+  "icecalorimeter": {
+   "title": "The ice and the guinea pig",
+   "type": "FIELD NOTE",
+   "thumb": "../assets/art/ch5/rec-icecalorimeter-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch5/rec-icecalorimeter-1.svg",
+     "alt": "An ice calorimeter with a sample chamber surrounded by ice.",
+     "lines": [
+      [
+       "n",
+       "FIELD NOTE"
+      ],
+      [
+       "x",
+       "Their calorimeter measured heat by the ice it melted."
+      ],
+      [
+       "x",
+       "Antoine Lavoisier and Pierre-Simon Laplace · 1782 to 1783"
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch5/rec-icecalorimeter-2.svg",
+     "alt": "A calorimeter beside a note comparing warmth with carbon dioxide breathed out.",
+     "lines": [
+      [
+       "x",
+       "A guinea pig inside let them compare its warmth with the carbon dioxide it breathed out: breathing looked like slow burning."
+      ],
+      [
+       "v",
+       "Calorimetry (V.2)."
+      ]
+     ]
+    }
+   ]
+  },
+  "coalbrookdale": {
+   "title": "Coke at Coalbrookdale",
+   "type": "HOLO-RECORD",
+   "thumb": "../assets/art/ch5/rec-coalbrookdale-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch5/rec-coalbrookdale-1.svg",
+     "alt": "A furnace at Coalbrookdale with coke beside it.",
+     "lines": [
+      [
+       "n",
+       "HOLO-RECORD"
+      ],
+      [
+       "x",
+       "Britain was short of wood for charcoal. Darby succeeded in smelting iron with coke, helped by low-sulfur local coal."
+      ],
+      [
+       "x",
+       "Abraham Darby · Shropshire · 1709"
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch5/rec-coalbrookdale-2.svg",
+     "alt": "Charcoal swapped for coke.",
+     "lines": [
+      [
+       "x",
+       "Wider adoption took decades."
+      ],
+      [
+       "v",
+       "Carbon as oxygen thief (V.5)."
+      ]
+     ]
+    }
+   ]
+  },
+  "gibbsconnecticut": {
+   "title": "The equation hidden in Connecticut",
+   "type": "DELETED SCENE",
+   "thumb": "../assets/art/ch5/rec-gibbsconnecticut-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch5/rec-gibbsconnecticut-1.svg",
+     "alt": "A journal of a small local academy.",
+     "lines": [
+      [
+       "n",
+       "DELETED SCENE"
+      ],
+      [
+       "x",
+       "Gibbs published his long work on the equilibrium of mixed substances in the transactions of a small local academy."
+      ],
+      [
+       "x",
+       "Josiah Willard Gibbs · New Haven · 1875 to 1878"
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch5/rec-gibbsconnecticut-2.svg",
+     "alt": "The equation delta G = delta H minus T delta S.",
+     "lines": [
+      [
+       "x",
+       "Maxwell saw its importance; many chemists did not for years, until translations by Ostwald (1892) and Le Chatelier (1899)."
+      ],
+      [
+       "v",
+       "Free energy (V.4)."
+      ]
+     ]
+    }
+   ]
+  },
+  "ellinghammap": {
+   "title": "A map for furnaces",
+   "type": "FIELD NOTE",
+   "thumb": "../assets/art/ch5/rec-ellinghammap-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch5/rec-ellinghammap-1.svg",
+     "alt": "Oxide lines plotted against temperature.",
+     "lines": [
+      [
+       "n",
+       "FIELD NOTE"
+      ],
+      [
+       "x",
+       "Ellingham plotted the free energy of oxide formation against temperature, so a smelter could read at a glance which element would take oxygen from which."
+      ],
+      [
+       "x",
+       "Harold Ellingham · London · 1944"
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch5/rec-ellinghammap-2.svg",
+     "alt": "Two lines crossing.",
+     "lines": [
+      [
+       "x",
+       "The lower line wins the oxygen."
+      ],
+      [
+       "v",
+       "The crossover (V.5)."
       ]
      ]
     }
