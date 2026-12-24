@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 525 · failed: 0
-Batch I checks passed: 359 · Batch II checks passed: 166
+checks passed: 723 · failed: 0
+Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -529,3 +529,203 @@ PASS Batch II: every record has its 2 panels
 PASS Batch II: every record thumbnail and panel image exists
 PASS Batch II: page art and thumbnails exist
 PASS Batch II: all 50 story panels exist
+
+--- Batch III · Sticking Together ---
+PASS Batch III: Acid Test data is filed under chapter 3
+PASS Batch III: Acid Test has 30 items (got 30)
+PASS Batch III: tier pools 8/8/8/6
+PASS Batch III c1: has an independent formula
+PASS Batch III c1: answer unit offered among at least 3 unit choices
+PASS Batch III c1: names Recipe Cards that exist
+PASS Batch III c1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III c1: no $ delimiters
+PASS Batch III c2: has an independent formula
+PASS Batch III c2: answer unit offered among at least 3 unit choices
+PASS Batch III c2: names Recipe Cards that exist
+PASS Batch III c2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III c2: no $ delimiters
+PASS Batch III c3: argue stances scored
+PASS Batch III c3: no $ delimiters
+PASS Batch III c4: has an independent formula
+PASS Batch III c4: answer unit offered among at least 3 unit choices
+PASS Batch III c4: names Recipe Cards that exist
+PASS Batch III c4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III c4: no $ delimiters
+PASS Batch III c5: argue stances scored
+PASS Batch III c5: no $ delimiters
+PASS Batch III c6: has an independent formula
+PASS Batch III c6: answer unit offered among at least 3 unit choices
+PASS Batch III c6: names Recipe Cards that exist
+PASS Batch III c6: 200 seeds match SymPy (worst rel err 8.7e-16)
+PASS Batch III c6: no $ delimiters
+PASS Batch III f1: has an independent formula
+PASS Batch III f1: answer unit offered among at least 3 unit choices
+PASS Batch III f1: names Recipe Cards that exist
+PASS Batch III f1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III f1: no $ delimiters
+PASS Batch III f2: has an independent formula
+PASS Batch III f2: answer unit offered among at least 3 unit choices
+PASS Batch III f2: names Recipe Cards that exist
+PASS Batch III f2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III f2: no $ delimiters
+PASS Batch III f3: has an independent formula
+PASS Batch III f3: answer unit offered among at least 3 unit choices
+PASS Batch III f3: names Recipe Cards that exist
+PASS Batch III f3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III f3: no $ delimiters
+PASS Batch III f4: has an independent formula
+PASS Batch III f4: answer unit offered among at least 3 unit choices
+PASS Batch III f4: names Recipe Cards that exist
+PASS Batch III f4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III f4: no $ delimiters
+PASS Batch III f5: has an independent formula
+PASS Batch III f5: answer unit offered among at least 3 unit choices
+PASS Batch III f5: names Recipe Cards that exist
+PASS Batch III f5: 200 seeds match SymPy (worst rel err 1.9e-16)
+PASS Batch III f5: no $ delimiters
+PASS Batch III f6: bug line valid, exactly one right reason
+PASS Batch III f6: no $ delimiters
+PASS Batch III f7: has an independent formula
+PASS Batch III f7: answer unit offered among at least 3 unit choices
+PASS Batch III f7: names Recipe Cards that exist
+PASS Batch III f7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III f7: no $ delimiters
+PASS Batch III f8: has an independent formula
+PASS Batch III f8: answer unit offered among at least 3 unit choices
+PASS Batch III f8: names Recipe Cards that exist
+PASS Batch III f8: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III f8: commit prediction key valid
+PASS Batch III f8: no $ delimiters
+PASS Batch III k1: has an independent formula
+PASS Batch III k1: answer unit offered among at least 3 unit choices
+PASS Batch III k1: names Recipe Cards that exist
+PASS Batch III k1: 200 seeds match SymPy (worst rel err 9.5e-16)
+PASS Batch III k1: no $ delimiters
+PASS Batch III k2: has an independent formula
+PASS Batch III k2: answer unit offered among at least 3 unit choices
+PASS Batch III k2: names Recipe Cards that exist
+PASS Batch III k2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III k2: no $ delimiters
+PASS Batch III k3: has an independent formula
+PASS Batch III k3: answer unit offered among at least 3 unit choices
+PASS Batch III k3: names Recipe Cards that exist
+PASS Batch III k3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III k3: no $ delimiters
+PASS Batch III k4: has an independent formula
+PASS Batch III k4: answer unit offered among at least 3 unit choices
+PASS Batch III k4: names Recipe Cards that exist
+PASS Batch III k4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III k4: no $ delimiters
+PASS Batch III k5: has an independent formula
+PASS Batch III k5: answer unit offered among at least 3 unit choices
+PASS Batch III k5: names Recipe Cards that exist
+PASS Batch III k5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III k5: no $ delimiters
+PASS Batch III k6: bug line valid, exactly one right reason
+PASS Batch III k6: no $ delimiters
+PASS Batch III k7: has an independent formula
+PASS Batch III k7: answer unit offered among at least 3 unit choices
+PASS Batch III k7: names Recipe Cards that exist
+PASS Batch III k7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III k7: no $ delimiters
+PASS Batch III k8: plan has >= 4 steps and >= 2 decoys
+PASS Batch III k8: no $ delimiters
+PASS Batch III r1: has an independent formula
+PASS Batch III r1: answer unit offered among at least 3 unit choices
+PASS Batch III r1: names Recipe Cards that exist
+PASS Batch III r1: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III r1: no $ delimiters
+PASS Batch III r2: has an independent formula
+PASS Batch III r2: answer unit offered among at least 3 unit choices
+PASS Batch III r2: names Recipe Cards that exist
+PASS Batch III r2: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III r2: no $ delimiters
+PASS Batch III r3: has an independent formula
+PASS Batch III r3: answer unit offered among at least 3 unit choices
+PASS Batch III r3: names Recipe Cards that exist
+PASS Batch III r3: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III r3: no $ delimiters
+PASS Batch III r4: has an independent formula
+PASS Batch III r4: answer unit offered among at least 3 unit choices
+PASS Batch III r4: names Recipe Cards that exist
+PASS Batch III r4: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III r4: no $ delimiters
+PASS Batch III r5: has an independent formula
+PASS Batch III r5: answer unit offered among at least 3 unit choices
+PASS Batch III r5: names Recipe Cards that exist
+PASS Batch III r5: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III r5: no $ delimiters
+PASS Batch III r6: bug line valid, exactly one right reason
+PASS Batch III r6: no $ delimiters
+PASS Batch III r7: has an independent formula
+PASS Batch III r7: answer unit offered among at least 3 unit choices
+PASS Batch III r7: names Recipe Cards that exist
+PASS Batch III r7: 200 seeds match SymPy (worst rel err 0.0e+00)
+PASS Batch III r7: no $ delimiters
+PASS Batch III r8: plan has >= 4 steps and >= 2 decoys
+PASS Batch III r8: no $ delimiters
+PASS Batch III: Acid Test has no multiple-choice items ({'tools': 22, 'bug': 3, 'plan': 2, 'commit': 1, 'argue': 2})
+PASS Batch III key BOND TUG H–H Δχ: 0 matches 0
+PASS Batch III key BOND TUG H–Cl Δχ: 0.96 matches 24/25
+PASS Batch III key BOND TUG Na–Cl Δχ: 2.23 matches 223/100
+PASS Batch III key BOND TUG H–F Δχ: 1.78 matches 89/50
+PASS BOND TUG: H–H nonpolar, H–Cl polar, Na–Cl ionic by the cut-off guides
+PASS BOND TUG: argon has no Pauling value (no bond)
+PASS BATCH TEST Rank the Pulls: order ['H-H', 'C-H', 'H-Br', 'H-Cl', 'H-O', 'Na-Cl']
+PASS BATCH TEST Rank the Pulls: Δχ values [0, 0.35, 0.76, 0.96, 1.24, 2.23]
+PASS BATCH TEST Rank the Pulls: closest neighbours are H–Br and H–Cl (gap 0.20)
+PASS LATTICE BENCH / LABEL THE JARS: formula units by charge balance MgCl2, Fe2O3, CaCO3, Al2O3
+PASS BATCH TEST Label the Jars: formulas
+PASS Batch III key METAL PRESS copper slip resistance: 70 matches 70
+PASS Batch III key METAL PRESS bronze 5% tin: 150 matches 150
+PASS METAL PRESS bronze 5% holds a force of 150
+PASS Batch III key METAL PRESS bronze 4% tin: 134 matches 134
+PASS Batch III key METAL PRESS bronze 4% conductivity: 82 matches 82
+PASS METAL PRESS: bronze 4% resists 120 and conducts above 80
+PASS Batch III key METAL PRESS steel 1% carbon: 300 matches 300
+PASS METAL PRESS steel 1% holds 250
+PASS Batch III key FLUX FURNACE pure silica: 1710 matches 1710
+PASS FLUX FURNACE pure sand is above the 1400 °C furnace limit
+PASS Batch III key FLUX FURNACE soda 15 lime 10: 990 matches 990
+PASS FLUX FURNACE 15/10 melts below 1100 and resists water
+PASS Batch III key FLUX FURNACE soda 17 lime 12: 888 matches 888
+PASS FLUX FURNACE 17/12 melts below 1000
+PASS Batch III key BATCH TEST Furnace Order 16/10: 948 matches 948
+PASS BATCH TEST Furnace Order 16/10 below 1050
+PASS Batch III key FLUX FURNACE Lewis valence electrons HCl: 8 matches 8
+PASS Batch III key FLUX FURNACE Lewis valence electrons H2O: 8 matches 8
+PASS Batch III key FLUX FURNACE Lewis valence electrons CO2: 16 matches 16
+PASS Batch III key FLUX FURNACE Lewis valence electrons CH4: 8 matches 8
+PASS Batch III key FLUX FURNACE Lewis valence electrons H2: 2 matches 2
+PASS BOND LEDGER: H2 + Cl2 -> 2 HCl balanced (null space)
+PASS BOND LEDGER / FUEL AUDIT: 2 H2 + O2 -> 2 H2O
+PASS BOND LEDGER: CH4 + 2 O2 -> CO2 + 2 H2O
+PASS BOND LEDGER / FUEL AUDIT: C3H8 + 5 O2 -> 3 CO2 + 4 H2O
+PASS BATCH TEST Furnace Order: flux equation balanced with 1, 1, 1, 1
+PASS Batch III key BOND LEDGER hcl bonds broken: 679 matches 679
+PASS Batch III key BOND LEDGER hcl bonds made: 862 matches 862
+PASS Batch III key BOND LEDGER hcl ΔH = broken − made: -183 matches -183
+PASS Batch III key BOND LEDGER water bonds broken: 1370 matches 1370
+PASS Batch III key BOND LEDGER water bonds made: 1852 matches 1852
+PASS Batch III key BOND LEDGER water ΔH = broken − made: -482 matches -482
+PASS Batch III key BOND LEDGER methane bonds broken: 2648 matches 2648
+PASS Batch III key BOND LEDGER methane bonds made: 3450 matches 3450
+PASS Batch III key BOND LEDGER methane ΔH = broken − made: -802 matches -802
+PASS Batch III key BOND LEDGER propane bonds broken: 6490 matches 6490
+PASS Batch III key BOND LEDGER propane bonds made: 8498 matches 8498
+PASS Batch III key BOND LEDGER propane ΔH = broken − made: -2008 matches -2008
+PASS BOND LEDGER: master plan value −183 kJ/mol for H2 + Cl2 -> 2 HCl
+PASS BATCH TEST Fuel Audit: 119.54 kJ/g hydrogen, 45.54 kJ/g propane
+PASS BATCH TEST Fuel Audit: hydrogen gives more heat per gram
+PASS BATCH TEST Pick the Stock: ladle handle
+PASS BATCH TEST Pick the Stock: fuse wire
+PASS BATCH TEST Pick the Stock: blade
+PASS Batch III: RECIPE CODE cards cover all five Bench Files (got 11)
+PASS Batch III: every card has LITE text and LITE code
+PASS STOREROOM has 5 Batch III records (got 5)
+PASS STOREROOM Batch III titles match the master plan
+PASS Batch III: every record has its 2 panels
+PASS Batch III: every record thumbnail and panel image exists
+PASS Batch III records: no brand names
+PASS Batch III: page art and thumbnail slots exist
+PASS Batch III: all 50 story panels exist

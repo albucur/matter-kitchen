@@ -1,4 +1,4 @@
-/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). Batch II: 5 records (master plan, Section 4). */
+/* Matter Kitchen · STOREROOM records. List rows: [chapter, TYPE, title, teaser, id, lessonIndex]. Batch I: 8 records (docs/plans/ch1-script.md §6). Batch II: 5 records (master plan, Section 4). Batch III: 5 records (master plan, Section 4). */
 window.MK_RECORDS = {
  "list": [
   [
@@ -104,7 +104,47 @@ window.MK_RECORDS = {
    "X-rays revealed a whole number for every element.",
    "numbering",
    3
- ]
+ ],
+[
+ 3,
+ "FIELD NOTE",
+ "The cube in the margin",
+ "Lewis drew atoms as cubes; the shared pair survived.",
+ "cube",
+ 4
+],
+[
+ 3,
+ "RIVALRY FILE",
+ "Two Nobels and a wrong helix",
+ "Pauling built the pull scale, then drew a DNA that could not hold.",
+ "pauling",
+ 1
+],
+[
+ 3,
+ "MYTH BUSTED",
+ "Glass discovered on a beach?",
+ "Pliny’s traders, natron blocks and a cooking fire.",
+ "beach",
+ 4
+],
+[
+ 3,
+ "COLD CASE",
+ "No salt molecules?",
+ "X-rays found a chequered lattice; one chemist kept protesting.",
+ "salt",
+ 2
+],
+[
+ 3,
+ "FIELD NOTE",
+ "The cake in the battery jar",
+ "A cut-down battery jar became heat-proof bakeware.",
+ "cake",
+ 4
+]
  ],
  "recs": {
   "phlogcase": {
@@ -560,6 +600,189 @@ window.MK_RECORDS = {
       [
        "v",
        "Proton number, not weight, orders the table. Argon before potassium stopped being a puzzle."
+      ]
+     ]
+    }
+   ]
+  },
+  "cube": {
+   "title": "The cube in the margin",
+   "type": "FIELD NOTE",
+   "thumb": "../assets/art/ch3/rec-cube-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch3/rec-cube-1.svg",
+     "alt": "A cube with dots at its corners beside a pair of cubes sharing an edge.",
+     "lines": [
+      [
+       "n",
+       "FIELD NOTE"
+      ],
+      [
+       "x",
+       "Teaching in 1902, Gilbert N. Lewis drew atoms as cubes with electrons at the corners."
+      ],
+      [
+       "x",
+       "In his 1916 paper a shared bond became two cubes sharing an edge."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch3/rec-cube-2.svg",
+     "alt": "A line drawing of two atoms joined by a shared pair of dots.",
+     "lines": [
+      [
+       "x",
+       "The cube was wrong. The shared pair survived, and it is still how we draw molecules."
+      ],
+      [
+       "v",
+       "A wrong model can carry a right idea. Check what the model predicts, not only how it looks."
+      ]
+     ]
+    }
+   ]
+  },
+  "pauling": {
+   "title": "Two Nobels and a wrong helix",
+   "type": "RIVALRY FILE",
+   "thumb": "../assets/art/ch3/rec-pauling-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch3/rec-pauling-1.svg",
+     "alt": "A pull scale from sodium to fluorine with values marked.",
+     "lines": [
+      [
+       "n",
+       "RIVALRY FILE"
+      ],
+      [
+       "x",
+       "In 1932 Linus Pauling built a numerical scale for how strongly atoms pull on shared electrons."
+      ],
+      [
+       "x",
+       "He won the Chemistry Prize in 1954 and the Peace Prize in 1962."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch3/rec-pauling-2.svg",
+     "alt": "Three twisted strands drawn side by side, with charge marks crowded in the middle.",
+     "lines": [
+      [
+       "x",
+       "In early 1953 he proposed a three-stranded DNA with the phosphates inside, which could not hold together as drawn. Watson and Crick’s double helix followed within months."
+      ],
+      [
+       "v",
+       "Even the master of bonds must check charges."
+      ]
+     ]
+    }
+   ]
+  },
+  "beach": {
+   "title": "Glass discovered on a beach?",
+   "type": "MYTH BUSTED",
+   "thumb": "../assets/art/ch3/rec-beach-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch3/rec-beach-1.svg",
+     "alt": "Cooking pots resting on pale blocks on a sandy river beach beside a small fire.",
+     "lines": [
+      [
+       "n",
+       "MYTH BUSTED"
+      ],
+      [
+       "x",
+       "Pliny the Elder tells of traders resting cooking pots on blocks of natron on a river beach and seeing glass flow."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch3/rec-beach-2.svg",
+     "alt": "A timeline bar showing glass beads long before the first century.",
+     "lines": [
+      [
+       "x",
+       "Glass is far older than the tale, and an open cooking fire is unlikely to be hot enough. The ingredients are right: sand, flux, heat."
+      ],
+      [
+       "v",
+       "A good story still has to pass the furnace test."
+      ]
+     ]
+    }
+   ]
+  },
+  "salt": {
+   "title": "No salt molecules?",
+   "type": "COLD CASE",
+   "thumb": "../assets/art/ch3/rec-salt-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch3/rec-salt-1.svg",
+     "alt": "A chequered lattice of alternating positive and negative ions with no separate pair marked.",
+     "lines": [
+      [
+       "n",
+       "COLD CASE"
+      ],
+      [
+       "x",
+       "In 1913 William Henry Bragg and William Lawrence Bragg used X-rays to map rock salt: ions in a chequered lattice, with no separate NaCl pair."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch3/rec-salt-2.svg",
+     "alt": "A printed journal page headed with a protest about common salt.",
+     "lines": [
+      [
+       "x",
+       "Fourteen years later the chemist Henry Armstrong was still protesting in Nature, under the title Poor Common Salt."
+      ],
+      [
+       "v",
+       "A salt is a lattice, not a crowd of molecules."
+      ]
+     ]
+    }
+   ]
+  },
+  "cake": {
+   "title": "The cake in the battery jar",
+   "type": "FIELD NOTE",
+   "thumb": "../assets/art/ch3/rec-cake-thumb.svg",
+   "panels": [
+    {
+     "img": "../assets/art/ch3/rec-cake-1.svg",
+     "alt": "A tall glass battery jar with its top cut away, beside a baked cake.",
+     "lines": [
+      [
+       "n",
+       "FIELD NOTE"
+      ],
+      [
+       "x",
+       "Corning had a heat-resistant borosilicate glass for railway use. In 1913 Jesse Littleton, a company physicist, brought home a cut-down battery jar, and Bessie Littleton baked a cake in it."
+      ]
+     ]
+    },
+    {
+     "img": "../assets/art/ch3/rec-cake-2.svg",
+     "alt": "A glass baking dish in an oven with heat lines.",
+     "lines": [
+      [
+       "x",
+       "Glass bakeware followed in 1915. Earlier work by Otto Schott in Jena had shown what boron does for glass."
+      ],
+      [
+       "v",
+       "Whether glass survives a hot oven depends on its structure."
       ]
      ]
     }

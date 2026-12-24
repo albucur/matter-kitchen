@@ -234,10 +234,18 @@ lines.append('--- Batch II · The Outer Shell ---')
 verify_ch2.run(ok)
 CH2_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n1
 
+# ---------- Batch III (M3A): SymPy checks live in tests/verify_ch3.py and share this report ----------
+import verify_ch3
+_n2 = sum(1 for l in lines if l.startswith('PASS'))
+lines.append('')
+lines.append('--- Batch III · Sticking Together ---')
+verify_ch3.run(ok)
+CH3_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n2
+
 os.makedirs(os.path.join(HERE, 'answer-keys'), exist_ok=True)
 json.dump({'chapter': 1, 'tolDefault': TOL, 'items': key_out, 'toyKeys': K}, open(os.path.join(HERE, 'answer-keys', 'ch1.json'), 'w'), indent=1)
 passed = sum(1 for l in lines if l.startswith('PASS'))
-report = ['Matter Kitchen · Chapter I answer-key gate', 'checks passed: %d · failed: %d' % (passed, len(fails)), 'Batch I checks passed: %d · Batch II checks passed: %d' % (passed - CH2_PASS, CH2_PASS), ''] + lines
+report = ['Matter Kitchen · Chapter I answer-key gate', 'checks passed: %d · failed: %d' % (passed, len(fails)), 'Batch I checks passed: %d · Batch II checks passed: %d · Batch III checks passed: %d' % (passed - CH2_PASS - CH3_PASS, CH2_PASS, CH3_PASS), ''] + lines
 open(os.path.join(HERE, 'verify_answers-report.txt'), 'w').write('\n'.join(report) + '\n')
 print('\n'.join(report[:2])); [print(f) for f in fails]
 sys.exit(1 if fails else 0)
