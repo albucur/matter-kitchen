@@ -156,7 +156,7 @@ def run(ok):
     ok(all(os.path.exists(os.path.join(ROOT, 'archive', f)) for f in files), 'Batch III: every record thumbnail and panel image exists')
     ok('Pyrex' not in json.dumps([rec['recs'][r[4]] for r in rows]), 'Batch III records: no brand names')
     art = ['opener', 'closer', 'banner'] + ['thumb-iii%d' % i for i in range(1, 6)] + ['thumb-acid']
-    ok(all(any(os.path.exists(os.path.join(ROOT, 'assets/art/batch3', a + e)) for e in ('.webp', '.svg')) for a in art), 'Batch III: page art and thumbnail slots exist')
+    ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/batch3', a + '.webp'))) for a in art), 'Batch III: page art and thumbnail slots exist')
     ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/ch3/f%d-p%d.svg' % (f, i))) for f in range(1, 6) for i in range(1, 11)), 'Batch III: all 50 story panels exist')
 
 if __name__ == '__main__':

@@ -27,15 +27,15 @@
         { f: 5, code: 'II.5', title: 'Size and Greed', stretch: true, toy: 'TREND PULLER', field: 'Mystery Jumps', thumb: 'assets/art/batch2/thumb-ii5.webp' }
       ] },
     { n: 3, roman: 'III', title: 'Sticking Together', status: 'open', built: true, icon: 'bond', zone: ['shelter', 'water'], material: 'Glass', jars: ['GLASS'],
-      banner: 'assets/art/batch3/banner.svg', opener: 'assets/art/batch3/opener.svg', closer: 'assets/art/batch3/closer.svg',
+      banner: 'assets/art/batch3/banner.webp', opener: 'assets/art/batch3/opener.webp', closer: 'assets/art/batch3/closer.webp',
       arc: 'Jars break, the water store needs vessels, and the beach is all sand.',
       people: 'G. N. Lewis · Pauling · the Braggs · Pliny',
       lessons: [
-        { f: 1, code: 'III.1', title: 'The Tug-of-War', toy: 'BOND TUG', field: 'Rank the Pulls', thumb: 'assets/art/batch3/thumb-iii1.svg' },
-        { f: 2, code: 'III.2', title: 'Why Salt Cracks', toy: 'LATTICE BENCH', field: 'Label the Jars', thumb: 'assets/art/batch3/thumb-iii2.svg' },
-        { f: 3, code: 'III.3', title: 'Why Metal Bends', toy: 'METAL PRESS', field: 'Pick the Stock', thumb: 'assets/art/batch3/thumb-iii3.svg' },
-        { f: 4, code: 'III.4', title: 'Sand Into Glass', toy: 'FLUX FURNACE', field: 'Furnace Order', thumb: 'assets/art/batch3/thumb-iii4.svg' },
-        { f: 5, code: 'III.5', title: 'The Bond Ledger', stretch: true, toy: 'BOND LEDGER', field: 'Fuel Audit', thumb: 'assets/art/batch3/thumb-iii5.svg' }
+        { f: 1, code: 'III.1', title: 'The Tug-of-War', toy: 'BOND TUG', field: 'Rank the Pulls', thumb: 'assets/art/batch3/thumb-iii1.webp' },
+        { f: 2, code: 'III.2', title: 'Why Salt Cracks', toy: 'LATTICE BENCH', field: 'Label the Jars', thumb: 'assets/art/batch3/thumb-iii2.webp' },
+        { f: 3, code: 'III.3', title: 'Why Metal Bends', toy: 'METAL PRESS', field: 'Pick the Stock', thumb: 'assets/art/batch3/thumb-iii3.webp' },
+        { f: 4, code: 'III.4', title: 'Sand Into Glass', toy: 'FLUX FURNACE', field: 'Furnace Order', thumb: 'assets/art/batch3/thumb-iii4.webp' },
+        { f: 5, code: 'III.5', title: 'The Bond Ledger', stretch: true, toy: 'BOND LEDGER', field: 'Fuel Audit', thumb: 'assets/art/batch3/thumb-iii5.webp' }
       ] },
     { n: 4, roman: 'IV', title: 'Shape Is Everything', status: 'soon', icon: 'soap', zone: ['health'], material: 'Soap', jars: ['SOAP'],
       arc: 'Sickness is moving through the colony, water alone will not lift grease, and the steps are iced.',
