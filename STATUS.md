@@ -1,6 +1,6 @@
 # Matter Kitchen · STATUS
 
-Updated: Dec 24, 2026 ET · **v1.6.0 (Batch IV · Shape Is Everything) published on `main`** (Batches I, II, III and IV live). All 10 QA gates green (0 failures): verify_answers 917/917 (194 Batch IV) · test_ch4 4303/4303 · test_fit 7218/7218 · test_contrast 0 failures (238 states) · test_typefloor 0 failures (1432 states) · test_m1a 397/397 · test_ch2 4179/4179 · test_ch3 4224/4224 · test_v1 1763/1763 · grep_gates 0 failures (148 shipped files). Service-worker cache `mk-v1.6`, label "build v1.6". Store backups kept: v1.5.0 and v1.6.0.
+Updated: Dec 24, 2026 ET · **v1.7.0 (Batch V · Downhill) published on `main`** (Batches I, II, III, IV and V live). All 11 QA gates green (0 failures): verify_answers 1125/1125 · test_ch5 4250/4250 · test_fit 7683/7683 · test_contrast 0 failures (304 states) · test_typefloor 0 failures (1768 states) · test_m1a 397/397 · test_ch2 4179/4179 · test_ch3 4224/4224 · test_ch4 4303/4303 · grep_gates 0 failures (176 shipped files). Service-worker cache `mk-v1.7`, label "build v1.7". Store backups kept: v1.6.0 and v1.7.0.
 
 Live check, polled for about 8 minutes after the push (until 3:27 PM ET): `https://albucur.github.io/matter-kitchen/README-FIRST.md` returned HTTP 404; `https://albucur.github.io/matter-kitchen/sw.js` returned HTTP 200 and contains `mk-v1.2` (last-modified Sun, 13 Dec 2026 19:45:26 GMT, the already-deployed v1.2 worker). The GitHub Pages build for `e6a657748b95ca1d980b99d57291b71d87658f4c` was still `building` (created 2026-12-13T20:18:25Z, duration 0, no error).
 

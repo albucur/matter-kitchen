@@ -274,3 +274,6 @@ body.mk-fit #story-root { flex: 1 1 auto; min-height: 0; display: flex; flex-dir
 .b5-btns { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .b5-btns .mk-btn, .b5-btns .mk-chip { min-height: 44px; min-width: 44px; font-size: 1rem; }
 .mk-field .mk-stage svg { width: 100%; max-width: 640px; display: block; margin: 0 auto; }
+
+/* v1.7: Fuel Trial trace labels as HTML under the chart, so they stay at 16 px or more when the chart is drawn small */
+.mk-trace-key { margin: .35rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .9rem; font: 600 16px/1.25 var(--font); }

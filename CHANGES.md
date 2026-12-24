@@ -1,5 +1,13 @@
 # Matter Kitchen · CHANGES
 
+## v1.7.0 · Batch V · Downhill (Dec 24, 2026 ET, published on main)
+- New Batch V: landing page, 5 Bench Files (V.1 Who Runs Out First, V.2 Keeping Score of Heat, V.3 Every Road, Same Height, V.4 The Messy Side, V.5 Stealing Oxygen), 5 interactive Bench Runs, 5 non-multiple-choice Batch Tests, Acid Test V · Cass Asks, Storeroom records, Apparatus, 32 Specimen Shelf cards.
+- 9 exact-slot painterly WebP visuals in assets/art/batch5 (banner, opener, closer, 6 thumbnails).
+- Home, drawers and service worker wired for Batch V (cache mk-v1.7, label "build v1.7").
+- Type-floor fixes: the V.2 Fuel Trial trace labels (Fuel A · rise 17.0 K, Fuel B · rise 11.0 K, time) moved out of the SVG into a 16 px HTML key under the chart; the Batch V Specimen Shelf uses 3 columns on a 768 px portrait screen (rule injected by assets/js/drawers5.js, scoped to Batch V cards), so its card text renders at 16 px or more. assets/css/shell.css unchanged from v1.6.0.
+- tools/test_fit.py, tools/test_contrast.py and tools/test_typefloor.py now cover the chapters/ch5 routes, Batch V Storeroom records and Batch V drawer states; build-label expectations in the regression suites moved to v1.7.
+- Gates: verify_answers 1125/1125 · test_ch5 4250/4250 · test_fit 7683/7683 · test_contrast 0 failures (304 states) · test_typefloor 0 failures (1768 states) · test_m1a 397/397 · test_ch2 4179/4179 · test_ch3 4224/4224 · test_ch4 4303/4303 · grep_gates 0 failures (176 shipped files).
+
 ## v1.6.0 · Batch IV · Shape Is Everything (Dec 24, 2026 ET, published on main)
 - New Batch IV: landing page, 5 Bench Files (IV.1 Electron Pairs Push, IV.2 The Weird Water Molecule, IV.3 Like Dissolves Like, IV.4 The Crowd Changes the Rules, IV.5 Two-Faced Molecules), 5 interactive Bench Runs, 5 non-multiple-choice Batch Tests, Acid Test IV · Cass Asks, Storeroom records (plus the rink-salt cold case), Apparatus, 32 Specimen Shelf cards.
 - 9 exact-slot painterly WebP visuals in assets/art/batch4 (banner, opener, closer, 6 thumbnails).

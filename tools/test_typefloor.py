@@ -21,7 +21,9 @@ PAGES = ['index.html?intro=off', 'index.html?intro=on', 'toys.html', 'checkrides
          ['deck/index.html?ch=3&from=hub', 'chapters/ch3/index.html', 'chapters/ch3/ride.html'] + ['chapters/ch3/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
          ['archive/record.html?id=' + r for r in ('cube', 'pauling', 'beach', 'salt', 'cake')] + \
          ['deck/index.html?ch=4&from=hub', 'chapters/ch4/index.html', 'chapters/ch4/ride.html'] + ['chapters/ch4/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
-         ['archive/record.html?id=' + r for r in ('pockels', 'chevreul', 'arrhenius', 'frozenpoints', 'shapeslecture', 'rinksalt')]
+         ['archive/record.html?id=' + r for r in ('pockels', 'chevreul', 'arrhenius', 'frozenpoints', 'shapeslecture', 'rinksalt')] + \
+         ['deck/index.html?ch=5&from=hub', 'chapters/ch5/index.html', 'chapters/ch5/ride.html'] + ['chapters/ch5/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
+         ['archive/record.html?id=' + r for r in ('richter', 'icecalorimeter', 'coalbrookdale', 'gibbsconnecticut', 'ellinghammap')]
 
 PROBE = r"""() => {
   const bad = [], seen = new Set();
@@ -110,6 +112,18 @@ try:
                     big = page.locator('.mk-veil [data-app3="0"]') if kind == 'app' else page.locator('.mk-veil [data-spec3]').first
                     if big.count():
                         big.first.click(); page.wait_for_timeout(150); check(page, tag + ' Batch III drawer ' + kind + ' look closer')
+                    while page.locator('.mk-veil').count():
+                        page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
+                # Batch V drawer states: Apparatus and Specimen Shelf, Batch V tab, one look-closer view
+                page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
+                for sel, kind in (('#appBtn', 'app'), ('#shelfBtn', 'shelf')):
+                    page.click(sel); page.wait_for_timeout(120)
+                    page.locator('.mk-veil [data-b="5"]').first.click(); page.wait_for_timeout(150)
+                    check(page, tag + ' Batch V drawer ' + kind)
+                    big = page.locator('.mk-veil [data-app5="0"]') if kind == 'app' else page.locator('.mk-veil [data-spec5]').first
+                    if big.count():
+                        big.first.click(); page.wait_for_timeout(150); check(page, tag + ' Batch V drawer ' + kind + ' look closer')
+                    else: fails.append(tag + ' Batch V drawer ' + kind + ': nothing to open')
                     while page.locator('.mk-veil').count():
                         page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
                 ctx.close()

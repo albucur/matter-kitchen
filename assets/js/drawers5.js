@@ -186,7 +186,9 @@
   function styleTabs() {
     if (document.getElementById('b5-drawer-css')) return;
     var st = document.createElement('style'); st.id = 'b5-drawer-css';
-    st.textContent = '.b5-scalestage svg{width:100%;max-width:520px;display:block;margin:.4rem auto}.b5-scale input[type=range]{flex:1;min-height:44px}.b5-scaleout{min-width:5rem;font-size:1.1rem}.b5-hint{font-size:1rem}';
+    st.textContent = '.b5-scalestage svg{width:100%;max-width:520px;display:block;margin:.4rem auto}.b5-scale input[type=range]{flex:1;min-height:44px}.b5-scaleout{min-width:5rem;font-size:1.1rem}.b5-hint{font-size:1rem}' +
+      /* v1.7: Batch V Specimen Shelf on a narrow portrait screen (768 px): 3 columns, so each 200-unit card drawing stays wide enough for its 18-unit text to render at 16 px or more */
+      '@media (min-width: 701px) and (max-width: 820px) and (orientation: portrait) { .mk-shelf:has([data-spec5]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }';
     document.head.appendChild(st);
   }
   function closeTop() {

@@ -1,2 +1,2 @@
 Matter Kitchen type floor
-states checked: 1432 · failures: 0
+states checked: 1768 · failures: 0

@@ -5,12 +5,13 @@
   var tries = 0;
   var qA = (T.A.waterG * C * T.A.dT + CUP * T.A.dT) / 1000, qB = T.B.waterG * C * T.B.dT / 1000, hvA = qA / T.A.fuelG, hvB = qB / T.B.fuelG;
   root.innerHTML = '<div class="mk-field"><p class="mk-brief">Two traces. <b>Fuel A</b> (char): 0.50 g burned under 200 g of water, rise 17.0 K; count the cup (150 J/K). <b>Fuel B</b> (dry wood): 0.80 g burned under 250 g of water, rise 11.0 K; the cup is not counted. Enter the heat released by each fuel in kJ, then the heat per gram in kJ/g, and say which fuel gives more heat per gram.</p>' +
-    '<div class="mk-stage"><svg viewBox="0 0 600 260" class="mk-svg2" role="img" aria-label="Two calorimeter temperature traces"></svg></div>' +
+    '<div class="mk-stage"><svg viewBox="0 0 600 222" class="mk-svg2" role="img" aria-label="Two calorimeter temperature traces"></svg>' +
+    '<p class="mk-trace-key"><span style="color:#F27430">Fuel A · rise 17.0 K</span> <span style="color:#4FD1B5">Fuel B · rise 11.0 K</span> <span style="color:#99B3B8">across: time</span></p></div>' +
     '<div class="mk-field-inputs"></div><div class="mk-row mk-field-go"></div><div class="mk-say-box" aria-live="polite"></div><div id="field-result"></div></div>';
   var inp = root.querySelector('.mk-field-inputs'), sayBox = root.querySelector('.mk-say-box'), out = root.querySelector('#field-result'), svg = root.querySelector('svg');
   svg.innerHTML = '<line x1="50" y1="220" x2="580" y2="220" stroke="#99B3B8" stroke-width="2"/><line x1="50" y1="220" x2="50" y2="20" stroke="#99B3B8" stroke-width="2"/>' +
     '<polyline points="50,205 150,205 200,110 330,60 460,66 570,80" fill="none" stroke="#F27430" stroke-width="4"/><polyline points="50,205 150,205 200,150 330,118 460,122 570,132" fill="none" stroke="#4FD1B5" stroke-width="4"/>' +
-    '<text x="470" y="48" font-size="22" fill="#F27430">Fuel A · rise 17.0 K</text><text x="470" y="160" font-size="22" fill="#4FD1B5">Fuel B · rise 11.0 K</text><text x="560" y="248" font-size="20" fill="#99B3B8" text-anchor="end">time</text>';
+    '';
   var qa = U.entry({ label: 'Fuel A · heat released (cup counted)', step: 0.01, unit: 'kJ' });
   var pa = U.entry({ label: 'Fuel A · heat per gram', step: 0.1, unit: 'kJ/g' });
   var qb = U.entry({ label: 'Fuel B · heat released', step: 0.01, unit: 'kJ' });
