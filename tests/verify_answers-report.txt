@@ -922,6 +922,6 @@ PASS STOREROOM has the 5 Batch IV dossiers (got 5)
 PASS STOREROOM Batch IV titles match the master plan
 PASS Batch IV: every record has its 2 panels
 PASS Batch IV: all 15 record thumbnails and panel images exist
-PASS Batch IV: page art and thumbnail slots exist (SVG placeholders or WebP)
+PASS Batch IV: page art and thumbnail slots exist
 PASS Batch IV: all 50 story panels exist
 PASS Batch IV: story and record SVG text is at least 32 units on the 1280-wide canvas (16 px at 640 px wide)

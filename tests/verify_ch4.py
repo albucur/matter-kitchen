@@ -130,7 +130,7 @@ def run(ok):
     files = [rec['recs'][r[4]]['thumb'] for r in rows if r[4] != 'rinksalt'] + [p['img'] for r in rows if r[4] != 'rinksalt' for p in rec['recs'][r[4]]['panels'] if p.get('img')]
     ok(len(files) == 15 and all(os.path.exists(os.path.join(ROOT, 'archive', f)) for f in files), 'Batch IV: all 15 record thumbnails and panel images exist')
     art = ['opener', 'closer', 'banner'] + ['thumb-iv%d' % i for i in range(1, 6)] + ['thumb-acid']
-    ok(all(any(os.path.exists(os.path.join(ROOT, 'assets/art/batch4', a + e)) for e in ('.webp', '.svg')) for a in art), 'Batch IV: page art and thumbnail slots exist (SVG placeholders or WebP)')
+    ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/batch4', a + '.webp')) for a in art), 'Batch IV: page art and thumbnail slots exist')
     ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/ch4/f%d-p%d.svg' % (f, i))) for f in range(1, 6) for i in range(1, 11)), 'Batch IV: all 50 story panels exist')
     small = []
     import re
