@@ -40,7 +40,7 @@
       });
     });
     L.atoms.forEach(function (a, i) {
-      s += '<circle cx="' + a[1] + '" cy="' + a[2] + '" r="17" fill="#12242C" stroke="#2B4956" stroke-width="1.5"/>' + txt(a[1], a[2] + 7, a[0], 22, '#ECF2F0', 'middle', 600);
+      s += '<circle cx="' + a[1] + '" cy="' + a[2] + '" r="17" fill="#12242C" stroke="#2B4956" stroke-width="1.5"/>' + txt(a[1], a[2] + 7, a[0], 25, '#ECF2F0', 'middle', 600);
       var lp = L.lone[i] || 0;
       // lone pairs: two dots each, placed on free sides (top first, then bottom, left, right)
       var sides = [[0, -1], [0, 1], [-1, 0], [1, 0]].filter(function (d) {
@@ -217,7 +217,7 @@
     var o = open(200, 200, 'Bond ledger'), s = o.s;
     s += '<rect x="34" y="22" width="132" height="156" rx="6" fill="#F3ECE0"/><line x1="100" y1="30" x2="100" y2="170" stroke="#b9a98c" stroke-width="2"/>';
     for (var i = 0; i < 5; i++) { var y = 56 + i * 24; s += '<line x1="42" y1="' + y + '" x2="158" y2="' + y + '" stroke="#d8ccb4" stroke-width="1.5"/>'; }
-    s += txt(67, 46, 'in', 18, '#1B2A30', 'middle', 600) + txt(133, 46, 'out', 18, '#1B2A30', 'middle', 600);
+    s += txt(67, 46, 'in', 24, '#1B2A30', 'middle', 600) + txt(133, 46, 'out', 24, '#1B2A30', 'middle', 600);
     return s + '</svg>';
   }
 

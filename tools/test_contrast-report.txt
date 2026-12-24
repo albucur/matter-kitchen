@@ -1,3 +1,3 @@
 Matter Kitchen v1.1 contrast audit (WCAG AA)
-104 page states checked
+170 page states checked
 failures: 0

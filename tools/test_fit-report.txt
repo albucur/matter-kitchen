@@ -1,3 +1,3 @@
 Matter Kitchen v1.1 fit check
 site: /workspace/matter-kitchen
-passed 6288 · failed 0
+passed 6753 · failed 0

@@ -1,3 +1,2 @@
 Matter Kitchen · Batch III suite
-passed 4223 · failed 1
-FAIL 1180x820 clicks: III.5 balances H2 + Cl2 -> 2 HCl with the + stepper ({'rx': 'propane', 'co': [1, 1, 1, 1], 'cb': [0, 0, 0], 'cm': [0, 0], 'guess': None, 'active': 'm2', 'done': [True, False, False, False, False]})
+passed 4224 · failed 0
