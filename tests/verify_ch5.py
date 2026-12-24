@@ -172,15 +172,27 @@ def run(ok):
     files = [rec['recs'][r[4]]['thumb'] for r in rows] + [p['img'] for r in rows for p in rec['recs'][r[4]]['panels'] if p.get('img')]
     ok(len(files) == 15 and all(os.path.exists(os.path.join(ROOT, 'archive', f)) for f in files), 'Batch V: all 15 record thumbnails and panel images exist')
     art = ['opener', 'closer', 'banner'] + ['thumb-v%d' % i for i in range(1, 6)] + ['thumb-acid']
-    def slot_ok(a):
-        return any(os.path.exists(os.path.join(ROOT, 'assets/art/batch5', a + e)) for e in ('.svg', '.webp'))
-    ok(all(slot_ok(a) for a in art), 'Batch V: all 9 page art and thumbnail slots exist (placeholder SVG or painterly WebP)')
+    ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/batch5', a + '.webp')) for a in art), 'Batch V: all 9 page art and thumbnail slots exist as painterly WebP')
+    ok(not any(f.endswith('.svg') for f in os.listdir(os.path.join(ROOT, 'assets/art/batch5'))), 'Batch V: no placeholder SVG files remain in assets/art/batch5')
+    def webp_size(path):
+        d = open(path, 'rb').read(64)
+        if d[:4] != b'RIFF' or d[8:12] != b'WEBP':
+            return None
+        tag = d[12:16]
+        if tag == b'VP8 ':
+            return (int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF)
+        if tag == b'VP8L':
+            b = int.from_bytes(d[21:25], 'little')
+            return ((b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1)
+        if tag == b'VP8X':
+            return (int.from_bytes(d[24:27], 'little') + 1, int.from_bytes(d[27:30], 'little') + 1)
+        return None
     dims = {'banner': (1280, 720), 'opener': (1280, 720), 'closer': (1280, 720)}
     for a in art:
-        p = os.path.join(ROOT, 'assets/art/batch5', a + '.svg')
+        p = os.path.join(ROOT, 'assets/art/batch5', a + '.webp')
         if os.path.exists(p):
-            w, h = dims.get(a, (960, 720)); s = open(p).read()
-            ok('viewBox="0 0 %d %d"' % (w, h) in s, 'Batch V slot %s is %d × %d' % (a, w, h))
+            w, h = dims.get(a, (960, 720)); got = webp_size(p)
+            ok(got == (w, h), 'Batch V slot %s WebP is %d × %d (got %s)' % (a, w, h, got))
     ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/ch5/f%d-p%d.svg' % (f, i))) for f in range(1, 6) for i in range(1, 11)), 'Batch V: all 50 story panels exist')
     small = []
     for dp, _, fs in os.walk(os.path.join(ROOT, 'assets/art/ch5')):

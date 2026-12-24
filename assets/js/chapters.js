@@ -49,15 +49,15 @@
         { f: 5, code: 'IV.5', title: 'Two-Faced Molecules', stretch: true, toy: 'SOAP BENCH', field: 'Scrub Trial', thumb: 'assets/art/batch4/thumb-iv5.webp' }
       ] },
     { n: 5, roman: 'V', title: 'Downhill', status: 'open', built: true, icon: 'anvil', zone: ['shelter'], material: 'Iron and steel', jars: ['IRON & STEEL'],
-      banner: 'assets/art/batch5/banner.svg', opener: 'assets/art/batch5/opener.svg', closer: 'assets/art/batch5/closer.svg',
+      banner: 'assets/art/batch5/banner.webp', opener: 'assets/art/batch5/opener.webp', closer: 'assets/art/batch5/closer.webp',
       arc: 'The shelter needs nails and beams. The cliff has red ore and the forest has char.',
       people: 'Richter · Lavoisier · Laplace · Hess · Boltzmann · Gibbs · Darby · Ellingham',
       lessons: [
-        { f: 1, code: 'V.1', title: 'Who Runs Out First', toy: 'LIMITING LINE', field: 'Nail Order', thumb: 'assets/art/batch5/thumb-v1.svg' },
-        { f: 2, code: 'V.2', title: 'Keeping Score of Heat', toy: 'CALORIMETER', field: 'Fuel Trial', thumb: 'assets/art/batch5/thumb-v2.svg' },
-        { f: 3, code: 'V.3', title: 'Every Road, Same Height', toy: 'HESS LADDER', field: 'Missing Rung', thumb: 'assets/art/batch5/thumb-v3.svg' },
-        { f: 4, code: 'V.4', title: 'The Messy Side', toy: 'SHUFFLE BOX', field: 'Will It Go', thumb: 'assets/art/batch5/thumb-v4.svg' },
-        { f: 5, code: 'V.5', title: 'Stealing Oxygen', stretch: true, toy: 'FURNACE', field: 'Smelt Plan', thumb: 'assets/art/batch5/thumb-v5.svg' }
+        { f: 1, code: 'V.1', title: 'Who Runs Out First', toy: 'LIMITING LINE', field: 'Nail Order', thumb: 'assets/art/batch5/thumb-v1.webp' },
+        { f: 2, code: 'V.2', title: 'Keeping Score of Heat', toy: 'CALORIMETER', field: 'Fuel Trial', thumb: 'assets/art/batch5/thumb-v2.webp' },
+        { f: 3, code: 'V.3', title: 'Every Road, Same Height', toy: 'HESS LADDER', field: 'Missing Rung', thumb: 'assets/art/batch5/thumb-v3.webp' },
+        { f: 4, code: 'V.4', title: 'The Messy Side', toy: 'SHUFFLE BOX', field: 'Will It Go', thumb: 'assets/art/batch5/thumb-v4.webp' },
+        { f: 5, code: 'V.5', title: 'Stealing Oxygen', stretch: true, toy: 'FURNACE', field: 'Smelt Plan', thumb: 'assets/art/batch5/thumb-v5.webp' }
       ] },
     { n: 6, roman: 'VI', title: 'Speed Limits', status: 'soon', icon: 'wheat', zone: ['food'], material: 'Ammonia and fertiliser', jars: ['FERTILISER'],
       arc: 'The soil is spent and the seed store will not last. The air above the field is four fifths nitrogen.',

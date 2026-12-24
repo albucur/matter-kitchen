@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 1124 · failed: 0
-Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 207
+checks passed: 1125 · failed: 0
+Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -1121,16 +1121,17 @@ PASS STOREROOM has the 5 Batch V records (got 5)
 PASS STOREROOM Batch V titles match the master plan
 PASS Batch V: every record has its 2 panels
 PASS Batch V: all 15 record thumbnails and panel images exist
-PASS Batch V: all 9 page art and thumbnail slots exist (placeholder SVG or painterly WebP)
-PASS Batch V slot opener is 1280 × 720
-PASS Batch V slot closer is 1280 × 720
-PASS Batch V slot banner is 1280 × 720
-PASS Batch V slot thumb-v1 is 960 × 720
-PASS Batch V slot thumb-v2 is 960 × 720
-PASS Batch V slot thumb-v3 is 960 × 720
-PASS Batch V slot thumb-v4 is 960 × 720
-PASS Batch V slot thumb-v5 is 960 × 720
-PASS Batch V slot thumb-acid is 960 × 720
+PASS Batch V: all 9 page art and thumbnail slots exist as painterly WebP
+PASS Batch V: no placeholder SVG files remain in assets/art/batch5
+PASS Batch V slot opener WebP is 1280 × 720 (got (1280, 720))
+PASS Batch V slot closer WebP is 1280 × 720 (got (1280, 720))
+PASS Batch V slot banner WebP is 1280 × 720 (got (1280, 720))
+PASS Batch V slot thumb-v1 WebP is 960 × 720 (got (960, 720))
+PASS Batch V slot thumb-v2 WebP is 960 × 720 (got (960, 720))
+PASS Batch V slot thumb-v3 WebP is 960 × 720 (got (960, 720))
+PASS Batch V slot thumb-v4 WebP is 960 × 720 (got (960, 720))
+PASS Batch V slot thumb-v5 WebP is 960 × 720 (got (960, 720))
+PASS Batch V slot thumb-acid WebP is 960 × 720 (got (960, 720))
 PASS Batch V: all 50 story panels exist
 PASS Batch V: story, record and slot SVG text is at least 32 units on the 1280-wide canvas (16 px at 640 px wide) []
 PASS Batch V: no hardcoded player name or banned carry-over words in chapter sources []
