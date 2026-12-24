@@ -1,4 +1,2 @@
 Matter Kitchen v1.2 suite
-passed 1743 · failed 2
-FAIL demo: MK_DEMO_PASS is not set in the environment; Demo unlock checks cannot run
-FAIL prof: no Professor or Demo passcode in the environment; unlock check cannot run
+passed 1763 · failed 0

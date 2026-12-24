@@ -1,11 +1,11 @@
 # Matter Kitchen · CHANGES
 
-## v1.5.0 · Batch III · Sticking Together (Dec 24, 2026 ET, release candidate on wip/m3a-batch3)
+## v1.5.0 · Batch III · Sticking Together (Dec 24, 2026 ET, published on main)
 - New Batch III: landing page, 5 Bench Files (III.1 The Tug-of-War, III.2 Why Salt Cracks, III.3 Why Metal Bends, III.4 Sand Into Glass, III.5 The Bond Ledger), 5 interactive Bench Runs, 5 non-multiple-choice Batch Tests, Acid Test III · Cass Asks, 5 Storeroom records, Apparatus, 32 Specimen Shelf cards.
 - 9 exact-slot painterly WebP visuals (banner, opener, closer, 6 thumbnails); 50 story panels.
 - Home, drawers and service worker wired for Batch III (cache mk-v1.5, label "build v1.5").
 - tools/test_v1.py and tools/test_ch2.py: build label and cache expectations moved from v1.4 to v1.5.
-- Gates: verify_answers 723/723 · test_ch3 4224/4224 · test_fit 6753/6753 · test_contrast 0 failures (170 states) · test_typefloor 0 failures (1120 states) · test_m1a 397/397 · test_ch2 4179/4179 · test_v1 1743 passed, 2 failed (Demo/Professor unlock checks not run: passcode not in environment) · grep_gates 0 failures (120 shipped files).
+- Gates: verify_answers 723/723 · test_ch3 4224/4224 · test_fit 6753/6753 · test_contrast 0 failures (170 states) · test_typefloor 0 failures (1120 states) · test_m1a 397/397 · test_ch2 4179/4179 · test_v1 1763/1763 · grep_gates 0 failures (120 shipped files).
 
 ## v1.3 (in progress, Dec 24, 2026 ET, not yet published)
 - Swatch C identity, local Barlow Semi Condensed and IBM Plex Mono fonts, 16 px type floor.
