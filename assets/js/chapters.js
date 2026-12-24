@@ -16,15 +16,15 @@
         { f: 5, code: 'I.5', title: 'Air Has Weight', stretch: true, toy: 'BALLOON BENCH', field: 'Signal Balloon', thumb: 'assets/art/batch1/thumb-i5.webp' }
       ] },
     { n: 2, roman: 'II', title: 'The Outer Shell', status: 'open', built: true, icon: 'spectrum', zone: ['shelter'], material: 'The Element Map', jars: ['ELEMENT MAP'],
-      banner: 'assets/art/batch2/banner.svg', opener: 'assets/art/batch2/opener.svg', closer: 'assets/art/batch2/closer.svg',
+      banner: 'assets/art/batch2/banner.webp', opener: 'assets/art/batch2/opener.webp', closer: 'assets/art/batch2/closer.webp',
       arc: 'The survey crew brings back rocks nobody can name. A shelter needs the right ones.',
       people: 'Bunsen · Kirchhoff · Janssen · Lockyer · Ramsay · Mendeleev · Moseley · Aston · Soddy',
       lessons: [
-        { f: 1, code: 'II.1', title: 'Same Name, Different Weight', toy: 'ISOTOPE SORTER', field: 'Two Coppers', thumb: 'assets/art/batch2/thumb-ii1.svg' },
-        { f: 2, code: 'II.2', title: 'Fingerprints of Light', toy: 'SPECTRUM BENCH', field: 'Rock Without a Name', thumb: 'assets/art/batch2/thumb-ii2.svg' },
-        { f: 3, code: 'II.3', title: 'The Gaps That Spoke', toy: 'CARD TABLE', field: 'Predict the Missing One', thumb: 'assets/art/batch2/thumb-ii3.svg' },
-        { f: 4, code: 'II.4', title: 'Shell Stacker', toy: 'SHELL STACKER', field: 'Ion Forecast', thumb: 'assets/art/batch2/thumb-ii4.svg' },
-        { f: 5, code: 'II.5', title: 'Size and Greed', stretch: true, toy: 'TREND PULLER', field: 'Mystery Jumps', thumb: 'assets/art/batch2/thumb-ii5.svg' }
+        { f: 1, code: 'II.1', title: 'Same Name, Different Weight', toy: 'ISOTOPE SORTER', field: 'Two Coppers', thumb: 'assets/art/batch2/thumb-ii1.webp' },
+        { f: 2, code: 'II.2', title: 'Fingerprints of Light', toy: 'SPECTRUM BENCH', field: 'Rock Without a Name', thumb: 'assets/art/batch2/thumb-ii2.webp' },
+        { f: 3, code: 'II.3', title: 'The Gaps That Spoke', toy: 'CARD TABLE', field: 'Predict the Missing One', thumb: 'assets/art/batch2/thumb-ii3.webp' },
+        { f: 4, code: 'II.4', title: 'Shell Stacker', toy: 'SHELL STACKER', field: 'Ion Forecast', thumb: 'assets/art/batch2/thumb-ii4.webp' },
+        { f: 5, code: 'II.5', title: 'Size and Greed', stretch: true, toy: 'TREND PULLER', field: 'Mystery Jumps', thumb: 'assets/art/batch2/thumb-ii5.webp' }
       ] },
     { n: 3, roman: 'III', title: 'Sticking Together', status: 'soon', icon: 'bond', zone: ['shelter', 'water'], material: 'Glass', jars: ['GLASS'],
       arc: 'Jars break, the water store needs vessels, and the beach is all sand.',

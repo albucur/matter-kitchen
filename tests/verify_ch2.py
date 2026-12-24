@@ -129,7 +129,7 @@ def run(ok):
     files = [rec['recs'][r[4]]['thumb'] for r in rows] + [p['img'] for r in rows for p in rec['recs'][r[4]]['panels'] if p.get('img')]
     ok(all(os.path.exists(os.path.join(ROOT, 'archive', f)) for f in files), 'Batch II: every record thumbnail and panel image exists')
     art = ['opener', 'closer', 'banner'] + ['thumb-ii%d' % i for i in range(1, 6)] + ['thumb-acid']
-    ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/batch2', a + '.svg')) for a in art), 'Batch II: page art and thumbnails exist')
+    ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/batch2', a + '.webp')) for a in art), 'Batch II: page art and thumbnails exist')
     ok(all(os.path.exists(os.path.join(ROOT, 'assets/art/ch2/f%d-p%d.svg' % (f, i))) for f in range(1, 6) for i in range(1, 11)), 'Batch II: all 50 story panels exist')
 
 if __name__ == '__main__':

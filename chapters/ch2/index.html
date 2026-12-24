@@ -21,7 +21,7 @@
     <nav class="mk-strip" aria-label="Controls"><a class="mk-key brass" href="../../index.html">◂ THE KITCHEN</a></nav>
   </header>
 <div class="mk-fmain"><div class="mk-fscroll" tabindex="0"><main class="mk-wrap" id="ch">
-  <section class="mk-ch-hero"><img class="mk-opener" src="../../assets/art/batch2/opener.svg" alt="Wooden crates of unnamed rocks from the survey crew spread on the bench under a hanging lamp" width="1280" height="720">
+  <section class="mk-ch-hero"><img class="mk-opener" src="../../assets/art/batch2/opener.webp" alt="Wooden crates of unnamed rocks from the survey crew spread on the bench under a hanging lamp" width="1280" height="720">
     <div><p class="mk-brief">The survey crew brings back rocks nobody can name, and a shelter needs the right ones. To name them, the Kitchen reads atoms: what gives an element its name, why light is a fingerprint, and why the elements fall into families.</p>
     <p class="mk-small">People in this Batch: Bunsen · Kirchhoff · Janssen · Lockyer · Ramsay · Mendeleev · Moseley · Thomson · Aston · Soddy</p>
     <div id="unlock"></div></div></section>
@@ -57,7 +57,7 @@
     }).join('');
     var all = MK.chapterDone(2) || MKAdmin.unlockAll(), n = c.lessons.filter(function (l) { return MK.subDone(2, 'f' + l.f); }).length;
     document.getElementById('unlock').innerHTML = '<div class="mk-unlock' + (all ? ' on' : '') + '"><span class="mk-kind">' + MKIcons.svg(all ? 'unlock' : 'lock', 16) + 'MATERIAL UNLOCKED · ' + n + ' of 5 files done</span><h3>THE ELEMENT MAP' + (all ? ' (ONLINE)' : '') + '</h3><p>' + (all ? 'The Element Map glows on the Kitchen wall. Colony SHELTER: rising.' + (MK.certified(2) ? ' BATCH SEALED.' : ' Pass CASS ASKS tier 3 to seal the batch.') : 'SEALED · finish all Batch II Bench Files to light the Element Map.') + '</p></div>';
-    document.getElementById('closer').innerHTML = MK.chapterDone(2) ? '<figure class="mk-closer"><img src="' + R + c.closer + '" alt="The Element Map glowing on the Kitchen wall, its first four rows lit" width="1280" height="720"><figcaption>BATCH I SEALED · THE ELEMENT MAP</figcaption></figure>' : '';
+    document.getElementById('closer').innerHTML = MK.chapterDone(2) ? '<figure class="mk-closer"><img src="' + R + c.closer + '" alt="The Element Map glowing on the Kitchen wall, its first four rows lit" width="1280" height="720"><figcaption>BATCH II SEALED · THE ELEMENT MAP</figcaption></figure>' : '';
     var rideOpen = all, ride = MK.ride(2);
     document.getElementById('ride').innerHTML = '<a class="mk-ridetile' + (rideOpen ? '' : ' locked') + '" href="ride.html?from=ch2"><img src="' + R + 'assets/art/cast/cass-examiner.jpg" alt="Cass, the examiner" width="96" height="96"><span><b>' + MKIcons.svg('ride', 24) + 'CASS ASKS</b><span>' + (rideOpen ? 'Four tiers: Kitchen Bench, Foundry, Refinery and one more nobody mentions. ' + (ride.t1 && ride.t1.passed ? 'Tier 1 passed.' : '') : 'Opens when all five Bench Files are sealed. You can look, but the examiner won’t ask yet.') + '</span></span></a>';
     document.getElementById('records').innerHTML = MK_RECORDS.list.filter(function (x) { return x[0] === 2; }).map(function (x) {
