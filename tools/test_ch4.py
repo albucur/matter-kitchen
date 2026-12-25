@@ -68,7 +68,7 @@ try:
                 ok(not r['broken'], lab + ': broken images %s' % r['broken'][:3]); ok(r['katex'] == 0, lab + ': KaTeX errors')
                 ok(r['overflow'] <= 1, lab + ': horizontal overflow %d px' % r['overflow'])
                 ok(page.locator('.mk-frame').count() == 1, lab + ': one .mk-frame shell')
-                ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.7', lab + ': build label v1.5')
+                ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.8', lab + ': build label v1.5')
             # story panels fit one screen (all panels of every file), landscape and portrait
             for f in range(1, 6):
                 for i in range(1, PANELS[f] + 1):
@@ -98,7 +98,7 @@ try:
             while page.locator('.mk-veil').count():
                 page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(120)
         page.click('#appBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 5, tag + ' apparatus drawer: Batch I / II / III / IV / V switch present (got %d)' % page.locator('.mk-veil .b2-batchtabs [data-b]').count())
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 6, tag + ' apparatus drawer: Batch I / II / III / IV / V / VI switch present (got %d)' % page.locator('.mk-veil .b2-batchtabs [data-b]').count())
         page.locator('.mk-veil [data-b="4"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('.mk-veil').count() == 1 and 'BATCH IV' in page.locator('.mk-veil .mk-pop-head h2').last.inner_text(), tag + ' apparatus drawer: Batch IV view, one drawer open')
         ok(page.locator('.mk-veil [data-app4]').count() == 1, tag + ' apparatus drawer: hydrogen-bond net listed')
@@ -116,7 +116,7 @@ try:
             ok(page.locator('.mk-veil [data-b="4"]').count() >= 1, tag + ' apparatus drawer: Batch %s still reachable and keeps its Batch IV tab' % bb)
             close_all()
         page.click('#shelfBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 5, tag + ' specimen shelf: Batch I / II / III / IV / V switch present')
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 6, tag + ' specimen shelf: Batch I / II / III / IV / V / VI switch present')
         page.locator('.mk-veil [data-b="4"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('[data-spec4]').count() == 32, tag + ' specimen shelf: 32 Batch IV cards (got %d)' % page.locator('[data-spec4]').count())
         page.locator('[data-spec4="6"]').click(); page.wait_for_timeout(150)

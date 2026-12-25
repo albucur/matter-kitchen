@@ -59,10 +59,17 @@
         { f: 4, code: 'V.4', title: 'The Messy Side', toy: 'SHUFFLE BOX', field: 'Will It Go', thumb: 'assets/art/batch5/thumb-v4.webp' },
         { f: 5, code: 'V.5', title: 'Stealing Oxygen', stretch: true, toy: 'FURNACE', field: 'Smelt Plan', thumb: 'assets/art/batch5/thumb-v5.webp' }
       ] },
-    { n: 6, roman: 'VI', title: 'Speed Limits', status: 'soon', icon: 'wheat', zone: ['food'], material: 'Ammonia and fertiliser', jars: ['FERTILISER'],
+    { n: 6, roman: 'VI', title: 'Speed Limits', status: 'open', built: true, icon: 'wheat', zone: ['food'], material: 'Ammonia and fertiliser', jars: ['FERTILISER'],
+      banner: 'assets/art/batch6/banner.webp', opener: 'assets/art/batch6/opener.webp', closer: 'assets/art/batch6/closer.webp',
       arc: 'The soil is spent and the seed store will not last. The air above the field is four fifths nitrogen.',
-      people: 'Haber · Bosch',
-      lessons: ['Collisions', 'The Hill', 'A Shortcut Over the Hill', 'The Count Pushes Back', 'Bread From Air'] },
+      people: 'Le Chatelier · Crookes · Haber · Bosch · Mittasch · Le Rossignol · Arrhenius',
+      lessons: [
+        { f: 1, code: 'VI.1', title: 'Collisions', toy: 'COLLISION CHAMBER', field: 'Find the Order', thumb: 'assets/art/batch6/thumb-vi1.webp' },
+        { f: 2, code: 'VI.2', title: 'The Hill', toy: 'HILL AND HEAT', field: 'Cold Store', thumb: 'assets/art/batch6/thumb-vi2.webp' },
+        { f: 3, code: 'VI.3', title: 'A Shortcut Over the Hill', toy: 'CATALYST RACK', field: 'Pick the Catalyst', thumb: 'assets/art/batch6/thumb-vi3.webp' },
+        { f: 4, code: 'VI.4', title: 'The Count Pushes Back', toy: 'EQUILIBRIUM TANK', field: 'Balance the Tank', thumb: 'assets/art/batch6/thumb-vi4.webp' },
+        { f: 5, code: 'VI.5', title: 'Bread From Air', stretch: true, toy: 'PLANT BOARD', field: 'Run the Plant', thumb: 'assets/art/batch6/thumb-vi5.webp' }
+      ] },
     { n: 7, roman: 'VII', title: 'Acids and Bases', status: 'soon', icon: 'flask', zone: ['health', 'food'], material: 'Skin-safe soap and kitchen ferments', jars: ['MILD SOAP', 'FERMENTS'],
       arc: 'The soap stings, food spoils, and the infirmary needs steady conditions.',
       people: 'Arrhenius · Brønsted · Lowry · Sørensen',
