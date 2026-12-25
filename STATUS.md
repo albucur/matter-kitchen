@@ -1,6 +1,13 @@
 # Matter Kitchen · STATUS
 
-Updated: Dec 24, 2026 ET · **v1.7.0 (Batch V · Downhill) published on `main`** (Batches I, II, III, IV and V live). All 11 QA gates green (0 failures): verify_answers 1125/1125 · test_ch5 4250/4250 · test_fit 7683/7683 · test_contrast 0 failures (304 states) · test_typefloor 0 failures (1768 states) · test_m1a 397/397 · test_ch2 4179/4179 · test_ch3 4224/4224 · test_ch4 4303/4303 · grep_gates 0 failures (176 shipped files). Service-worker cache `mk-v1.7`, label "build v1.7". Store backups kept: v1.6.0 and v1.7.0.
+Updated: Dec 24, 2026 ET · **v1.8.0 (Batch VI · Speed Limits) published on `main`** (Batches I, II, III, IV, V and VI live). All 12 QA gates green (0 failures): verify_answers 1308/1308 · test_ch6 4300/4300 · test_ch5 4250/4250 · test_ch4 4303/4303 · test_ch3 4224/4224 · test_ch2 4179/4179 · test_v1 1763/1763 · test_m1a 397/397 · test_fit 8148/8148 · test_contrast 0 failures (370 states) · test_typefloor 0 failures (2104 states) · grep_gates 0 failures (204 shipped files). Service-worker cache `mk-v1.8`, label "build v1.8". Store backups kept: v1.7.0 and v1.8.0.
+
+## What v1.8.0 added (Batch VI · Speed Limits)
+- `chapters/ch6/`: Batch VI picker, Bench Files VI.1 Collisions (COLLISION CHAMBER · Find the Order), VI.2 The Hill (HILL AND HEAT · Cold Store), VI.3 A Shortcut Over the Hill (CATALYST RACK · Pick the Catalyst), VI.4 The Count Pushes Back (EQUILIBRIUM TANK · Balance the Tank), VI.5 Bread From Air (stretch; PLANT BOARD · Run the Plant), and Acid Test VI (Cass Asks, 30 items).
+- 9 painterly WebP visuals, 50 scientific story SVG panels, 5 Storeroom records with 15 Storeroom SVGs, Specimen Shelf Batch VI tab (32 cards) and the tagged-atom tracker in Apparatus.
+- Earlier batches' drawer tabs now hand off correctly to the Batch VI drawers.
+
+Previous status: Dec 24, 2026 ET · **v1.7.0 (Batch V · Downhill) published on `main`** (Batches I, II, III, IV and V live). All 11 QA gates green (0 failures): verify_answers 1125/1125 · test_ch5 4250/4250 · test_fit 7683/7683 · test_contrast 0 failures (304 states) · test_typefloor 0 failures (1768 states) · test_m1a 397/397 · test_ch2 4179/4179 · test_ch3 4224/4224 · test_ch4 4303/4303 · grep_gates 0 failures (176 shipped files). Service-worker cache `mk-v1.7`, label "build v1.7". Store backups kept: v1.6.0 and v1.7.0.
 
 Live check, polled for about 8 minutes after the push (until 3:27 PM ET): `https://albucur.github.io/matter-kitchen/README-FIRST.md` returned HTTP 404; `https://albucur.github.io/matter-kitchen/sw.js` returned HTTP 200 and contains `mk-v1.2` (last-modified Sun, 13 Dec 2026 19:45:26 GMT, the already-deployed v1.2 worker). The GitHub Pages build for `e6a657748b95ca1d980b99d57291b71d87658f4c` was still `building` (created 2026-12-13T20:18:25Z, duration 0, no error).
 

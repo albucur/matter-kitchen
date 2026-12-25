@@ -242,6 +242,9 @@
     if (b === 4 && prev.batch4) { which === 'app' ? prev.batch4.apparatus() : prev.batch4.shelf(); return addTab(which); }
     if (b === 3 && prev.batch3) { which === 'app' ? prev.batch3.apparatus() : prev.batch3.shelf(); return addTab(which); }
     if (b === 2 && prev.batch2) { which === 'app' ? prev.batch2.apparatus() : prev.batch2.shelf(); return addTab(which); }
+    // Batch I: the earlier drawers' own Batch I view (drawers5 wraps it and adds its tab); then add the Batch VI tab.
+    (which === 'app' ? prev.apparatus : prev.shelf)();
+    addTab(which);
   }
   function wire(body, which) {
     body.querySelectorAll('.b2-batchtabs [data-b]').forEach(function (b) {

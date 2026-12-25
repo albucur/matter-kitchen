@@ -35,7 +35,7 @@
 <footer class="mk-bar-bot">
     <a class="mk-key" data-return data-trail-back href="../../index.html">◂ BACK</a>
     <div class="mk-instr"><span class="mk-instr-label">BENCH INSTRUCTIONS</span><span class="mk-go" aria-hidden="true"></span><span class="mk-prompt" id="mkPrompt" role="status">Pick a Bench File, or open the Acid Test when all five are sealed</span></div>
-    <div class="mk-build" title="build label">build v1.7</div>
+    <div class="mk-build" title="build label">build v1.8</div>
   </footer>
 </div>
 <script src="../../assets/js/store.js"></script>
@@ -57,12 +57,12 @@
     }).join('');
     var all = MK.chapterDone(5) || MKAdmin.unlockAll(), n = c.lessons.filter(function (l) { return MK.subDone(5, 'f' + l.f); }).length;
     document.getElementById('unlock').innerHTML = '<div class="mk-unlock' + (all ? ' on' : '') + '"><span class="mk-kind">' + MKIcons.svg(all ? 'unlock' : 'lock', 16) + 'MATERIAL UNLOCKED · ' + n + ' of 5 files done</span><h3>IRON AND STEEL' + (all ? ' (ONLINE)' : '') + '</h3><p>' + (all ? 'First forged nails glow down to grey on the anvil. SHELTER: iron and steel.' + (MK.certified(5) ? ' BATCH SEALED.' : ' Pass CASS ASKS tier 3 to seal the batch.') : 'SEALED · finish all Batch V Bench Files to unlock glass.') + '</p></div>';
-    document.getElementById('closer').innerHTML = MK.chapterDone(5) ? '<figure class="mk-closer"><img src="' + R + c.closer + '" alt="First forged nails glowing down to grey on the anvil" width="1280" height="720"><figcaption>BATCH V SEALED · IRON AND STEEL</figcaption></figure>' : '';
+    document.getElementById('closer').innerHTML = MK.chapterDone(5) ? '<figure class="mk-closer"><img src="' + R + c.closer + '" alt="First forged nails glowing down to grey on the anvil" width="1280" height="720"><figcaption>BATCH V SEALED · IRON AND STEEL · <a href="../ch6/index.html">ON TO BATCH VI ▸</a></figcaption></figure>' : '';
     var rideOpen = all, ride = MK.ride(5);
     document.getElementById('ride').innerHTML = '<a class="mk-ridetile' + (rideOpen ? '' : ' locked') + '" href="ride.html?from=ch5"><img src="' + R + 'assets/art/cast/cass-examiner.jpg" alt="Cass, the examiner" width="96" height="96"><span><b>' + MKIcons.svg('ride', 24) + 'CASS ASKS</b><span>' + (rideOpen ? 'Four tiers: Kitchen Bench, Foundry, Refinery and one more nobody mentions. ' + (ride.t1 && ride.t1.passed ? 'Tier 1 passed.' : '') : 'Opens when all five Bench Files are sealed. You can look, but the examiner won’t ask yet.') + '</span></span></a>';
     document.getElementById('records').innerHTML = MK_RECORDS.list.filter(function (x) { return x[0] === 5; }).map(function (x) {
       var open = MK.subDone(5, 'f' + x[5]) || MKAdmin.unlockAll(), rec = MK_RECORDS.recs[x[4]];
-      return '<a class="mk-rtile' + (open ? '' : ' sealed') + '" href="' + R + 'archive/record.html?id=' + x[4] + '&amp;from=ch5"><img src="' + rec.thumb.replace('../', R) + '" alt="" width="288" height="216" loading="lazy"><span class="mk-kind">' + MKIcons.svg('archive', 16) + esc(x[1]) + (rec.bonus ? ' · BONUS' : '') + '</span><b>' + (open ? esc(x[2]) : 'SEALED · finish IV.' + x[5]) + '</b></a>';
+      return '<a class="mk-rtile' + (open ? '' : ' sealed') + '" href="' + R + 'archive/record.html?id=' + x[4] + '&amp;from=ch5"><img src="' + rec.thumb.replace('../', R) + '" alt="" width="288" height="216" loading="lazy"><span class="mk-kind">' + MKIcons.svg('archive', 16) + esc(x[1]) + (rec.bonus ? ' · BONUS' : '') + '</span><b>' + (open ? esc(x[2]) : 'SEALED · finish V.' + x[5]) + '</b></a>';
     }).join('');
   }
   paint(); window.addEventListener('mk:restore', paint); window.addEventListener('pageshow', paint);
