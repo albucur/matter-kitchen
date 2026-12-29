@@ -20,9 +20,9 @@ const items = ctx.MK_RIDE.items.map(it => {
   }
   if (it.fmt === 'bug') { out.bugLine = it.bugLine; out.nLines = it.lines.length; out.why = it.why.map(x => x.ok ? 1 : 0); }
   if (it.fmt === 'plan') { out.steps = it.steps.length; out.decoys = it.decoys.length; }
-  if (it.fmt === 'mc') { out.traps = it.choices.map(x => x.trap); out.follow = it.follow.opts.map(x => x.ok ? 1 : 0); }
+  if (it.fmt === 'mc') { out.traps = it.opts.map(x => x.trap); out.follow = it.follow.opts.map(x => x.ok ? 1 : 0); }
   if (it.fmt === 'commit') { out.predict = { ans: it.predict.ans, n: it.predict.opts.length }; }
-  if (it.fmt === 'argue') { out.stances = it.stances.map(x => [x.k, x.s]); }
+  if (it.fmt === 'argue') { out.stances = it.stances.map(x => [x.k, x.score]); }
   let bad = 0;
   for (let s = 1; s <= SEEDS; s++) {
     const v = it.gen ? it.gen(rng(s)) : {};

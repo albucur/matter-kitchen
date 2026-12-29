@@ -32,14 +32,14 @@
       why: [{ t: 'Ammonia is a Brønsted–Lowry base: it accepts a proton from water to produce OH⁻.', ok: true }, { t: 'Ammonia contains hidden oxygen.', ok: false }, { t: 'Ammonia is a strong acid.', ok: false }],
       sol: 'A base does not need OH in its formula; it takes H⁺.', cards: ['bronsted'] },
     { id: 'k8', tier: 1, fmt: 'mc', tags: ['VII.1'], text: 'In NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, which pair is a conjugate acid–base pair?',
-      choices: [
+      opts: [
         { t: 'NH₃ and NH₄⁺', trap: 0 },
         { t: 'NH₃ and OH⁻', trap: 1 },
         { t: 'H₂O and NH₄⁺', trap: 2 },
         { t: 'NH₃ and H₂O', trap: 3 },
         { t: 'NH₄⁺ and OH⁻', trap: 4 }
       ],
-      follow: { ask: 'Why?', opts: [{ t: 'They share the same nitrogen skeleton and differ by exactly one H⁺.', ok: true }, { t: 'Both appear on the same side of the arrow.', ok: false }, { t: 'Both have zero charge.', ok: false }] },
+      follow: { q: 'Why?', opts: [{ t: 'They share the same nitrogen skeleton and differ by exactly one H⁺.', ok: true }, { t: 'Both appear on the same side of the arrow.', ok: false }, { t: 'Both have zero charge.', ok: false }] },
       sol: 'Conjugate pairs differ by one proton: NH₃ / NH₄⁺ and H₂O / OH⁻.', cards: ['conjugates'] },
 
     /* ---------- Tier 2 · Foundry (8): neutralisation amounts, strong vs weak, soap pH, Kw ---------- */
@@ -69,7 +69,7 @@
       ans: function (v) { return 100 * v.h / v.c; }, tol: 0.005, sol: '% ionised = 100 × ({h} / {c}).', hint: 'Divide [H⁺] by initial c and multiply by 100.', cards: ['strongweak'] }),
     { id: 'f7', tier: 2, fmt: 'commit', tags: ['VII.3'],
       text: 'Jar 1 holds 0.0010 mol/L HCl (strong). Jar 2 holds 1.0 mol/L ethanoic acid (weak, Ka = 1.8 × 10⁻⁵).',
-      predict: { ask: 'Which jar has the lower (more acidic) pH?', opts: ['Jar 1 (0.0010 M HCl, pH 3.00)', 'Jar 2 (1.0 M ethanoic, pH 2.37)', 'They have the exact same pH'], ans: 1 },
+      predict: { q: 'Which jar has the lower (more acidic) pH?', opts: ['Jar 1 (0.0010 M HCl, pH 3.00)', 'Jar 2 (1.0 M ethanoic, pH 2.37)', 'They have the exact same pH'], ans: 1 }, sim: { bars: [['Jar 1 HCl [H⁺] (mmol/L)', 1.0], ['Jar 2 ethanoic [H⁺] (mmol/L)', 4.24]] },
       sol: '1.0 M ethanoic acid gives [H⁺] ≈ 4.24 × 10⁻³ M (pH 2.37), more acidic than 0.0010 M HCl (pH 3.00). Strong is not concentrated!', cards: ['strongweak'] },
     { id: 'f8', tier: 2, fmt: 'plan', tags: ['VII.2'],
       text: 'Order the steps to check whether a colony soap batch is safe for skin and compute the hydroxide drop.',
@@ -122,10 +122,11 @@
     /* ---------- Tier 4 · Kiln / Reactor (6): curve reading, refuting log claims, indicator & buffer diagnosis ---------- */
     { id: 'x1', tier: 4, fmt: 'argue', tags: ['VII.2'],
       text: 'Someone says: "pH 3 is twice as acidic as pH 6 because 6 ÷ 3 = 2."',
+      claim: 'Someone says: "pH 3 is twice as acidic as pH 6 because 6 ÷ 3 = 2."',
       stances: [
-        { k: 'split', t: 'Refute it: pH is logarithmic, so 3 units lower means 10³ = 1000× more [H⁺], not 2×.', s: 1 },
-        { k: 'agree', t: 'Agree: halving the pH number doubles the acidity.', s: 0.25 },
-        { k: 'goofy', t: 'pH 6 is actually more acidic because 6 is bigger than 3.', s: 0 }
+        { k: 'split', t: 'Refute it: pH is logarithmic, so 3 units lower means 10³ = 1000× more [H⁺], not 2×.', score: 1 },
+        { k: 'agree', t: 'Agree: halving the pH number doubles the acidity.', score: 0.25 },
+        { k: 'goofy', t: 'pH 6 is actually more acidic because 6 is bigger than 3.', score: 0 }
       ],
       sol: 'Each 1 pH step multiplies [H⁺] by 10, so 3 steps = 1000×.', cards: ['phscale'] },
     { id: 'x2', tier: 4, fmt: 'bug', tags: ['VII.5'],
@@ -135,18 +136,18 @@
       sol: 'Weak acid + strong base finishes in the basic range (> 7).', cards: ['titration'] },
     { id: 'x3', tier: 4, fmt: 'mc', tags: ['VII.5'],
       text: 'An unfamiliar titration curve starts at pH 2.9, stays flat around pH 4.7 at 12.5 mL, and leaps steeply through pH 8.7 at 25.0 mL. What is the analyte?',
-      choices: [
+      opts: [
         { t: 'A weak monoprotic acid with pKa ≈ 4.7', trap: 0 },
         { t: 'A strong acid like HCl', trap: 1 },
         { t: 'A strong base like NaOH', trap: 2 },
         { t: 'Pure neutral water', trap: 3 },
         { t: 'A weak base with pKb ≈ 4.7', trap: 4 }
       ],
-      follow: { ask: 'Which feature proves it?', opts: [{ t: 'Half-equivalence (12.5 mL) sits at pH 4.7 and equivalence (25.0 mL) lands above pH 7.', ok: true }, { t: 'It uses 25.0 mL of base.', ok: false }, { t: 'Any curve that goes upward is a strong acid.', ok: false }] },
+      follow: { q: 'Which feature proves it?', opts: [{ t: 'Half-equivalence (12.5 mL) sits at pH 4.7 and equivalence (25.0 mL) lands above pH 7.', ok: true }, { t: 'It uses 25.0 mL of base.', ok: false }, { t: 'Any curve that goes upward is a strong acid.', ok: false }] },
       sol: 'Buffer plateau at half-equivalence gives pKa = 4.7; equivalence > 7 confirms weak acid.', cards: ['titration', 'henderson'] },
     { id: 'x4', tier: 4, fmt: 'commit', tags: ['VII.4'],
       text: 'During a hard ice-hockey shift, muscles flood blood with H⁺. The player breathes faster on the bench.',
-      predict: { ask: 'How does fast breathing restore blood pH?', opts: ['It blows off CO₂, shifting CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ left and consuming H⁺', 'It breathes in alkaline nitrogen gas to neutralise acid', 'It stops water autoionisation'], ans: 0 },
+      predict: { q: 'How does fast breathing restore blood pH?', opts: ['It blows off CO₂, shifting CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ left and consuming H⁺', 'It breathes in alkaline nitrogen gas to neutralise acid', 'It stops water autoionisation'], ans: 0 }, sim: { bars: [['blood CO₂ before', 2], ['blood CO₂ after fast breathing', 1]] },
       sol: 'Le Chatelier: exhaling CO₂ removes a left-side reactant, pulling H⁺ + HCO₃⁻ back to H₂O + CO₂.', cards: ['buffer'] },
     { id: 'x5', tier: 4, fmt: 'plan', tags: ['VII.5'],
       text: 'Order the steps to identify an unknown weak acid by titration.',

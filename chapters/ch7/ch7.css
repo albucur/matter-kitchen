@@ -277,3 +277,8 @@ body.mk-fit #story-root { flex: 1 1 auto; min-height: 0; display: flex; flex-dir
 
 /* v1.7: Fuel Trial trace labels as HTML under the chart, so they stay at 16 px or more when the chart is drawn small */
 .mk-trace-key { margin: .35rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .9rem; font: 600 16px/1.25 var(--font); }
+
+/* Batch VII: long VII.x titles must not push the header strip onto a second row in portrait (the #toy jump would then scroll the header away). */
+@media (orientation: portrait), (max-width: 900px) {
+  body.mk-lesson .mk-top .mk-titles { flex: 1 1 0; }
+}

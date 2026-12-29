@@ -151,3 +151,13 @@ try:
                     if big.count():
                         big.first.click(); page.wait_for_timeout(150); check(page, tag + ' Batch VI drawer ' + kind + ' look closer')
                     else: fails.append(tag + ' Batch VI drawer ' + kind + ': nothing to open')
+                    while page.locator('.mk-veil').count():
+                        page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
+                ctx.close()
+        br.close()
+finally:
+    srv.terminate()
+rep = ['Matter Kitchen type floor', 'states checked: %d · failures: %d' % (checked, len(fails))] + ['FAIL ' + f for f in fails]
+open(os.path.join(ROOT, 'tools', 'test_typefloor-report.txt'), 'w').write('\n'.join(rep) + '\n')
+print('\n'.join(rep[:42])); print('failures: %d' % len(fails))
+sys.exit(1 if fails else 0)

@@ -147,8 +147,8 @@ try:
         go(page, 'chapters/ch4/ride.html')
         ok('EXAMINER IS WAITING' in page.inner_text('#ride'), tag + ' Acid Test IV locked until all five Bench Files are sealed')
         go(page, 'chapters/ch4/index.html')
-        ok(page.locator('.mk-ltile').count() == 5 and page.locator('.mk-rtile').count() == 7, tag + ' Batch IV landing: 5 Bench File tiles and 6 Storeroom tiles (5 dossiers + the rink-salt Cold Case)')
-        ok(page.locator('.mk-rtile.sealed').count() == 7, tag + ' Batch IV landing: Storeroom records sealed at the start')
+        ok(page.locator('.mk-ltile').count() == 5 and page.locator('.mk-rtile').count() == 6, tag + ' Batch IV landing: 5 Bench File tiles and 6 Storeroom tiles (5 dossiers + the rink-salt Cold Case)')
+        ok(page.locator('.mk-rtile.sealed').count() == 6, tag + ' Batch IV landing: Storeroom records sealed at the start')
         ok(page.locator('.mk-closer').count() == 0, tag + ' Batch IV landing: no closer before completion')
 
         for f in range(1, 6):
