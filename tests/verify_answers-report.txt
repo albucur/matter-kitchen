@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 1125 · failed: 0
-Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208
+checks passed: 1308 · failed: 0
+Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -1135,3 +1135,188 @@ PASS Batch V slot thumb-acid WebP is 960 × 720 (got (960, 720))
 PASS Batch V: all 50 story panels exist
 PASS Batch V: story, record and slot SVG text is at least 32 units on the 1280-wide canvas (16 px at 640 px wide) []
 PASS Batch V: no hardcoded player name or banned carry-over words in chapter sources []
+
+--- Batch VI · Speed Limits ---
+PASS Batch VI: gas constant is the SI value
+PASS Batch VI key double concentration: 2 matches 2
+PASS Batch VI key 300 to 310 K: 1.909 matches 1.90909
+PASS Batch VI key working hits per 10 billion: 3.93 matches 3.93937
+PASS Batch VI key powder surface factor: 10 matches 10
+PASS Bench Run M5: the hook setting reaches 8 times
+PASS Find the Order: m = 2, n = 1 from the runs
+PASS Batch VI key k: 3 matches 3
+PASS Batch VI key Run 4: 0.024 matches 0.024
+PASS Batch VI key doubling hill: 52.9 matches 52.8965
+PASS Batch VI key 80 kJ gain: 2.85 matches 2.85282
+PASS Batch VI key slope: -7216 matches -7216.34
+PASS Batch VI key match temperature: 347.6 matches 347.574
+PASS Batch VI key tripling hill: 43.84 matches 43.845
+PASS Bench Run M4: 348 K is the first whole kelvin past 1,000 times
+PASS Batch VI key Cold Store Ea: 59.67 matches 59.6755
+PASS Batch VI key Cold Store cellar days: 22.62 matches 22.6243
+PASS Batch VI key iron speed-up: 5384 matches 5382.36
+PASS Batch VI key poisoned speed-up: 538 matches 538.236
+PASS Batch VI key 100 times hill: 73.2 matches 73.1973
+PASS catalyst leaves K unchanged
+PASS Bench Run M5: only iron passes 1,000 times with 30% blocked
+PASS Pick the Catalyst: only surface X passes (['X'])
+PASS Batch VI key surface X speed-up: 2290 matches 2290.26
+PASS Batch VI key ICE [HI]: 1.556 matches 1.55556
+PASS Batch VI key starting H2 for 1.80 M HI: 1.561 matches 1.56122
+PASS squeeze leaves HI moles unchanged
+PASS Batch VI key calcite solubility: 5.83e-05 matches 5.83095e-05
+PASS Tank: adding N2O4 makes more NO2 in total
+PASS Tank: squeezing lowers NO2 moles and leaves K
+PASS Tank: heating raises NO2 and K
+PASS Tank: removing gas shifts toward NO2
+PASS Batch VI key per pass 700 K: 28.4 matches 28.4318
+PASS Batch VI key equilibrium 800 K: 24.5 matches 24.4956
+PASS Batch VI key per pass 600 K: 7.1 matches 7.10235
+PASS Batch VI key overall with recycle: 88.8 matches 88.8211
+PASS Batch VI key heat for 4 mol NH3: -184 matches -184
+PASS Run the Plant: the keyed settings meet 80 t within fuel (80.8 t, 56.0)
+PASS Run the Plant: the hook wrong setting fails
+PASS Batch VI: Acid Test has 30 items (got 30)
+PASS Batch VI: tier pools 8/8/8/6
+PASS Batch VI c1: argue stances scored
+PASS Batch VI c1: no $ delimiters
+PASS Batch VI c2: has an independent formula
+PASS Batch VI c2: answer unit offered among at least 3 unit choices
+PASS Batch VI c2: names Recipe Cards that exist
+PASS Batch VI c2: 200 seeds match SymPy
+PASS Batch VI c2: no $ delimiters
+PASS Batch VI c3: has an independent formula
+PASS Batch VI c3: answer unit offered among at least 3 unit choices
+PASS Batch VI c3: names Recipe Cards that exist
+PASS Batch VI c3: 200 seeds match SymPy
+PASS Batch VI c3: no $ delimiters
+PASS Batch VI c4: has an independent formula
+PASS Batch VI c4: answer unit offered among at least 3 unit choices
+PASS Batch VI c4: names Recipe Cards that exist
+PASS Batch VI c4: 200 seeds match SymPy
+PASS Batch VI c4: no $ delimiters
+PASS Batch VI c5: argue stances scored
+PASS Batch VI c5: no $ delimiters
+PASS Batch VI c6: plan has >= 4 steps and >= 2 decoys
+PASS Batch VI c6: no $ delimiters
+PASS Batch VI f1: has an independent formula
+PASS Batch VI f1: answer unit offered among at least 3 unit choices
+PASS Batch VI f1: names Recipe Cards that exist
+PASS Batch VI f1: 200 seeds match SymPy
+PASS Batch VI f1: no $ delimiters
+PASS Batch VI f2: has an independent formula
+PASS Batch VI f2: answer unit offered among at least 3 unit choices
+PASS Batch VI f2: names Recipe Cards that exist
+PASS Batch VI f2: 200 seeds match SymPy
+PASS Batch VI f2: no $ delimiters
+PASS Batch VI f3: has an independent formula
+PASS Batch VI f3: answer unit offered among at least 3 unit choices
+PASS Batch VI f3: names Recipe Cards that exist
+PASS Batch VI f3: 200 seeds match SymPy
+PASS Batch VI f3: no $ delimiters
+PASS Batch VI f4: has an independent formula
+PASS Batch VI f4: answer unit offered among at least 3 unit choices
+PASS Batch VI f4: names Recipe Cards that exist
+PASS Batch VI f4: 200 seeds match SymPy
+PASS Batch VI f4: no $ delimiters
+PASS Batch VI f5: has an independent formula
+PASS Batch VI f5: answer unit offered among at least 3 unit choices
+PASS Batch VI f5: names Recipe Cards that exist
+PASS Batch VI f5: 200 seeds match SymPy
+PASS Batch VI f5: no $ delimiters
+PASS Batch VI f6: bug line valid, exactly one right reason
+PASS Batch VI f6: no $ delimiters
+PASS Batch VI f7: plan has >= 4 steps and >= 2 decoys
+PASS Batch VI f7: no $ delimiters
+PASS Batch VI f8: has an independent formula
+PASS Batch VI f8: answer unit offered among at least 3 unit choices
+PASS Batch VI f8: names Recipe Cards that exist
+PASS Batch VI f8: 200 seeds match SymPy
+PASS Batch VI f8: commit prediction key valid
+PASS Batch VI f8: no $ delimiters
+PASS Batch VI k1: has an independent formula
+PASS Batch VI k1: answer unit offered among at least 3 unit choices
+PASS Batch VI k1: names Recipe Cards that exist
+PASS Batch VI k1: 200 seeds match SymPy
+PASS Batch VI k1: no $ delimiters
+PASS Batch VI k2: has an independent formula
+PASS Batch VI k2: answer unit offered among at least 3 unit choices
+PASS Batch VI k2: names Recipe Cards that exist
+PASS Batch VI k2: 200 seeds match SymPy
+PASS Batch VI k2: no $ delimiters
+PASS Batch VI k3: has an independent formula
+PASS Batch VI k3: answer unit offered among at least 3 unit choices
+PASS Batch VI k3: names Recipe Cards that exist
+PASS Batch VI k3: 200 seeds match SymPy
+PASS Batch VI k3: no $ delimiters
+PASS Batch VI k4: has an independent formula
+PASS Batch VI k4: answer unit offered among at least 3 unit choices
+PASS Batch VI k4: names Recipe Cards that exist
+PASS Batch VI k4: 200 seeds match SymPy
+PASS Batch VI k4: no $ delimiters
+PASS Batch VI k5: has an independent formula
+PASS Batch VI k5: answer unit offered among at least 3 unit choices
+PASS Batch VI k5: names Recipe Cards that exist
+PASS Batch VI k5: 200 seeds match SymPy
+PASS Batch VI k5: no $ delimiters
+PASS Batch VI k6: has an independent formula
+PASS Batch VI k6: answer unit offered among at least 3 unit choices
+PASS Batch VI k6: names Recipe Cards that exist
+PASS Batch VI k6: 200 seeds match SymPy
+PASS Batch VI k6: no $ delimiters
+PASS Batch VI k7: bug line valid, exactly one right reason
+PASS Batch VI k7: no $ delimiters
+PASS Batch VI k8: plan has >= 4 steps and >= 2 decoys
+PASS Batch VI k8: no $ delimiters
+PASS Batch VI r1: has an independent formula
+PASS Batch VI r1: answer unit offered among at least 3 unit choices
+PASS Batch VI r1: names Recipe Cards that exist
+PASS Batch VI r1: 200 seeds match SymPy
+PASS Batch VI r1: no $ delimiters
+PASS Batch VI r2: has an independent formula
+PASS Batch VI r2: answer unit offered among at least 3 unit choices
+PASS Batch VI r2: names Recipe Cards that exist
+PASS Batch VI r2: 200 seeds match SymPy
+PASS Batch VI r2: no $ delimiters
+PASS Batch VI r3: has an independent formula
+PASS Batch VI r3: answer unit offered among at least 3 unit choices
+PASS Batch VI r3: names Recipe Cards that exist
+PASS Batch VI r3: 200 seeds match SymPy
+PASS Batch VI r3: no $ delimiters
+PASS Batch VI r4: has an independent formula
+PASS Batch VI r4: answer unit offered among at least 3 unit choices
+PASS Batch VI r4: names Recipe Cards that exist
+PASS Batch VI r4: 200 seeds match SymPy
+PASS Batch VI r4: no $ delimiters
+PASS Batch VI r5: has an independent formula
+PASS Batch VI r5: answer unit offered among at least 3 unit choices
+PASS Batch VI r5: names Recipe Cards that exist
+PASS Batch VI r5: 200 seeds match SymPy
+PASS Batch VI r5: no $ delimiters
+PASS Batch VI r6: has an independent formula
+PASS Batch VI r6: answer unit offered among at least 3 unit choices
+PASS Batch VI r6: names Recipe Cards that exist
+PASS Batch VI r6: 200 seeds match SymPy
+PASS Batch VI r6: no $ delimiters
+PASS Batch VI r7: bug line valid, exactly one right reason
+PASS Batch VI r7: no $ delimiters
+PASS Batch VI r8: plan has >= 4 steps and >= 2 decoys
+PASS Batch VI r8: no $ delimiters
+PASS Batch VI: Acid Test has no multiple-choice items
+PASS Batch VI: tier 4 takes apart the yield claim
+PASS Batch VI is built with the master plan Bench File titles
+PASS Batch VI: 11 RECIPE CODE cards cover all five Bench Files (got 11)
+PASS RECIPE CODE card ids are unique
+PASS STOREROOM Batch VI titles match the master plan
+PASS Batch VI: all 15 record images exist
+PASS Batch VI slot opener WebP is 1280 x 720
+PASS Batch VI slot closer WebP is 1280 x 720
+PASS Batch VI slot banner WebP is 1280 x 720
+PASS Batch VI slot thumb-vi1 WebP is 960 x 720
+PASS Batch VI slot thumb-vi2 WebP is 960 x 720
+PASS Batch VI slot thumb-vi3 WebP is 960 x 720
+PASS Batch VI slot thumb-vi4 WebP is 960 x 720
+PASS Batch VI slot thumb-vi5 WebP is 960 x 720
+PASS Batch VI slot thumb-acid WebP is 960 x 720
+PASS Batch VI: all 50 story panels exist
+PASS Batch VI: no hardcoded player name or banned carry-over words []

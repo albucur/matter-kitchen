@@ -1241,3 +1241,247 @@ window.MK_RECORDS = {
   }
  }
 };
+
+/* Batch VI · Speed Limits (master plan, Section 4) */
+(function () {
+  [].push.apply(MK_RECORDS.list, [
+ [
+  6,
+  "COLD CASE",
+  "The one who almost had it",
+  "Seventeen years after stating his principle, he tried to make ammonia.",
+  "lechatelier",
+  4
+ ],
+ [
+  6,
+  "RIVALRY FILE",
+  "The wheat alarm",
+  "A warning that wheat would run short of fixed nitrogen.",
+  "wheatalarm",
+  5
+ ],
+ [
+  6,
+  "HOLO-RECORD",
+  "Haber, then Bosch",
+  "A bench process, then a works, and credit that is shared.",
+  "haberbosch",
+  5
+ ],
+ [
+  6,
+  "FIELD NOTE",
+  "The other record",
+  "One calm record from the First World War.",
+  "otherrecord",
+  5
+ ],
+ [
+  6,
+  "FIELD NOTE",
+  "The temperature law",
+  "Why modest warming speeds reactions so much.",
+  "temperaturelaw",
+  2
+ ]
+]);
+  var add = {
+ "lechatelier": {
+  "title": "The one who almost had it",
+  "type": "COLD CASE",
+  "thumb": "../assets/art/ch6/rec-lechatelier-thumb.svg",
+  "panels": [
+   {
+    "img": "../assets/art/ch6/rec-lechatelier-1.svg",
+    "alt": "The one who almost had it: Henry Le Chatelier · 1901",
+    "lines": [
+     [
+      "n",
+      "COLD CASE"
+     ],
+     [
+      "x",
+      "Seventeen years after stating his principle, Le Chatelier tried to make ammonia under high pressure over iron."
+     ],
+     [
+      "x",
+      "Henry Le Chatelier · 1901"
+     ]
+    ]
+   },
+   {
+    "img": "../assets/art/ch6/rec-lechatelier-2.svg",
+    "alt": "The one who almost had it: what it earns",
+    "lines": [
+     [
+      "x",
+      "Air in the mixture caused a violent explosion, and he dropped the work."
+     ],
+     [
+      "v",
+      "Equilibrium predicts; the engineering still has to survive (VI.4, VI.5)."
+     ]
+    ]
+   }
+  ]
+ },
+ "wheatalarm": {
+  "title": "The wheat alarm",
+  "type": "RIVALRY FILE",
+  "thumb": "../assets/art/ch6/rec-wheatalarm-thumb.svg",
+  "panels": [
+   {
+    "img": "../assets/art/ch6/rec-wheatalarm-1.svg",
+    "alt": "The wheat alarm: William Crookes · Bristol · 1898",
+    "lines": [
+     [
+      "n",
+      "RIVALRY FILE"
+     ],
+     [
+      "x",
+      "Crookes warned that wheat-eating nations would run short of fixed nitrogen as Chilean nitrate ran out."
+     ],
+     [
+      "x",
+      "William Crookes · Bristol · 1898"
+     ]
+    ]
+   },
+   {
+    "img": "../assets/art/ch6/rec-wheatalarm-2.svg",
+    "alt": "The wheat alarm: what it earns",
+    "lines": [
+     [
+      "x",
+      "Chemistry, he said, had to draw it from the air."
+     ],
+     [
+      "v",
+      "Why anyone wanted to climb the hill (VI.5)."
+     ]
+    ]
+   }
+  ]
+ },
+ "haberbosch": {
+  "title": "Haber, then Bosch",
+  "type": "HOLO-RECORD",
+  "thumb": "../assets/art/ch6/rec-haberbosch-thumb.svg",
+  "panels": [
+   {
+    "img": "../assets/art/ch6/rec-haberbosch-1.svg",
+    "alt": "Haber, then Bosch: Fritz Haber 1909 · Carl Bosch and Alwin Mittasch, BASF, 1909 to 1913",
+    "lines": [
+     [
+      "n",
+      "HOLO-RECORD"
+     ],
+     [
+      "x",
+      "Haber showed a working bench process. Bosch turned it into a plant, solving vessels that hydrogen weakened from inside."
+     ],
+     [
+      "x",
+      "Fritz Haber 1909 · Carl Bosch and Alwin Mittasch, BASF, 1909 to 1913"
+     ]
+    ]
+   },
+   {
+    "img": "../assets/art/ch6/rec-haberbosch-2.svg",
+    "alt": "Haber, then Bosch: what it earns",
+    "lines": [
+     [
+      "x",
+      "Mittasch’s team ran thousands of catalyst trials and settled on a promoted iron. The first works opened at Oppau in 1913. Credit is shared, and Robert Le Rossignol built much of Haber’s apparatus."
+     ],
+     [
+      "v",
+      "Speed against yield (VI.3, VI.5)."
+     ]
+    ]
+   }
+  ]
+ },
+ "otherrecord": {
+  "title": "The other record",
+  "type": "FIELD NOTE",
+  "thumb": "../assets/art/ch6/rec-otherrecord-thumb.svg",
+  "panels": [
+   {
+    "img": "../assets/art/ch6/rec-otherrecord-1.svg",
+    "alt": "The other record: Fritz Haber · 1915 to 1918",
+    "lines": [
+     [
+      "n",
+      "FIELD NOTE"
+     ],
+     [
+      "x",
+      "Haber led Germany’s chlorine gas programme in the First World War, and later received the 1918 Nobel Prize for ammonia."
+     ],
+     [
+      "x",
+      "Fritz Haber · 1915 to 1918"
+     ]
+    ]
+   },
+   {
+    "img": "../assets/art/ch6/rec-otherrecord-2.svg",
+    "alt": "The other record: what it earns",
+    "lines": [
+     [
+      "x",
+      "One calm caption, one record."
+     ],
+     [
+      "v",
+      "The same knowledge can feed and harm (VI.5)."
+     ]
+    ]
+   }
+  ]
+ },
+ "temperaturelaw": {
+  "title": "The temperature law",
+  "type": "FIELD NOTE",
+  "thumb": "../assets/art/ch6/rec-arrhenius-thumb.svg",
+  "panels": [
+   {
+    "img": "../assets/art/ch6/rec-arrhenius-1.svg",
+    "alt": "The temperature law: Svante Arrhenius · 1889",
+    "lines": [
+     [
+      "n",
+      "FIELD NOTE"
+     ],
+     [
+      "x",
+      "Building on van ’t Hoff, Arrhenius explained why modest warming speeds reactions so much."
+     ],
+     [
+      "x",
+      "Svante Arrhenius · 1889"
+     ]
+    ]
+   },
+   {
+    "img": "../assets/art/ch6/rec-arrhenius-2.svg",
+    "alt": "The temperature law: what it earns",
+    "lines": [
+     [
+      "x",
+      "Only molecules above an energy threshold react, and their share grows steeply."
+     ],
+     [
+      "v",
+      "Activation energy (VI.2)."
+     ]
+    ]
+   }
+  ]
+ }
+};
+  Object.keys(add).forEach(function (k) { MK_RECORDS.recs[k] = add[k]; });
+})();
