@@ -25,6 +25,7 @@ PAGES = ['index.html?intro=off', 'index.html?intro=on', 'toys.html', 'checkrides
          ['deck/index.html?ch=5&from=hub', 'chapters/ch5/index.html', 'chapters/ch5/ride.html'] + ['chapters/ch5/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
          ['archive/record.html?id=' + r for r in ('richter', 'icecalorimeter', 'coalbrookdale', 'gibbsconnecticut', 'ellinghammap')] + \
          ['deck/index.html?ch=6&from=hub', 'chapters/ch6/index.html', 'chapters/ch6/ride.html'] + ['chapters/ch6/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
+         ['deck/index.html?ch=7&from=hub', 'chapters/ch7/index.html', 'chapters/ch7/ride.html'] + ['chapters/ch7/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
          ['archive/record.html?id=' + r for r in ('lechatelier', 'wheatalarm', 'haberbosch', 'otherrecord', 'temperaturelaw')]
 
 PROBE = r"""() => {
@@ -128,6 +129,18 @@ try:
                     else: fails.append(tag + ' Batch V drawer ' + kind + ': nothing to open')
                     while page.locator('.mk-veil').count():
                         page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
+                # Batch VII drawer states: Apparatus and Specimen Shelf, Batch VII tab, one look-closer view
+                page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
+                for sel, kind in (('#appBtn', 'app'), ('#shelfBtn', 'shelf')):
+                    page.click(sel); page.wait_for_timeout(120)
+                    page.locator('.mk-veil [data-b="7"]').first.click(); page.wait_for_timeout(150)
+                    check(page, tag + ' Batch VII drawer ' + kind)
+                    big = page.locator('.mk-veil [data-app7="0"]') if kind == 'app' else page.locator('.mk-veil [data-spec7]').first
+                    if big.count():
+                        big.first.click(); page.wait_for_timeout(150); check(page, tag + ' Batch VII drawer ' + kind + ' look closer')
+                    else: fails.append(tag + ' Batch VII drawer ' + kind + ': nothing to open')
+                    while page.locator('.mk-veil').count():
+                        page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
                 # Batch VI drawer states: Apparatus and Specimen Shelf, Batch VI tab, one look-closer view
                 page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
                 for sel, kind in (('#appBtn', 'app'), ('#shelfBtn', 'shelf')):
@@ -138,13 +151,3 @@ try:
                     if big.count():
                         big.first.click(); page.wait_for_timeout(150); check(page, tag + ' Batch VI drawer ' + kind + ' look closer')
                     else: fails.append(tag + ' Batch VI drawer ' + kind + ': nothing to open')
-                    while page.locator('.mk-veil').count():
-                        page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
-                ctx.close()
-        br.close()
-finally:
-    srv.terminate()
-rep = ['Matter Kitchen type floor', 'states checked: %d · failures: %d' % (checked, len(fails))] + ['FAIL ' + f for f in fails]
-open(os.path.join(ROOT, 'tools', 'test_typefloor-report.txt'), 'w').write('\n'.join(rep) + '\n')
-print('\n'.join(rep[:42])); print('failures: %d' % len(fails))
-sys.exit(1 if fails else 0)

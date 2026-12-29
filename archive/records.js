@@ -1485,3 +1485,52 @@ window.MK_RECORDS = {
 };
   Object.keys(add).forEach(function (k) { MK_RECORDS.recs[k] = add[k]; });
 })();
+
+/* Batch VII · Acids and Bases (master plan, Section 4) */
+(function () {
+  [].push.apply(MK_RECORDS.list, [
+    [7, "MYTH BUSTED", "Every acid has oxygen", "Lavoisier named oxygen for making acids; Davy tested muriatic acid.", "everyacid", 1],
+    [7, "FIELD NOTE", "pH and the brewery laboratory", "Sørensen invented the pH scale at Carlsberg Laboratory in 1909.", "phbrewery", 2],
+    [7, "FIELD NOTE", "The lemon-juice meter", "Beckman and Joseph built the first sturdy electronic pH meter.", "lemonmeter", 2],
+    [7, "RIVALRY FILE", "Is yeast alive or a chemical?", "Pasteur tied fermentation to living cells; Buchner pressed cell-free juice.", "yeastlife", 5],
+    [7, "DELETED SCENE", "Two letters, one idea", "Brønsted and Lowry defined acids and bases by proton transfer in 1923.", "twoletters", 1]
+  ]);
+  var add = {
+    "everyacid": {
+      "title": "Every acid has oxygen", "type": "MYTH BUSTED", "thumb": "../assets/art/ch7/rec-everyacid-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch7/rec-everyacid-1.svg", "alt": "Lavoisier's oxygen rule tested against HCl", "lines": [["n", "MYTH BUSTED"], ["x", "Lavoisier named oxygen 'acid-maker' in the 1770s. In 1810 Humphry Davy tried to pull oxygen out of muriatic acid (HCl) and found none."], ["x", "Antoine Lavoisier 1770s · Humphry Davy 1810"]] },
+        { "img": "../assets/art/ch7/rec-everyacid-2.svg", "alt": "Chlorine established as an element", "lines": [["x", "Davy concluded the green gas from muriatic acid was an element: chlorine."], ["v", "Test a rule with its counterexample (VII.1)."]] }
+      ]
+    },
+    "phbrewery": {
+      "title": "pH and the brewery laboratory", "type": "FIELD NOTE", "thumb": "../assets/art/ch7/rec-phbrewery-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch7/rec-phbrewery-1.svg", "alt": "Carlsberg Laboratory enzyme research 1909", "lines": [["n", "FIELD NOTE"], ["x", "Studying enzymes in brewing research, S. P. L. Sørensen needed a clean way to write tiny hydrogen-ion concentrations."], ["x", "S. P. L. Sørensen · Carlsberg Laboratory, Copenhagen · 1909"]] },
+        { "img": "../assets/art/ch7/rec-phbrewery-2.svg", "alt": "pH logarithm scale", "lines": [["x", "His pH scale turned 0.00001 mol/L into a single tidy number: 5."], ["v", "A logarithm that solves a real nuisance (VII.2)."]] }
+      ]
+    },
+    "lemonmeter": {
+      "title": "The lemon-juice meter", "type": "FIELD NOTE", "thumb": "../assets/art/ch7/rec-lemonmeter-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch7/rec-lemonmeter-1.svg", "alt": "Citrus grower acidity problem in California 1934", "lines": [["n", "FIELD NOTE"], ["x", "Glen Joseph could not measure lemon-juice acidity reliably because sulfur dioxide preservative bleached indicator dyes and glass electrodes gave tiny signals."], ["x", "Arnold Beckman and Glen Joseph · California · 1934"]] },
+        { "img": "../assets/art/ch7/rec-lemonmeter-2.svg", "alt": "Beckman vacuum-tube pH meter", "lines": [["x", "Arnold Beckman added a vacuum-tube amplifier and built a sturdy portable pH meter."], ["v", "Measurement needs instruments (VII.2)."]] }
+      ]
+    },
+    "yeastlife": {
+      "title": "Is yeast alive or a chemical?", "type": "RIVALRY FILE", "thumb": "../assets/art/ch7/rec-yeastlife-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch7/rec-yeastlife-1.svg", "alt": "Pasteur living yeast vs Buchner cell-free press", "lines": [["n", "RIVALRY FILE"], ["x", "Louis Pasteur tied fermentation to living yeast cells from 1857 onward. In 1897 Eduard Buchner ground yeast with sand and pressed out a cell-free juice."], ["x", "Louis Pasteur 1857 onward · Eduard Buchner 1897"]] },
+        { "img": "../assets/art/ch7/rec-yeastlife-2.svg", "alt": "Cell-free enzymes fermenting sugar", "lines": [["x", "The cell-free juice still fermented sugar into alcohol and CO₂. Living-cell chemistry could run outside the cell (Nobel Prize 1907)."], ["v", "Fermentation and enzymes (VII.5, VI.3)."]] }
+      ]
+    },
+    "twoletters": {
+      "title": "Two letters, one idea", "type": "DELETED SCENE", "thumb": "../assets/art/ch7/rec-twoletters-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch7/rec-twoletters-1.svg", "alt": "Bronsted in Denmark and Lowry in England 1923", "lines": [["n", "DELETED SCENE"], ["x", "Working separately in Denmark and England in 1923, Johannes Brønsted and Thomas Lowry both defined acids and bases by the transfer of a proton."], ["x", "Johannes Brønsted and Thomas Lowry · 1923"]] },
+        { "img": "../assets/art/ch7/rec-twoletters-2.svg", "alt": "Lewis electron-pair view the same year", "lines": [["x", "The very same year, Gilbert Lewis offered an even wider view in terms of electron pairs."], ["v", "Donor and acceptor (VII.1)."]] }
+      ]
+    }
+  };
+  Object.keys(add).forEach(function (k) { MK_RECORDS.recs[k] = add[k]; });
+})();
