@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 1308 · failed: 0
-Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183
+checks passed: 1559 · failed: 0
+Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183 · Batch VII checks passed: 251
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -1320,3 +1320,256 @@ PASS Batch VI slot thumb-vi5 WebP is 960 x 720
 PASS Batch VI slot thumb-acid WebP is 960 x 720
 PASS Batch VI: all 50 story panels exist
 PASS Batch VI: no hardcoded player name or banned carry-over words []
+
+--- Batch VII · Acids and Bases ---
+PASS Batch VII: Kw is 1.0e-14
+PASS Batch VII strong HCl 0.1 M pH: 0.9999999999995657 matches 1
+PASS Batch VII strong HCl 1e-8 M exact water-term pH: 6.978294313542887 matches 6.97829
+PASS Batch VII strong NaOH 0.01 M pH: 12.000000000043428 matches 12
+PASS Batch VII soap [OH-] drop pH 12 -> 9: 1000 matches 1000
+PASS Batch VII 0.10 M ethanoic pH: 2.8752770615501357 matches 2.87528
+PASS Batch VII key 0.10 M ethanoic pH: 2.88 matches 2.87528
+PASS Batch VII key 0.10 M ethanoic % ionised: 1.33 matches 1.33267
+PASS Batch VII 1.0 M ethanoic pH: 2.3732850244769472 matches 2.37329
+PASS Batch VII 0.01 M formic exact quadratic pH: 2.9014753010705077 matches 2.90148
+PASS Batch VII Ka(NH4+) = Kw/Kb: 5.56e-10 matches 5.55556e-10
+PASS Batch VII blood 20:1 buffer pH: 7.401029995663981 matches 7.40103
+PASS Batch VII key blood pH: 7.4 matches 7.40103
+PASS Batch VII blood buffer after +0.01 M acid: 7.213943352306837 matches 7.21394
+PASS Batch VII key blood after insult: 7.21 matches 7.21394
+PASS Batch VII ethanoic buffer after +0.04 M acid: 4.563908740944319 matches 4.56391
+PASS Batch VII colony vinegar concentration: 0.0832 matches 0.0832
+PASS Batch VII half-equivalence volume: 10.4 matches 10.4
+PASS Batch VII exact weak-acid equivalence pH: 8.701024721601954 matches 8.70102
+PASS Batch VII key weak-acid equivalence pH: 8.7 matches 8.70102
+PASS Batch VII half-equivalence pH = pKa: 4.745259005387959 matches 4.74473
+PASS Batch VII strong acid + strong base equivalence pH: 6.999999999997421 matches 7
+PASS Batch VII Acid Test: 30 items (got 30)
+PASS Batch VII k1: zero unfilled placeholders over 200 seeds
+PASS Batch VII k1: no $ delimiters
+PASS Batch VII k1: card phscale exists
+PASS Batch VII k1: SymPy formula registered
+PASS Batch VII k1: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII k2: zero unfilled placeholders over 200 seeds
+PASS Batch VII k2: no $ delimiters
+PASS Batch VII k2: card kw exists
+PASS Batch VII k2: SymPy formula registered
+PASS Batch VII k2: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII k3: zero unfilled placeholders over 200 seeds
+PASS Batch VII k3: no $ delimiters
+PASS Batch VII k3: card phscale exists
+PASS Batch VII k3: SymPy formula registered
+PASS Batch VII k3: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII k4: zero unfilled placeholders over 200 seeds
+PASS Batch VII k4: no $ delimiters
+PASS Batch VII k4: card bronsted exists
+PASS Batch VII k4: SymPy formula registered
+PASS Batch VII k4: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII k5: zero unfilled placeholders over 200 seeds
+PASS Batch VII k5: no $ delimiters
+PASS Batch VII k5: card conjugates exists
+PASS Batch VII k5: SymPy formula registered
+PASS Batch VII k5: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII k6: zero unfilled placeholders over 200 seeds
+PASS Batch VII k6: no $ delimiters
+PASS Batch VII k6: card kw exists
+PASS Batch VII k6: SymPy formula registered
+PASS Batch VII k6: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII k7: zero unfilled placeholders over 200 seeds
+PASS Batch VII k7: no $ delimiters
+PASS Batch VII k7: card bronsted exists
+PASS Batch VII k7: bug valid
+PASS Batch VII k8: zero unfilled placeholders over 200 seeds
+PASS Batch VII k8: no $ delimiters
+PASS Batch VII k8: card conjugates exists
+PASS Batch VII k8: mc valid
+PASS Batch VII f1: zero unfilled placeholders over 200 seeds
+PASS Batch VII f1: no $ delimiters
+PASS Batch VII f1: card kw exists
+PASS Batch VII f1: SymPy formula registered
+PASS Batch VII f1: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII f2: zero unfilled placeholders over 200 seeds
+PASS Batch VII f2: no $ delimiters
+PASS Batch VII f2: card kw exists
+PASS Batch VII f2: SymPy formula registered
+PASS Batch VII f2: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII f3: zero unfilled placeholders over 200 seeds
+PASS Batch VII f3: no $ delimiters
+PASS Batch VII f3: card phscale exists
+PASS Batch VII f3: SymPy formula registered
+PASS Batch VII f3: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII f4: zero unfilled placeholders over 200 seeds
+PASS Batch VII f4: no $ delimiters
+PASS Batch VII f4: card strongweak exists
+PASS Batch VII f4: SymPy formula registered
+PASS Batch VII f4: 200 seeds match SymPy (worst rel err 2.22e-16)
+PASS Batch VII f5: zero unfilled placeholders over 200 seeds
+PASS Batch VII f5: no $ delimiters
+PASS Batch VII f5: card kakb exists
+PASS Batch VII f5: SymPy formula registered
+PASS Batch VII f5: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII f6: zero unfilled placeholders over 200 seeds
+PASS Batch VII f6: no $ delimiters
+PASS Batch VII f6: card strongweak exists
+PASS Batch VII f6: SymPy formula registered
+PASS Batch VII f6: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII f7: zero unfilled placeholders over 200 seeds
+PASS Batch VII f7: no $ delimiters
+PASS Batch VII f7: card strongweak exists
+PASS Batch VII f7: commit valid
+PASS Batch VII f8: zero unfilled placeholders over 200 seeds
+PASS Batch VII f8: no $ delimiters
+PASS Batch VII f8: card phscale exists
+PASS Batch VII f8: card kw exists
+PASS Batch VII f8: plan valid
+PASS Batch VII r1: zero unfilled placeholders over 200 seeds
+PASS Batch VII r1: no $ delimiters
+PASS Batch VII r1: card kakb exists
+PASS Batch VII r1: SymPy formula registered
+PASS Batch VII r1: 200 seeds match SymPy (worst rel err 1.76e-16)
+PASS Batch VII r2: zero unfilled placeholders over 200 seeds
+PASS Batch VII r2: no $ delimiters
+PASS Batch VII r2: card henderson exists
+PASS Batch VII r2: SymPy formula registered
+PASS Batch VII r2: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII r3: zero unfilled placeholders over 200 seeds
+PASS Batch VII r3: no $ delimiters
+PASS Batch VII r3: card henderson exists
+PASS Batch VII r3: SymPy formula registered
+PASS Batch VII r3: 200 seeds match SymPy (worst rel err 1.60e-15)
+PASS Batch VII r4: zero unfilled placeholders over 200 seeds
+PASS Batch VII r4: no $ delimiters
+PASS Batch VII r4: card titration exists
+PASS Batch VII r4: SymPy formula registered
+PASS Batch VII r4: 200 seeds match SymPy (worst rel err 1.39e-17)
+PASS Batch VII r5: zero unfilled placeholders over 200 seeds
+PASS Batch VII r5: no $ delimiters
+PASS Batch VII r5: card titration exists
+PASS Batch VII r5: card henderson exists
+PASS Batch VII r5: SymPy formula registered
+PASS Batch VII r5: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII r6: zero unfilled placeholders over 200 seeds
+PASS Batch VII r6: no $ delimiters
+PASS Batch VII r6: card buffer exists
+PASS Batch VII r6: card henderson exists
+PASS Batch VII r6: SymPy formula registered
+PASS Batch VII r6: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII r7: zero unfilled placeholders over 200 seeds
+PASS Batch VII r7: no $ delimiters
+PASS Batch VII r7: card fermentation exists
+PASS Batch VII r7: SymPy formula registered
+PASS Batch VII r7: 200 seeds match SymPy (worst rel err 0.00e+00)
+PASS Batch VII r8: zero unfilled placeholders over 200 seeds
+PASS Batch VII r8: no $ delimiters
+PASS Batch VII r8: card kakb exists
+PASS Batch VII r8: SymPy formula registered
+PASS Batch VII r8: 200 seeds match SymPy (worst rel err 1.99e-16)
+PASS Batch VII x1: zero unfilled placeholders over 200 seeds
+PASS Batch VII x1: no $ delimiters
+PASS Batch VII x1: card phscale exists
+PASS Batch VII x1: argue valid
+PASS Batch VII x2: zero unfilled placeholders over 200 seeds
+PASS Batch VII x2: no $ delimiters
+PASS Batch VII x2: card titration exists
+PASS Batch VII x2: bug valid
+PASS Batch VII x3: zero unfilled placeholders over 200 seeds
+PASS Batch VII x3: no $ delimiters
+PASS Batch VII x3: card titration exists
+PASS Batch VII x3: card henderson exists
+PASS Batch VII x3: mc valid
+PASS Batch VII x4: zero unfilled placeholders over 200 seeds
+PASS Batch VII x4: no $ delimiters
+PASS Batch VII x4: card buffer exists
+PASS Batch VII x4: commit valid
+PASS Batch VII x5: zero unfilled placeholders over 200 seeds
+PASS Batch VII x5: no $ delimiters
+PASS Batch VII x5: card titration exists
+PASS Batch VII x5: card henderson exists
+PASS Batch VII x5: plan valid
+PASS Batch VII x6: zero unfilled placeholders over 200 seeds
+PASS Batch VII x6: no $ delimiters
+PASS Batch VII x6: card buffer exists
+PASS Batch VII x6: card henderson exists
+PASS Batch VII x6: SymPy formula registered
+PASS Batch VII x6: 200 seeds match SymPy (worst rel err 2.78e-17)
+PASS Batch VII Acid Test: all 6 formats present (['argue', 'bug', 'commit', 'mc', 'plan', 'tools'])
+PASS Batch VII tier 1: pool 8 >= draw 5
+PASS Batch VII tier 2: pool 8 >= draw 4
+PASS Batch VII tier 3: pool 8 >= draw 3
+PASS Batch VII tier 4: pool 6 >= draw 3
+PASS Batch VII Recipe Code: 10 cards (got 10)
+PASS Batch VII Storeroom: 5 records (got 5)
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-everyacid-thumb.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-everyacid-1.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-everyacid-2.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-phbrewery-thumb.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-phbrewery-1.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-phbrewery-2.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-lemonmeter-thumb.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-lemonmeter-1.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-lemonmeter-2.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-yeastlife-thumb.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-yeastlife-1.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-yeastlife-2.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-twoletters-thumb.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-twoletters-1.svg
+PASS Batch VII Storeroom SVG exists: ../assets/art/ch7/rec-twoletters-2.svg
+PASS Batch VII story SVG exists: f1-p1.svg
+PASS Batch VII story SVG exists: f1-p2.svg
+PASS Batch VII story SVG exists: f1-p3.svg
+PASS Batch VII story SVG exists: f1-p4.svg
+PASS Batch VII story SVG exists: f1-p5.svg
+PASS Batch VII story SVG exists: f1-p6.svg
+PASS Batch VII story SVG exists: f1-p7.svg
+PASS Batch VII story SVG exists: f1-p8.svg
+PASS Batch VII story SVG exists: f1-p9.svg
+PASS Batch VII story SVG exists: f1-p10.svg
+PASS Batch VII story SVG exists: f2-p1.svg
+PASS Batch VII story SVG exists: f2-p2.svg
+PASS Batch VII story SVG exists: f2-p3.svg
+PASS Batch VII story SVG exists: f2-p4.svg
+PASS Batch VII story SVG exists: f2-p5.svg
+PASS Batch VII story SVG exists: f2-p6.svg
+PASS Batch VII story SVG exists: f2-p7.svg
+PASS Batch VII story SVG exists: f2-p8.svg
+PASS Batch VII story SVG exists: f2-p9.svg
+PASS Batch VII story SVG exists: f2-p10.svg
+PASS Batch VII story SVG exists: f3-p1.svg
+PASS Batch VII story SVG exists: f3-p2.svg
+PASS Batch VII story SVG exists: f3-p3.svg
+PASS Batch VII story SVG exists: f3-p4.svg
+PASS Batch VII story SVG exists: f3-p5.svg
+PASS Batch VII story SVG exists: f3-p6.svg
+PASS Batch VII story SVG exists: f3-p7.svg
+PASS Batch VII story SVG exists: f3-p8.svg
+PASS Batch VII story SVG exists: f3-p9.svg
+PASS Batch VII story SVG exists: f3-p10.svg
+PASS Batch VII story SVG exists: f4-p1.svg
+PASS Batch VII story SVG exists: f4-p2.svg
+PASS Batch VII story SVG exists: f4-p3.svg
+PASS Batch VII story SVG exists: f4-p4.svg
+PASS Batch VII story SVG exists: f4-p5.svg
+PASS Batch VII story SVG exists: f4-p6.svg
+PASS Batch VII story SVG exists: f4-p7.svg
+PASS Batch VII story SVG exists: f4-p8.svg
+PASS Batch VII story SVG exists: f4-p9.svg
+PASS Batch VII story SVG exists: f4-p10.svg
+PASS Batch VII story SVG exists: f5-p1.svg
+PASS Batch VII story SVG exists: f5-p2.svg
+PASS Batch VII story SVG exists: f5-p3.svg
+PASS Batch VII story SVG exists: f5-p4.svg
+PASS Batch VII story SVG exists: f5-p5.svg
+PASS Batch VII story SVG exists: f5-p6.svg
+PASS Batch VII story SVG exists: f5-p7.svg
+PASS Batch VII story SVG exists: f5-p8.svg
+PASS Batch VII story SVG exists: f5-p9.svg
+PASS Batch VII story SVG exists: f5-p10.svg
+PASS Batch VII painterly WebP exists: banner.webp
+PASS Batch VII painterly WebP exists: opener.webp
+PASS Batch VII painterly WebP exists: closer.webp
+PASS Batch VII painterly WebP exists: thumb-acid.webp
+PASS Batch VII painterly WebP exists: thumb-vii1.webp
+PASS Batch VII painterly WebP exists: thumb-vii2.webp
+PASS Batch VII painterly WebP exists: thumb-vii3.webp
+PASS Batch VII painterly WebP exists: thumb-vii4.webp
+PASS Batch VII painterly WebP exists: thumb-vii5.webp

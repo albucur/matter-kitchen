@@ -69,7 +69,7 @@ try:
                 ok(not r['broken'], lab + ': broken images %s' % r['broken'][:3]); ok(r['katex'] == 0, lab + ': KaTeX errors')
                 ok(r['overflow'] <= 1, lab + ': horizontal overflow %d px' % r['overflow'])
                 ok(page.locator('.mk-frame').count() == 1, lab + ': one .mk-frame shell')
-                ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.8', lab + ': build label v1.5')
+                ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.9', lab + ': build label v1.5')
             # story panels fit one screen (all panels of every file), landscape and portrait
             for f in range(1, 6):
                 for i in range(1, PANELS[f] + 1):
@@ -99,7 +99,7 @@ try:
             while page.locator('.mk-veil').count():
                 page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(120)
         page.click('#appBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 6, tag + ' apparatus drawer: Batch I to VI switch present (got %d)' % page.locator('.mk-veil .b2-batchtabs [data-b]').count())
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 7, tag + ' apparatus drawer: Batch I to VI switch present (got %d)' % page.locator('.mk-veil .b2-batchtabs [data-b]').count())
         page.locator('.mk-veil [data-b="6"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('.mk-veil').count() == 1 and 'BATCH VI' in page.locator('.mk-veil .mk-pop-head h2').last.inner_text().upper(), tag + ' apparatus drawer: Batch VI view, one drawer open')
         ok(page.locator('.mk-veil [data-app6]').count() == 1, tag + ' apparatus drawer: tagged-atom tracker listed')
@@ -119,7 +119,7 @@ try:
             ok(page.locator('.mk-veil [data-b="6"]').count() >= 1, tag + ' apparatus drawer: Batch %s still reachable and keeps the Batch VI tab' % bb)
             close_all()
         page.click('#shelfBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 6, tag + ' specimen shelf: Batch I to VI switch present')
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 7, tag + ' specimen shelf: Batch I to VI switch present')
         page.locator('.mk-veil [data-b="6"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('[data-spec6]').count() == 32, tag + ' specimen shelf: 32 Batch VI cards (got %d)' % page.locator('[data-spec6]').count())
         bad_svg = page.evaluate("() => [...document.querySelectorAll('[data-spec6] svg')].filter(s => !s.querySelector('circle, rect, path, line')).length")
@@ -233,7 +233,7 @@ try:
                 page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
         for name, path in (('landing', 'chapters/ch6/index.html'), ('story', 'chapters/ch6/f1/index.html#story/5'), ('run-collide', 'chapters/ch6/f1/index.html#toy'), ('run-hill', 'chapters/ch6/f2/index.html#toy'), ('run-rack', 'chapters/ch6/f3/index.html#toy'), ('run-tank', 'chapters/ch6/f4/index.html#toy'), ('run-plant', 'chapters/ch6/f5/index.html#toy'), ('test-pick', 'chapters/ch6/f3/index.html#field'), ('home', 'index.html?intro=off')):
             go(page, path)
-            if 'ch6' in path: ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.8', '%dx%d %s: build v1.8' % (w, h, name))
+            if 'ch6' in path: ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.9', '%dx%d %s: build v1.9' % (w, h, name))
             ok(page.evaluate('() => document.documentElement.scrollWidth - innerWidth') <= 1, '%dx%d %s: no horizontal overflow' % (w, h, name))
             page.screenshot(path='/workspace/mk-b6-qa/%s-%dx%d.png' % (name, w, h))
         go(page, 'chapters/ch6/ride.html'); page.evaluate("() => { for (let i = 1; i <= 5; i++) MK.markDone(6, 'f' + i); }"); go(page, 'chapters/ch6/ride.html')

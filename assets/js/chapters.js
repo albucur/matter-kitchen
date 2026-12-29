@@ -70,10 +70,17 @@
         { f: 4, code: 'VI.4', title: 'The Count Pushes Back', toy: 'EQUILIBRIUM TANK', field: 'Balance the Tank', thumb: 'assets/art/batch6/thumb-vi4.webp' },
         { f: 5, code: 'VI.5', title: 'Bread From Air', stretch: true, toy: 'PLANT BOARD', field: 'Run the Plant', thumb: 'assets/art/batch6/thumb-vi5.webp' }
       ] },
-    { n: 7, roman: 'VII', title: 'Acids and Bases', status: 'soon', icon: 'flask', zone: ['health', 'food'], material: 'Skin-safe soap and kitchen ferments', jars: ['MILD SOAP', 'FERMENTS'],
+    { n: 7, roman: 'VII', title: 'Acids and Bases', status: 'open', built: true, icon: 'flask', zone: ['health', 'food'], material: 'Skin-safe soap and kitchen ferments', jars: ['MILD SOAP', 'FERMENTS'],
+      banner: 'assets/art/batch7/banner.webp', opener: 'assets/art/batch7/opener.webp', closer: 'assets/art/batch7/closer.webp',
       arc: 'The soap stings, food spoils, and the infirmary needs steady conditions.',
-      people: 'Arrhenius · Brønsted · Lowry · Sørensen',
-      lessons: ['What Makes It Sour?', 'A Ladder of Tens', 'Strong Is Not Concentrated', 'The Shock Absorber', 'The Turning Point'] },
+      people: 'Lavoisier · Davy · Arrhenius · Brønsted · Lowry · Lewis · Sørensen · Beckman · Joseph · Pasteur · Buchner',
+      lessons: [
+        { f: 1, code: 'VII.1', title: 'What Makes It Sour?', toy: 'PROTON PASS', field: 'Donor and Taker', thumb: 'assets/art/batch7/thumb-vii1.webp' },
+        { f: 2, code: 'VII.2', title: 'A Ladder of Tens', toy: 'DILUTION LADDER', field: 'Mild Enough', thumb: 'assets/art/batch7/thumb-vii2.webp' },
+        { f: 3, code: 'VII.3', title: 'Strong Is Not Concentrated', toy: 'LAMP JARS', field: 'Four Jars', thumb: 'assets/art/batch7/thumb-vii3.webp' },
+        { f: 4, code: 'VII.4', title: 'The Shock Absorber', toy: 'BUFFER BATH', field: 'Infirmary Buffer', thumb: 'assets/art/batch7/thumb-vii4.webp' },
+        { f: 5, code: 'VII.5', title: 'The Turning Point', stretch: true, toy: 'TITRATION STAND', field: 'Unknown Sour', thumb: 'assets/art/batch7/thumb-vii5.webp' }
+      ] },
     { n: 8, roman: 'VIII', title: 'Electron Traffic', status: 'soon', icon: 'battery', zone: ['power'], material: 'Batteries and hull protection', jars: ['BATTERY', 'HULL GUARD'],
       arc: 'The radio is dead and the iron fittings on the boat are rotting.',
       people: 'Galvani · Volta · Davy · Faraday',
