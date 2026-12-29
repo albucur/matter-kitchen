@@ -1,5 +1,34 @@
 # Matter Kitchen · WORKFLOW RULES (non-negotiable)
 
+> **Updated Dec 29, 2026 (ET), for v1.9.0.** The block directly below is the current locked rule set. Where anything further down, or anywhere else in the repo, differs, this block and ledger sections E and F win. Older text below that mentions a cloud-agent publish step, the navy theme or cropping art is history.
+
+## Current locked rules (v1.9.0, Dec 29, 2026 ET)
+
+1. **Visual identity: Swatch C, Apothecary Brass and Midnight Teal.** Void #060E11 · Screen #0B181E · Bench Panel #12242C · Raised #1A323D · Hairline #2B4956 · Burnished Brass #E5A93B (primary action, text #1B1203) · Go Flame Orange #F27430 (Go ring and prompts only) · Stamp Gold #E2C275 · Cass Steel Blue #5AA2E8 (Cass only) · Specimen Verdigris #4FD1B5 · Parchment #F3ECE0 · Text #ECF2F0 · Dim #99B3B8. Fonts: Barlow Semi Condensed and IBM Plex Mono, vendored.
+2. **Frame:** fixed 1180 × 820 iPad landscape stage, no page scroll; portrait fallback checked at 768 × 1024.
+3. **16 px font floor everywhere**, including badges, axis labels, subscripts and SVG text. Chart labels that would shrink move into a 16 px HTML key under the chart. Gate: tools/test_typefloor.py.
+4. **Art:** exact-slot images only (shipped WebPs: banner, opener, closer 1280 × 720; thumbnails 960 × 720). **Never crop art**, never slice sheets, never stretch. Nothing cartoonish. If a visual cannot be made right, it is not used.
+5. **Native Naming Bible** (player-facing): THE KITCHEN · BATCHES (Batch I to IX) · BENCH FILES and STEPS · FIRST LIGHT · BENCH RUNS (goals are ORDERS) · BATCH TESTS · ACID TESTS · CASS ASKS (Kitchen Bench, Foundry, Refinery, Kiln / Reactor) · RECIPE CODE, RECIPE CARD, CARD FILED · MEASURES & SYMBOLS · APPARATUS · STOREROOM, COLD CASES · SPECIMEN SHELF · {NAME}'S LAB NOTEBOOK · SIDE BURNER · LEAVE ONE OUT · BENCH INSTRUCTIONS · MATERIAL UNLOCKED · FINALE · THE GRAND BATCH (THE BLANK RUN, THE FINAL ACID TEST, STILL ON THE BENCH).
+6. **"Lesson" is banned in anything the player sees**, as are school words (homework, quiz, worksheet, curriculum, grade) and aviation, rocketry or physics sister-app carry-overs (full list in tools/visible_strings.py). Gates: tools/grep_gates.py and tools/test_typefloor.py.
+7. **Player name is dynamic:** MK.name(), default "Avi", set by the player. No hard-coded "Avram" in visible text, data or alt text; write {NAME} or {NAME_UC}.
+8. **Characters:** ice hockey is the player's primary analogy; drums and volleyball are secondary. Only the player has blue hair streaks. Never mix the characters up. Faces only from the canonical references (docs/CHARACTER-GUIDE.md, refs/character-kit/).
+9. **Batch Tests are never multiple choice.**
+10. **Keep `assets/css/shell.css` untouched.** Put Batch-specific layout fixes in that Batch's own drawersN.js, scoped to that Batch.
+11. **Clean drawer delegation:** each new drawersN.js adds its own Batch tab to Apparatus and Specimen Shelf and hands earlier tabs back to the earlier drawers, so Batch I and every earlier Batch keep working.
+12. **Service worker:** after `python3 tools/gen_pre.py`, always check that sw.js still has all 3 event handlers (install, activate, fetch) and the end of the precache list. Bump the cache name and MK_BUILD together.
+13. **Backups:** keep exactly two release backups (current and previous) in the persistent store, each with SHA-256 and MANIFEST.
+14. **Publishing:** direct to GitHub with the token in the environment variable MATTER_KITCHEN_GITHUB_TOKEN, **only on Alex's command**. Commit as `albucur <albucur@users.noreply.github.com>`. Never print, write or commit the token. Work in progress goes to `wip/` branches.
+15. **Usage:** check usage between milestones and stop before the limit. Never leave large amounts of work unsaved.
+16. **Clean publish reporting:** tell Alex what is live, what changed, the live link and an iPad checklist. No commit hashes, branch names or archive hashes unless something deviated.
+17. **No secrets, ever.** Passcodes only as SHA-256 hashes; plaintext only in the shell environment.
+18. **Build and test on your own box.** Offline only: vendored KaTeX + mhchem, zero CDN calls, delimiters \(…\) and \[…\] only. Progress notes only at real milestones; times in ET.
+19. **Curriculum:** nine Batches and the Finale (docs/CURRICULUM-OUTLINE.md, docs/MASTER-SCRIPT-AND-ART-PLAN.md). Live at v1.9.0: Batches I to VII. Next: Batch VIII (v1.10.0), Batch IX (v1.11.0), Finale (v2.0.0).
+
+---
+
+## Earlier text (Dec 24 and Dec 13, 2026), kept for reference
+
+
 > **Updated Dec 24, 2026 (ET).** The rules below in this block override anything older further down (ledger section E is the authority).
 
 ## Standing rules locked Dec 23 to 24, 2026 (ET)

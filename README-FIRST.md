@@ -1,92 +1,135 @@
 # Matter Kitchen · README FIRST
 
-## Read this first: rules updated Dec 24, 2026 (ET)
+**Zero-start entry point. Updated Dec 29, 2026 (ET) for v1.9.0.** Written for a Grok Bot on a different account that has no memory, no skills, no box files and no chat history from the account that built this. Everything you need is in this repository.
 
-These override the older text below. Full list: docs/OWNER-RULES-LEDGER.md section E.
+> **Current truth (Dec 29, 2026 ET):** **v1.9.0 is live on `main`**: Batches I to VII are published (7 of the 10 units: nine Batches plus the Finale). Service-worker cache `mk-v1.9`, build label "build v1.9", 810 files in the precache list. All 13 QA gates passed with 0 failures (counts in STATUS.md). **Next: Batch VIII · Electron Traffic (v1.10.0).** Its 9 exact-slot painterly WebP visuals are already made and stored on the remote branch `wip/m8-batch8` (`assets/art/batch8/`). Do not regenerate them. Older text further down in other docs that mentions v1.2, v1.3 or "Chapter II next" is history.
 
-- Swatch C identity, fixed 1180 x 820 frame, 16 px floor (tools/test_typefloor.py).
-- Exact-slot art at 2x, never cropped; cut what is not right.
-- Native naming; "lesson" and school words never on screen; player name is MK.name(), default "Avi".
-- Ice hockey first, then drums and volleyball.
-- Two store backups. Publish with MATTER_KITCHEN_GITHUB_TOKEN on the owner's command; never print or store it.
-- Nine Batches plus the Grand Batch: docs/CURRICULUM-OUTLINE.md.
-- New in v1.3 (in progress): assets/css/theme.css, assets/css/shell.css, assets/js/{name,ui,units,kitchen}.js. Batch I pages still use the older page layout until they move into the frame.
+## Read in this order
 
-Zero-start entry point. Dated Dec 13, 2026 (ET). Written for a Grok Bot on a different account that has no memory, no skills, no box files and no chat history from the account that built this. Everything you need is in this repository.
+1. **README-FIRST.md** (this file)
+2. **docs/WORKFLOW-RULES.md**: the standing workflow rules (non-negotiable)
+3. **docs/OWNER-RULES-LEDGER.md**: every owner rule and decision, dated. The authority; if anything differs, the ledger wins.
+4. **STATUS.md**: what is live, gate results, what waits on Alex
+5. **docs/HANDOVER.md**: architecture, how to add the next Batch, art, the 13 QA gates with exact commands and counts, publish, backups, character references
+6. **docs/MASTER-SCRIPT-AND-ART-PLAN.md**: the full curriculum, scripts, Storeroom dossiers, Bench Run specs and art briefs for all nine Batches and the Finale (including Batch VIII, Batch IX and the Finale)
+7. **docs/CHARACTER-GUIDE.md** and **refs/character-kit/**: the canonical character guide and reference images
+8. Skim: docs/CURRICULUM-OUTLINE.md, CHANGES.md, PATCH-LIST.md, docs/plans/V1-DECISION-LOG.md
 
-**What it is.** Matter Kitchen is a first-principles, interactive chemistry adventure for Avram (14), the son of the owner, **Alex Bucur**. Static, offline-first HTML / CSS / JS for iPad Safari. Sister app of Build the Suit (physics, repo albucur/physics-workshop) and Keep It Alive (biology). Avram and Cass, the colony quartermaster, are stranded at Saltmarsh Landing with rock, air, seawater, sunlight and fire; each chapter Avram derives the chemistry that lets the Matter Synthesizer make a material the colony needs (clean water and salt, the Element Map, glass, soap, iron and steel, ammonia, batteries, polymers, medicine). Nothing is memorised for its own sake.
+## What it is
 
+Matter Kitchen is a first-principles, interactive chemistry adventure for the owner's son (14). Static, offline-first HTML / CSS / JS for iPad Safari. Sister app of Build the Suit (physics, repo albucur/physics-workshop) and Keep It Alive (biology). The player (default name **Avi**, set by the player) and Cass, the colony quartermaster, are stranded at Saltmarsh Landing with rock, air, seawater, sunlight and fire. Each Batch the player derives the chemistry that lets the Matter Synthesizer make a material the colony needs. Nothing is memorised for its own sake.
+
+- **Owner:** **Alex Bucur** ("Alex"). He approves what gets built and says when to publish. He is usage-conscious.
 - **Live:** https://albucur.github.io/matter-kitchen/index.html (GitHub Pages from `main`, root, `.nojekyll`; not Vercel)
 - **Repo (public):** https://github.com/albucur/matter-kitchen
-- **Version:** v1.2 is on main and served at the live URL (confirm the page says "build v1.2"). It has Chapter I complete, navy dark theme, one-screen story pager, tab icons, Demo mode unlocked with a hashed passcode; Professor mode still locked. **v1.2.1 is a docs-and-handover release** of the same app (this handover; the service-worker cache stays `mk-v1.2` and the label stays "build v1.2" because nothing the app serves changed).
-- **Status and what waits on Alex:** STATUS.md.
+- **Batch pages:** https://albucur.github.io/matter-kitchen/chapters/ch1/index.html … `ch7/index.html`
 
-> ## ⚠ WORKFLOW RULES — NON-NEGOTIABLE
-> These are Alex's standing rules. Full text and reasons: **docs/WORKFLOW-RULES.md**. The authority behind them is **docs/OWNER-RULES-LEDGER.md** (if the two ever differ, the ledger wins; read both).
->
-> 1. **(a) Build and test on YOUR OWN box. Never in a cloud agent.** All coding, tests, Playwright QA, screenshots and screenshot review happen on your box. The cloud agent never writes features, never runs the test cycle, never takes or reads screenshots.
-> 2. **(b) The cloud agent ONLY publishes finished, verified work**: a numbered archive `site-vX.tar.gz` plus its SHA-256, in a fresh, short, focused run per publish. Push `backup/main-<current main sha>` first; verify the SHA-256 and STOP on a mismatch; replace main's content (keep `refs/` and `.nojekyll`); commit as `albucur <albucur@users.noreply.github.com>` with no `--force` and no `--no-verify`; push; follow-up commit updating `STATUS.md`; poll the live URL for HTTP 200 and the new cache name and build label. **Publish only when Alex says "publish".**
-> 3. **(c) Conservative milestones.** Never publish partial milestones; publish completed sections, or when Alex asks. Never leave large amounts of work unsaved.
-> 4. **(d) Backups with SHA-256** in your store after every milestone (archive + `.sha256` + `MANIFEST.txt`); keep the current and the previous 1 to 2, prune older ones only after asking Alex.
-> 5. **(e) Keep the living docs current at every milestone:** STATUS.md, CHANGES.md, PATCH-LIST.md, README.md, docs/HANDOVER.md, docs/OWNER-RULES-LEDGER.md (and README-FIRST.md when the map changes).
-> 6. **(f) No secrets, ever.** Passcodes only as SHA-256 hashes, injected from environment variables by `tools/set_passcodes.sh`; the plaintext is never in any file, log or message; `?demo=<passcode>` is stripped from the URL at once.
-> 7. **(g) Clean publish reporting.** When a publish goes cleanly, tell Alex only: what is live, what changed, the live link, and an iPad test checklist. NO backup branch names, commit SHAs or archive hashes (those go in STATUS.md). Mention them only if something deviated or failed.
-> 8. **(h) Progress pings only at real milestones**, at most every 10 to 20 minutes. Times to Alex in America/New_York (ET), labelled.
-> 9. **(i) Content guardrails:** offline bundled KaTeX 0.16.22 + mhchem, ZERO CDN calls; math delimiters `\(…\)` and `\[…\]` only (never `$$`); the SymPy answer-key gate must pass; extra material is labelled `BONUS:` and nothing else; strict chemical safety (principle only, "never try this"); no rote memorisation; NO multiple-choice Batch Tests; the owner is Alex Bucur.
-> 10. **(j) Art and layout canon:** ONLY Avram has blue hair; draw him only from the canonical refs (kids-character-kit), never from words. Every story panel plus its dialogue fits ONE iPad screen with header and tabs visible; text size is NOT to be changed; navy dark theme; the same tab icons everywhere.
-> 11. **(k) Avram's tie-ins:** ice hockey is the PRINCIPAL personal analogy source (at least one hockey beat per lesson); volleyball and drums are secondary (1 to 2 per chapter); video games are fine.
-> 12. **Approval gates:** Alex approves the plan before content, the script and checkride plan before art, and says "publish" before anything goes live.
+## Live inventory (v1.9.0)
 
----
+| Batch | Release | Bench Files | Bench Runs | Batch Tests | Acid Test | Storeroom records | Specimen Shelf | Story panels | Painterly WebPs |
+|---|---|---|---|---|---|---|---|---|---|
+| I · What Is Stuff? | v1.3.0 | 5 | 5 | 5 | I · Cass Asks | 7 (+1 rink-salt Cold Case filed under IV) | 32 | 54 painted | 8 |
+| II · The Outer Shell | v1.4.0 | 5 | 5 | 5 | II · Cass Asks | 5 | 32 | 50 SVG | 9 |
+| III · Sticking Together | v1.5.0 | 5 | 5 | 5 | III · Cass Asks | 5 | 32 | 50 SVG | 9 |
+| IV · Shape Is Everything | v1.6.0 | 5 | 5 | 5 | IV · Cass Asks | 6 | 32 | 50 SVG | 9 |
+| V · Downhill | v1.7.0 | 5 | 5 | 5 | V · Cass Asks | 5 | 32 | 50 SVG | 9 |
+| VI · Speed Limits | v1.8.0 | 5 | 5 | 5 | VI · Cass Asks | 5 | 32 | 50 SVG | 9 |
+| VII · Acids and Bases | v1.9.0 | 5 | 5 | 5 | VII · Cass Asks | 5 | 32 | 50 SVG | 9 |
 
-## Repo map (what is where)
+## Roadmap (remaining)
+
+| Order | Unit | Target version | State |
+|---|---|---|---|
+| 1 | **Batch VIII · Electron Traffic** | v1.10.0 | Not built. The 9 painterly WebPs are ready on `origin/wip/m8-batch8` |
+| 2 | **Batch IX · Long Chains & Molecules That Heal** | v1.11.0 | Not built; no art yet |
+| 3 | **Finale · The Grand Batch** (The Blank Run, The Final Acid Test, Still on the Bench) | v2.0.0 | Not built; no art yet |
+
+Build only when Alex says go. Publish only on Alex's command.
+
+## Locked standing rules (short form; full text in docs/WORKFLOW-RULES.md and ledger section E)
+
+1. **Swatch C, Apothecary Brass and Midnight Teal:** Void #060E11 · Screen #0B181E · Bench Panel #12242C · Raised #1A323D · Hairline #2B4956 · Burnished Brass #E5A93B (primary action, text #1B1203) · Go Flame Orange #F27430 (Go ring and prompts only) · Stamp Gold #E2C275 · Cass Steel Blue #5AA2E8 (Cass only) · Specimen Verdigris #4FD1B5 · Parchment #F3ECE0 · Text #ECF2F0 · Dim #99B3B8. Fonts Barlow Semi Condensed and IBM Plex Mono (vendored).
+2. **Frame:** fixed 1180 × 820 iPad landscape stage, no page scroll; portrait fallback checked at 768 × 1024.
+3. **16 px font floor everywhere**, including badges, axis labels, subscripts and SVG text. When a chart label would shrink, move it into a 16 px HTML key under the chart.
+4. **Never crop art.** Every picture is made for its exact slot (shipped WebPs: banner, opener, closer 1280 × 720; thumbnails 960 × 720). If a visual cannot be made right, it is not used.
+5. **Native Naming Bible** (THE KITCHEN, BATCHES, BENCH FILES, BENCH RUNS, BATCH TESTS, ACID TESTS, CASS ASKS, RECIPE CODE, APPARATUS, STOREROOM, SPECIMEN SHELF …). **"lesson" is banned in anything the player sees**, as are school words and aviation / physics sister-app carry-overs.
+6. **Player name is dynamic:** `MK.name()`, default "Avi", set by the player. No hard-coded "Avram" in visible text, data or alt text; write `{NAME}` / `{NAME_UC}`.
+7. **Characters:** ice hockey is the player's primary analogy, drums and volleyball secondary. Only the player has blue hair streaks. Never mix the characters up. Faces only from the canonical reference images.
+8. **Batch Tests are never multiple choice.**
+9. **Keep `assets/css/shell.css` untouched.** Batch-specific layout fixes go in that Batch's own `drawersN.js`, scoped to that Batch.
+10. **Clean drawer delegation:** each new `drawersN.js` adds its own Batch tab and hands earlier tabs back to the earlier drawers, so Batch I and every earlier Batch keep working.
+11. **After `python3 tools/gen_pre.py`, always check that `sw.js` still ends with all 3 event handlers** (`install`, `activate`, `fetch`) and the closing of the precache list.
+12. **Backups:** keep exactly two release backups (current and previous) in your persistent store, each with SHA-256 and MANIFEST.
+13. **Publish on Alex's command only**, directly to GitHub with the token in `$MATTER_KITCHEN_GITHUB_TOKEN`. Never print, write or commit the token.
+14. **Check usage between milestones** and stop before the limit.
+15. **Clean publish report:** what is live, what changed, the live link, an iPad checklist. No commit hashes, branch names or archive hashes unless something deviated.
+16. **No secrets, ever.** Passcodes live only as SHA-256 hashes; the plaintext goes in the shell environment only.
+17. Build and test on your own box. Offline only: vendored KaTeX 0.16.22 + mhchem, zero CDN calls, math delimiters \(…\) and \[…\] only.
+
+## Fresh-box bootstrap
+
+```bash
+git clone https://github.com/albucur/matter-kitchen.git /workspace/matter-kitchen
+cd /workspace/matter-kitchen
+git fetch origin
+node -v            # Node is needed by the data dumps; install Node 18+ if missing
+bash tools/setup_box.sh   # creates /workspace/pwenv with sympy + playwright and runs: playwright install chromium
+# If setup_box.sh cannot run, do it by hand:
+#   python3 -m venv /workspace/pwenv
+#   /workspace/pwenv/bin/python -m pip install -r tests/requirements.txt
+#   /workspace/pwenv/bin/python -m playwright install --with-deps chromium
+bash handover/skills/install-kit.sh   # puts the character-kit reference images in /workspace/shared-refs/character-kit/
+```
+
+Do not put the venv or clones in folders named build, dist, out, coverage or target, or in dot-caches; a box replacement wipes those.
+
+## The 13 QA gates (run from the repo root)
+
+Ask Alex for the Demo Mode passcode. Put it in the shell environment for the command only (`MK_DEMO_PASS`), never in a file, log or commit.
+
+```bash
+PY=/workspace/pwenv/bin/python
+$PY tests/verify_answers.py                 # SymPy answer keys          expect 1559/1559
+$PY tools/grep_gates.py                     # banned words, secrets      expect 0 failures
+$PY tools/test_fit.py                       # iPad fit                   expect 8613/8613
+$PY tools/test_contrast.py                  # WCAG AA                    expect 0 failures (426 states)
+$PY tools/test_typefloor.py                 # 16 px floor                expect 0 failures (2400 states)
+MK_DEMO_PASS='[YOUR_DEMO_PASSCODE]' $PY tools/test_v1.py    # Batch I + Demo + offline   expect 1763/1763
+MK_DEMO_PASS='[YOUR_DEMO_PASSCODE]' $PY tools/test_m1a.py   # engine smoke               expect 397/397
+$PY tools/test_ch2.py                       # Batch II                   expect 4179/4179
+$PY tools/test_ch3.py                       # Batch III                  expect 4224/4224
+$PY tools/test_ch4.py                       # Batch IV                   expect 4303/4303
+$PY tools/test_ch5.py                       # Batch V                    expect 4250/4250
+$PY tools/test_ch6.py                       # Batch VI                   expect 4300/4300
+$PY tools/test_ch7.py                       # Batch VII                  expect 4309/4309
+```
+
+The browser suites take several minutes each; run long ones in the background and let them finish (a too-short timeout once cut two suites off just before the end). Look at each new screen once, in landscape and portrait.
+
+## First session checklist (report to Alex before building anything)
+
+1. Clone, read the files listed above, set up the box.
+2. Run the 13 gates and confirm the counts. If a count differs, find out why before touching anything.
+3. Confirm `origin/wip/m8-batch8` exists and holds the 9 Batch VIII WebPs (`git ls-tree -r --name-only origin/wip/m8-batch8 assets/art/batch8/`).
+4. Set up your own store backups: `/cursor/stores/<your-store-id>/backups/matter-kitchen/` (docs/HANDOVER.md, backups section).
+5. Ask Alex for what only he knows: the Demo Mode passcode (shell only), and to add `MATTER_KITCHEN_GITHUB_TOKEN` to your vault if it is not there.
+6. Report back: what you read, your gate counts, and that you are ready. **Wait for Alex's go-ahead** before building Batch VIII.
+
+## Repo map
 
 | Path | What |
 |---|---|
-| **README-FIRST.md** | This file |
-| **docs/WORKFLOW-RULES.md** | The standing workflow rules in full (authority: docs/OWNER-RULES-LEDGER.md) |
-| docs/OWNER-RULES-LEDGER.md | Every owner rule and decision, dated. The authority. |
-| docs/HANDOVER.md | Architecture, lesson anatomy, how to add Chapter II, art pipeline, tests with expected counts, pack and publish, backups |
-| STATUS.md · CHANGES.md · PATCH-LIST.md · README.md | Living docs |
-| docs/plans/ | M0 proposal (.docx), Chapter I script and checkride plan (Markdown, the source the generators read), V1 decision log |
-| docs/art-bluehair-audit.md | Blue-hair canon audit and the p52 / p53 redraw |
-| index.html · toys.html · checkrides.html · deck/ · archive/ · admin/ | Hub and shared pages (RECIPE CODE vault, STOREROOM, Professor console) |
-| chapters/ch1/ | Chapter I: picker, CASS ASKS (ride), lesson library, lessons f1 to f5 |
-| assets/ (js, css, art, vendor/katex) | Engine, styles, 54 panels + 8 thumbnails + cast portraits, offline KaTeX |
-| sw.js | Service Worker (cache name, precache list, regenerated by tools/gen_pre.py) |
-| refs/ | Canonical reference images and model sheets (never delete) |
-| tests/ | SymPy answer-key gate (verify_answers.py) and its data |
-| tools/ | Playwright suites, grep gates, generators, art tools, prompts, contact sheets, and the helper scripts setup_box.sh, run_all_gates.sh, pack_release.sh, verify_archive.sh, set_passcodes.sh |
-| **handover/** | Everything that used to live only on the old box: skills to re-install, planning documents (brief, M0 generator, Chapter I script .docx), representative screenshots, the publish-prompt template, the onboarding prompt. See handover/README.md |
-
-## First session checklist (do these in order; report to Alex before building anything)
-
-1. **Read, in this order:** this file → docs/WORKFLOW-RULES.md → docs/OWNER-RULES-LEDGER.md → STATUS.md → docs/HANDOVER.md → PATCH-LIST.md → docs/plans/V1-DECISION-LOG.md. Skim handover/plans/matter-kitchen-brief.md (the original operating manual; it calls the owner "Gerry", a placeholder: he is **Alex Bucur**).
-2. **Clone** to your box: `git clone https://github.com/albucur/matter-kitchen.git /workspace/matter-kitchen` (public; no token needed to read). Do releases from a clean clone (e.g. `/workspace/mk-vN`), never in a folder named build, dist, out, coverage or target.
-3. **Set up tools:** `bash tools/setup_box.sh` (creates the venv `/workspace/pwenv` with Playwright and SymPy and installs headless Chromium; needs python3, node and network). If you cannot install Chromium, tell Alex; do not skip the browser suites.
-4. **Run every gate and confirm the counts.** Ask Alex for the Demo passcode (only he knows it); put it in your shell environment only, for that command, never in a file:
-   `MK_DEMO_PASS='<passcode from Alex>' bash tools/run_all_gates.sh`
-   Expected for v1.2 / v1.2.1:
-
-   | Gate | Expected |
-   |---|---|
-   | tests/verify_answers.py (SymPy, node needed) | 359 passed, 0 failed |
-   | tools/test_fit.py (iPad fit, 3 sizes) | 5823 passed, 0 failed |
-   | tools/test_v1.py (4 viewports, online and offline, Demo checks) | 1759 passed, 0 failed |
-   | tools/test_m1a.py (engine smoke) | 397 passed, 0 failed |
-   | tools/test_contrast.py (WCAG AA) | 0 failures (38 page states) |
-   | tools/grep_gates.py | all content gates 0; Professor hash empty; Demo hash is a SHA-256 hex; plaintext passcode 0 |
-
-   If a count differs, stop and find out why before touching anything (docs/HANDOVER.md section 9 lists each suite and its flags).
-5. **Re-install the skills** from handover/skills/ with your skill tool (see handover/skills/README.md): **kids-character-kit** first (and run `bash handover/skills/install-kit.sh`, which puts its reference images, including the two canonical Avram images copied from `refs/`, in `/workspace/shared-refs/character-kit/` so the skill's paths work), then alex-mentor-voice. They hold the canonical Avram look and Alex's teaching voice.
-6. **Read the ledger and the rules again** (yes, again). Then check your image tool: it must accept reference images (up to 5 per call). If it cannot, stop and tell Alex; Avram's face is never drawn from words.
-7. **Set up your own store backups** (docs/HANDOVER.md section 11): create `/cursor/stores/<your-store-id>/backups/matter-kitchen/`, and pack the current tree with `bash tools/pack_release.sh` to a `v1.2.1/` folder there (archive + .sha256 + MANIFEST) so you have a verified baseline. Record the SHA-256 in STATUS.md.
-8. **Ask Alex for what only he knows:** the Demo passcode; whether a cloud-agent / GitHub publish route is available on this account and which repo access it has; whether Professor mode's passcode is ready (he deferred it until there are saved games and scores to watch); the results of his iPad checks (STATUS.md list); what to build next.
-9. **Report back to Alex before building anything:** what you read, your gate counts, and your proposed first step. Wait for his answer.
-
-## What's next
-
-- **Milestone 2: Chapter II "The Outer Shell"** (unlock: the Element Map, derived, never memorised). Lessons II.1 Fingerprints of Light, II.2 Mendeleev's Gaps, II.3 Moseley's Numbers, II.4 Shell Stacker, II.5 Size and Greed (STRETCH); toys SPECTRUM SLEUTH, GAP HUNTER, SHELL STACKER, TREND RACER. Follow the per-chapter recipe in docs/HANDOVER.md section 7: script and CASS ASKS plan first, for Alex's approval; then art (new historical model sheets: Bunsen, Kirchhoff, Mendeleev, Moseley), then build, QA, docs, archive. Chapters III to IX and the Finale follow, one milestone each, in the order of the M0 proposal.
-- **Professor mode** stays locked until Alex provides its passcode (PATCH-LIST 6). He wants it once there are saved games and scores to watch.
-- **Open patches:** PATCH-LIST.md (art reroll candidates p19, p41, a2; cold-case buttons that point to the hub until Chapters IV and V exist; Alex's iPad checks; second art backup on a staging branch).
-- **Never publish partial work.** Each chapter ships complete, and only after Alex says "publish".
+| README-FIRST.md · STATUS.md · CHANGES.md · PATCH-LIST.md · README.md | Entry point and living docs |
+| docs/ | WORKFLOW-RULES.md, OWNER-RULES-LEDGER.md, HANDOVER.md, MASTER-SCRIPT-AND-ART-PLAN.md, CHARACTER-GUIDE.md, CURRICULUM-OUTLINE.md, art-bluehair-audit.md, plans/ |
+| index.html | THE KITCHEN (home): Batch panes, player name, DEMO MODE, build label |
+| chapters/ch1 … ch7/ | One folder per Batch: landing page (index.html), Acid Test (ride.html, ride-data.js), library (chNlib.js, chN.css, chN-data.js, chN-keys.js), Bench Files f1 to f5 (index.html, story.js, toys.js, field.js) |
+| deck/ · archive/ · admin/ · toys.html · checkrides.html | RECIPE CODE vault, STOREROOM (archive/records.js), Professor console, indexes |
+| assets/js/ | Engine: store, name, ui, kitchen, frame, drawers.js (Batch I) … drawers7.js (Batch VII), deck, ride, save, admin, icons |
+| assets/css/ | theme.css (Swatch C tokens), shell.css (shared frame; keep untouched), page styles |
+| assets/art/batch1 … batch7/ | Exact-slot painterly WebPs per Batch |
+| assets/art/ch1 … ch7/ | Story panels and Storeroom illustrations |
+| assets/vendor/katex · assets/fonts | Offline KaTeX + mhchem, vendored fonts |
+| sw.js | Service worker: cache name and precache list (tools/gen_pre.py) |
+| refs/ | Canonical Avram references, model sheets, style swatch, refs/character-kit/ |
+| tests/ · tools/ | SymPy gate, Playwright suites, grep gates, generators, setup / pack scripts |
+| handover/ | Skills to re-install, planning documents, screenshots, older prompts |

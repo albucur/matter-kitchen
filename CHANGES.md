@@ -1,5 +1,21 @@
 # Matter Kitchen · CHANGES
 
+## Zero-start handover refresh (Dec 29, 2026 ET, docs and reference images only; app unchanged, cache stays mk-v1.9)
+- README-FIRST.md, STATUS.md and docs/HANDOVER.md rewritten for v1.9.0; docs/WORKFLOW-RULES.md and docs/OWNER-RULES-LEDGER.md gained dated v1.9.0 sections; README.md brought up to date; handover/ONBOARDING-PROMPT.md replaced with the v1.9.0 zero-start prompt.
+- Added docs/MASTER-SCRIPT-AND-ART-PLAN.md, docs/CHARACTER-GUIDE.md and refs/character-kit/.
+
+## v1.9.0 · Batch VII · Acids and Bases (Dec 29, 2026 ET, published on main)
+- New Batch VII: landing page, 5 Bench Files (VII.1 What Makes It Sour?, VII.2 A Ladder of Tens, VII.3 Strong Is Not Concentrated, VII.4 The Shock Absorber, VII.5 The Turning Point), 5 Bench Runs, 5 non-multiple-choice Batch Tests, Acid Test VII · Cass Asks, 5 Storeroom records, 10 Recipe Code cards, drawers7.js (32 Specimen Shelf cards, blood-breath loop in Apparatus, seven-way Batch I–VII switch).
+- 9 exact-slot painterly WebPs in assets/art/batch7; 50 story SVGs and 15 Storeroom SVGs in assets/art/ch7. Cache mk-v1.9, label "build v1.9".
+- Fixes: KaTeX escapes in Batch VII Recipe Code cards, Acid Test VII item schema, portrait header wrap on long VII.x titles, sw.js handlers restored after precache regeneration, type-floor suite ending restored.
+- Gates: verify_answers 1559/1559 · test_ch7 4309/4309 · test_ch6 4300/4300 · test_ch5 4250/4250 · test_ch4 4303/4303 · test_ch3 4224/4224 · test_ch2 4179/4179 · test_v1 1763/1763 · test_m1a 397/397 · test_fit 8613/8613 · test_contrast 0 failures (426 states) · test_typefloor 0 failures (2400 states) · grep_gates 0 failures (232 shipped files).
+
+## v1.8.0 · Batch VI · Speed Limits (Dec 24, 2026 ET, published on main)
+- New Batch VI: landing page, 5 Bench Files (VI.1 Collisions, VI.2 The Hill, VI.3 A Shortcut Over the Hill, VI.4 The Count Pushes Back, VI.5 Bread From Air), 5 Bench Runs, 5 non-multiple-choice Batch Tests, Acid Test VI · Cass Asks, 5 Storeroom records, drawers6.js (32 Specimen Shelf cards, tagged-atom tracker in Apparatus).
+- 9 exact-slot painterly WebPs in assets/art/batch6; 50 story SVGs and 15 Storeroom SVGs in assets/art/ch6. Cache mk-v1.8, label "build v1.8".
+- Gates: verify_answers 1308/1308 · test_ch6 4300/4300 · test_ch5 4250/4250 · test_ch4 4303/4303 · test_ch3 4224/4224 · test_ch2 4179/4179 · test_v1 1763/1763 · test_m1a 397/397 · test_fit 8148/8148 · test_contrast 0 failures (370 states) · test_typefloor 0 failures (2104 states) · grep_gates 0 failures (204 shipped files).
+
+
 ## v1.7.0 · Batch V · Downhill (Dec 24, 2026 ET, published on main)
 - New Batch V: landing page, 5 Bench Files (V.1 Who Runs Out First, V.2 Keeping Score of Heat, V.3 Every Road, Same Height, V.4 The Messy Side, V.5 Stealing Oxygen), 5 interactive Bench Runs, 5 non-multiple-choice Batch Tests, Acid Test V · Cass Asks, Storeroom records, Apparatus, 32 Specimen Shelf cards.
 - 9 exact-slot painterly WebP visuals in assets/art/batch5 (banner, opener, closer, 6 thumbnails).

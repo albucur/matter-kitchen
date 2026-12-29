@@ -1,5 +1,189 @@
 # Matter Kitchen · HANDOVER (zero start)
 
+**Rewritten Dec 29, 2026 (ET) for v1.9.0.** For a Grok Bot on a different account with no memory, no skills, no box files and no history. Start with README-FIRST.md, then docs/WORKFLOW-RULES.md, docs/OWNER-RULES-LEDGER.md and STATUS.md, then this file. Where older documents in this repo (handover/, docs/plans/, older sections of CHANGES.md) describe v1.2, the navy theme, cropping art sheets or a cloud-agent publish step, **this file and the ledger's newest sections win**.
+
+## Contents
+1. Current state · 2. Links, people, identity · 3. Rules that matter most · 4. Repo layout · 5. Architecture · 6. Anatomy of a Batch · 7. How to add the next Batch (Batch VIII) · 8. Art · 9. Character references · 10. Fresh-box setup and the 13 QA gates · 11. Release, publish and backups · 12. Passcodes and secrets · 13. Roadmap · 14. Glossary · Appendix: historical handover notes (v1.2.1)
+
+## 1. Current state
+
+- **v1.9.0 is live on `main`**: Batches I to VII published. Cache `mk-v1.9`, label "build v1.9", 810 precached files. All 13 QA gates at 0 failures (STATUS.md has every count).
+- **Next: Batch VIII · Electron Traffic (v1.10.0).** The 9 exact-slot painterly WebPs are already on the remote branch `origin/wip/m8-batch8` under `assets/art/batch8/`. **Do not regenerate them.**
+- Then Batch IX · Long Chains & Molecules That Heal (v1.11.0) and Finale · The Grand Batch (v2.0.0).
+- Full scripts and art briefs: **docs/MASTER-SCRIPT-AND-ART-PLAN.md**.
+
+## 2. Links, people, identity
+
+- Repo (public): https://github.com/albucur/matter-kitchen · Live: https://albucur.github.io/matter-kitchen/index.html (GitHub Pages from `main`, root, `.nojekyll`; not Vercel). Batch pages: `/chapters/chN/index.html`.
+- **Owner: Alex Bucur.** He decides what gets built and when it is published. Usage-conscious: no wasteful reruns, progress notes only at real milestones (every 10 to 20 minutes at most). Times in America/New_York (ET).
+- **Learner:** Alex's son, about 14. In the app he is the player, default name **Avi**, which the player can change. Never hard-code "Avram" in anything the player sees.
+- Git identity for every commit: `albucur <albucur@users.noreply.github.com>`.
+- Push: `GIT_TERMINAL_PROMPT=0 git push "https://x-access-token:${MATTER_KITCHEN_GITHUB_TOKEN}@github.com/albucur/matter-kitchen.git" <branch>`. The token lives only in the environment variable. Never print it, write it to a file, or put it in a remote URL saved in `.git/config`.
+
+## 3. Rules that matter most
+
+Full text: docs/WORKFLOW-RULES.md and docs/OWNER-RULES-LEDGER.md (authority). The locked list:
+
+1. Swatch C, Apothecary Brass and Midnight Teal (hexes in README-FIRST.md and ledger section E).
+2. Fixed 1180 × 820 landscape frame, no page scroll; portrait fallback checked at 768 × 1024.
+3. 16 px font floor everywhere (tools/test_typefloor.py). Chart labels that would shrink go into a 16 px HTML key under the chart.
+4. Never crop art; exact-slot images only (banner, opener, closer 1280 × 720; thumbnails 960 × 720 as shipped).
+5. Native Naming Bible; "lesson" banned in player-facing text; no school words; no aviation / physics carry-overs; no hard-coded "Avram".
+6. Player name dynamic: `MK.name()`, default "Avi".
+7. Ice hockey is the primary analogy; drums and volleyball secondary. Only the player has blue hair streaks; never mix characters up (docs/CHARACTER-GUIDE.md).
+8. Batch Tests are never multiple choice.
+9. Keep `assets/css/shell.css` untouched; scope Batch-specific layout fixes to that Batch's `drawersN.js`.
+10. Clean `drawersN.js` delegation: the new file adds its own Batch tab to Apparatus and Specimen Shelf and passes earlier tabs to the previous drawers, so Batch I and all earlier Batches keep working.
+11. After `python3 tools/gen_pre.py`, check `sw.js` still has all 3 event handlers (`install`, `activate`, `fetch`) after `/*PRE-END*/`.
+12. Keep exactly two release backups in your persistent store.
+13. Publish on Alex's command only.
+14. Check usage between milestones; stop before the limit.
+15. Clean publish report without commit hashes.
+16. No secrets in any file.
+
+## 4. Repo layout
+
+| Path | What |
+|---|---|
+| README-FIRST.md, STATUS.md, CHANGES.md, PATCH-LIST.md, README.md | Entry point and living docs |
+| docs/ | WORKFLOW-RULES.md, OWNER-RULES-LEDGER.md, HANDOVER.md, MASTER-SCRIPT-AND-ART-PLAN.md, CHARACTER-GUIDE.md, CURRICULUM-OUTLINE.md, art-bluehair-audit.md, plans/ (M0 proposal, Batch I script and plan, V1 decision log) |
+| index.html | THE KITCHEN home: Batch panes, player name, DEMO MODE, build label |
+| chapters/ch1/ … chapters/ch7/ | One folder per live Batch (see section 6) |
+| deck/, archive/, admin/, toys.html, checkrides.html | RECIPE CODE vault, STOREROOM (`archive/records.js`), Professor console, indexes |
+| assets/js/ | store.js (save model, `MK_BUILD`), name.js (`MK.name()`), ui.js, kitchen.js, frame.js, drawers.js (Batch I) … drawers7.js (Batch VII), deck*.js, ride*.js, save*.js, admin*.js, icons.js, math.js, units.js, chapters.js (Batch table: set `built:true` when a Batch ships) |
+| assets/css/ | theme.css (Swatch C tokens), **shell.css (shared frame; do not edit)**, shared and page styles |
+| assets/art/batchN/ | Painterly WebPs: banner, opener, closer, thumb-…1 to 5, thumb-acid |
+| assets/art/chN/ | Story panels (`fK-pN.svg`; Batch I uses painted JPGs) and Storeroom art (`rec-*`) |
+| assets/vendor/katex/, assets/fonts/ | Offline KaTeX 0.16.22 + mhchem and fonts |
+| sw.js | Service worker, cache name, precache list between `/*PRE-START*/` and `/*PRE-END*/` |
+| refs/ | refs/avram-arena-drums.png, refs/avram-bunk-stretch.png (canonical player refs), model sheets, style swatch, **refs/character-kit/** |
+| tests/ | verify_answers.py + verify_ch2 … verify_ch7.py, dump_chN.js, constants.json, answer-keys/ |
+| tools/ | Playwright suites (test_fit, test_contrast, test_typefloor, test_v1, test_m1a, test_ch2 … test_ch7), grep_gates.py, visible_strings.py, gen_pre.py, setup_box.sh, run_all_gates.sh (older subset), pack_release.sh, verify_archive.sh, set_passcodes.sh |
+| handover/ | Skills to re-install, planning documents, screenshots, older prompts. Not served by the app |
+
+## 5. Architecture
+
+- **100 % static, no build step.** Plain HTML with script tags.
+- **Frame:** Swatch C frame (theme.css + shell.css): 64 px top bar, art column, scrolling text column, 64 px Bench Instructions bar with the Go ring; portrait fallback stacks them.
+- **Service worker:** stale-while-revalidate for same-origin GETs. On every release that changes served files, bump `const CACHE = 'mk-vX.Y'` in sw.js and `MK_BUILD` in assets/js/store.js together (v1.9.0 uses `mk-v1.9` / `v1.9`), run `python3 tools/gen_pre.py`, then **check the tail of sw.js**: the `install`, `activate` and `fetch` handlers must all still be there. In v1.9.0 a bad regeneration dropped them and the offline checks hung.
+- **Save model:** localStorage `mk.v1`; UI prefs `mk.ui.v1`; `REQ` in store.js lists the Bench Files each Batch needs. Writes are refused in Professor or Demo mode.
+- **Math:** assets/js/math.js, vendored KaTeX + mhchem, delimiters \(…\) and \[…\] only, \ce{} for equations. In JSON data files every backslash must be doubled; in v1.9.0 single backslashes in Batch VII Recipe Code cards broke KaTeX.
+- **Drawers:** Apparatus and Specimen Shelf are drawers. `drawers.js` holds Batch I; each later `drawersN.js` wraps `window.MKDrawers`, adds its Batch tab and delegates the other tabs to the previous module. Load order on pages matters; keep it.
+- **Modes:** Demo Mode (hub button or `?demo=` link, stripped at once) and Professor Mode, both gated by SHA-256 hashes in assets/js/admin.js.
+
+## 6. Anatomy of a Batch
+
+Each Batch N (folder `chapters/chN/`) has:
+- **Landing page** `index.html`: banner, opener, 5 Bench File tiles with thumbnails, Acid Test tile, Storeroom records, closer.
+- **5 Bench Files** `f1/` … `f5/`, each with tabs STORY · BENCH RUN (toys.js) · RECIPE CODE · BATCH TEST (field.js) · BATCH NOTES. Story: 10 panels per Bench File in Batches II to VII (50 scientific SVG panels per Batch); Batch I has 54 painted panels.
+- **5 Bench Runs**, interactive, failable, with orders, par and stars.
+- **5 Batch Tests**, never multiple choice.
+- **Acid Test N · Cass Asks**: `ride.html` + `ride-data.js`, 30 items in 4 tiers. Items must use the engine's field names (in v1.9.0 Acid Test VII items used a wrong schema and Commit items lacked their bar sims).
+- **Storeroom**: 5 records per Batch (Batch I: 7, plus the rink-salt Cold Case filed under Batch IV), in `archive/records.js`, with 15 SVGs (thumb + 2 panels each).
+- **Recipe Code cards** in `assets/js/deck-data.js`.
+- **Apparatus and Specimen Shelf**: `assets/js/drawersN.js`, 32 Specimen Shelf cards per Batch, one live Apparatus diagram.
+- **Art**: 9 painterly WebPs in `assets/art/batchN/` (Batch I has 8).
+- **Batch table** entry in `assets/js/chapters.js` with `built:true`.
+
+## 7. How to add the next Batch (Batch VIII · Electron Traffic, v1.10.0)
+
+Only after Alex says go.
+1. **Branch from current `main`**: `git checkout main && git pull && git checkout -b wip/m8-batch8-build` (or reuse a new name). Do **not** merge `origin/wip/m8-batch8`: it was cut from the v1.7.0 line and lacks Batches VI and VII. Copy only the art:
+   `git checkout origin/wip/m8-batch8 -- assets/art/batch8/`
+   Confirm 9 files: banner, opener, closer (1280 × 720), thumb-viii1 … thumb-viii5, thumb-acid (960 × 720).
+2. **Read the spec**: docs/MASTER-SCRIPT-AND-ART-PLAN.md, Batch VIII in Section 3 (Bench Files VIII.1 Follow the Electron, VIII.2 Who Wants Them More?, VIII.3 The Pile, VIII.4 Running It Backwards, VIII.5 The Sacrificial Shield; Acid Test VIII), Section 4 (Storeroom dossiers), Section 5 (Bench Runs: Electron Tracker, Metal Ladder, Cell Builder, Plating Bath, Hull Bench; Apparatus: standard-potential scale), Section 6 (art manifest).
+3. **Use Batch VII as the template**: copy the structure of `chapters/ch7/` to `chapters/ch8/`, `drawers7.js` to `drawers8.js` (eight-way Batch I–VIII switch, delegation intact), and follow how Batch VII was wired into index.html, chapters.js, deck-data.js, archive/records.js, toys.html, checkrides.html and the page script lists.
+4. **Scientific SVGs**: 50 story panels and 15 Storeroom SVGs in `assets/art/ch8/`, labelled in live text, 16 px floor.
+5. **Wire the home pane** for Batch VIII and bump cache and label to `mk-v1.10` / `v1.10` at release.
+6. **Tests**: add `tests/verify_ch8.py` into verify_answers.py, `tests/dump_ch8.js`, `tools/test_ch8.py` (copy test_ch7.py and point every path, progress key, record and home pane at Batch VIII), and extend test_fit, test_contrast and test_typefloor to the ch8 routes and drawer states. Update build-label expectations in the regression suites.
+7. **Run all gates** (14 once test_ch8 exists), look at every new screen in landscape and portrait, fix, rerun.
+8. Update living docs, pack the release backup, rotate to two backups, push the work branch, and publish to `main` only on Alex's command.
+
+## 8. Art
+
+- **Current canon (since v1.3):** Swatch C mood, painterly and real, nothing cartoonish. Every image is made for its exact slot at its exact size. **Never crop, never slice sheets, never stretch.** No text inside images. If a visual cannot be made right, it is not used.
+- Story panels and Storeroom illustrations in Batches II to VII are scientific SVGs; banners, openers, closers and thumbnails are painterly WebPs.
+- Molecules and structures are drawn by code (image generators get bonds and angles wrong).
+- Characters only from the canonical references (section 9). Only the player has blue hair streaks. Historical figures use historical model sheets only.
+- Batch VIII art is done (on `wip/m8-batch8`). Batch IX and Finale art is not made yet; make it at exact slot sizes when those Batches are built.
+- The older "crop sheets" pipeline in the appendix is history from v1; do not use it.
+
+## 9. Character references
+
+- **Guide:** docs/CHARACTER-GUIDE.md.
+- **Kit in the repo:** refs/character-kit/ (README.md, avram/canonical/, yohan/canonical/, both/). The two canonical player images are also at refs/avram-arena-drums.png and refs/avram-bunk-stretch.png.
+- **Model sheets:** refs/model-sheet-avram.jpg, model-sheet-cass.jpg, model-sheet-mo-cubey.jpg, model-sheet-hist-a.jpg, model-sheet-hist-b.jpg.
+- **Skill copy:** handover/skills/kids-character-kit/ (SKILL.md + refs). `bash handover/skills/install-kit.sh` installs the kit into /workspace/shared-refs/character-kit/ where the skill expects it.
+- Key rules: ice hockey first, then drums and volleyball; only the player (Avi) has blue hair streaks; never mix the characters up; never draw a face from words.
+
+## 10. Fresh-box setup and the 13 QA gates
+
+```bash
+git clone https://github.com/albucur/matter-kitchen.git /workspace/matter-kitchen
+cd /workspace/matter-kitchen && git fetch origin
+node -v                                   # install Node 18+ if missing
+bash tools/setup_box.sh                   # /workspace/pwenv: sympy + playwright; playwright install chromium
+bash handover/skills/install-kit.sh
+```
+Manual setup if needed: `python3 -m venv /workspace/pwenv && /workspace/pwenv/bin/python -m pip install -r tests/requirements.txt && /workspace/pwenv/bin/python -m playwright install --with-deps chromium`.
+
+Run from the repo root. Ask Alex for the Demo Mode passcode and pass it only as `MK_DEMO_PASS` in the shell environment.
+
+| # | Command | Expected for v1.9.0 |
+|---|---|---|
+| 1 | `/workspace/pwenv/bin/python tests/verify_answers.py` | 1559 passed, 0 failed |
+| 2 | `/workspace/pwenv/bin/python tools/grep_gates.py` | 0 failures (232 shipped files) |
+| 3 | `/workspace/pwenv/bin/python tools/test_fit.py` | 8613 passed, 0 failed |
+| 4 | `/workspace/pwenv/bin/python tools/test_contrast.py` | 0 failures (426 states) |
+| 5 | `/workspace/pwenv/bin/python tools/test_typefloor.py` | 0 failures (2400 states) |
+| 6 | `MK_DEMO_PASS='[YOUR_DEMO_PASSCODE]' /workspace/pwenv/bin/python tools/test_v1.py` | 1763 passed, 0 failed |
+| 7 | `MK_DEMO_PASS='[YOUR_DEMO_PASSCODE]' /workspace/pwenv/bin/python tools/test_m1a.py` | 397 passed, 0 failed |
+| 8 | `/workspace/pwenv/bin/python tools/test_ch2.py` | 4179 passed, 0 failed |
+| 9 | `/workspace/pwenv/bin/python tools/test_ch3.py` | 4224 passed, 0 failed |
+| 10 | `/workspace/pwenv/bin/python tools/test_ch4.py` | 4303 passed, 0 failed |
+| 11 | `/workspace/pwenv/bin/python tools/test_ch5.py` | 4250 passed, 0 failed |
+| 12 | `/workspace/pwenv/bin/python tools/test_ch6.py` | 4300 passed, 0 failed |
+| 13 | `/workspace/pwenv/bin/python tools/test_ch7.py` | 4309 passed, 0 failed |
+
+Each suite writes a report beside it (`tools/*-report.txt`, `tests/verify_answers-report.txt`) and screenshots to tools/shots/ (git-ignored). Suites can run in parallel waves, but give each one enough time to finish. `tools/run_all_gates.sh` is an older runner that covers only part of the list; run the 13 commands above.
+
+## 11. Release, publish and backups
+
+1. All gates green; docs current; cache and label bumped together; `gen_pre.py` run and the 3 sw.js handlers checked.
+2. **Pack a backup** into your own store: `bash tools/pack_release.sh <version> "<what is in it>" /cursor/stores/<your-store-id>/backups/matter-kitchen/v<version>` gives `site-v<version>.tar.gz`, `.sha256`, `MANIFEST.txt`. Verify with `sha256sum -c`.
+3. **Rotate:** keep exactly two release backups (current and previous). The previous account kept v1.8.0 and v1.9.0; those live in its own store, which you cannot reach, so pack your own baseline of v1.9.0 first.
+4. **Publish only when Alex says so.** Merge the finished work branch into `main`, commit as `albucur <albucur@users.noreply.github.com>`, no force push, and push `main` with the token command in section 2. Push work-in-progress to `wip/` branches as you go so nothing is lost.
+5. Poll the live URL until it returns HTTP 200 and sw.js shows the new cache name; check the Batch page.
+6. **Report cleanly:** what is live, what changed, live links, an iPad checklist. No commit hashes unless something deviated.
+
+## 12. Passcodes and secrets
+
+- Passcodes are stored only as SHA-256 hashes in assets/js/admin.js. The plaintext is never in any file, PDF, log, commit or message.
+- The Demo Mode passcode is known only to Alex. Ask him; use it only as `MK_DEMO_PASS` in the shell.
+- `tools/grep_gates.py` fails on secret-looking tokens and on a plaintext passcode in a passcode context.
+- The GitHub token is only `$MATTER_KITCHEN_GITHUB_TOKEN` in the environment.
+
+## 13. Roadmap
+
+| Unit | Version | State |
+|---|---|---|
+| Batches I to VII | v1.3.0 to v1.9.0 | Live |
+| Batch VIII · Electron Traffic | v1.10.0 | Next; 9 WebPs ready on `origin/wip/m8-batch8` |
+| Batch IX · Long Chains & Molecules That Heal | v1.11.0 | Not started |
+| Finale · The Grand Batch | v2.0.0 | Not started |
+
+## 14. Glossary
+
+THE KITCHEN: home · BATCH: a chapter · BENCH FILE: a unit inside a Batch · BENCH RUN: the interactive experiment (its goals are ORDERS) · BATCH TEST: short non-multiple-choice task · ACID TEST · CASS ASKS: the Batch exam (tiers Kitchen Bench, Foundry, Refinery, Kiln / Reactor) · RECIPE CODE: rules and equations cards (Lite / Deep Code) · APPARATUS: live diagrams drawer · SPECIMEN SHELF: molecules, substances, glassware drawer · STOREROOM, COLD CASES: records · MATERIAL UNLOCKED: the reward card · FINALE · THE GRAND BATCH: The Blank Run, The Final Acid Test, Still on the Bench · Saltmarsh Landing: the colony · Cubey: hidden salt crystal.
+
+---
+
+# Appendix: historical handover notes (v1.2.1 and v1.3 notes, kept for reference)
+
+The text below is the previous handover. It describes the v1.2 era (Chapter I only, navy theme, sheet cropping, cloud-agent publishing). Use it only for background.
+
+# Matter Kitchen · HANDOVER (zero start)
+
 ## v1.3 work in progress (Dec 24, 2026 ET): frame and THE KITCHEN
 
 Done: rules and docs; Batch table (nine Batches and the Grand Batch); Swatch C tokens and local fonts; framed home (index.html, assets/js/kitchen.js); name, pop-up, back trail, toast, sound and units modules; 16 px floor on every page; wording gates.

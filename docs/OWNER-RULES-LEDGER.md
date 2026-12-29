@@ -86,3 +86,22 @@ Every owner rule and decision, dated (ET). New rules are added the same day. The
 10. **Backups:** keep two store backups (current and previous), each with SHA-256 and manifest.
 11. **Publishing:** direct to GitHub with the fine-grained token in the environment variable MATTER_KITCHEN_GITHUB_TOKEN, on the owner's command. The token is never printed or written to any file. This replaces the cloud-agent publish step. For the overnight run of Dec 23 to 24 the owner ordered tested versions pushed as work progresses and the final version published.
 12. **Milestones** are reasonably sized and numbered; check usage before each new batch of work and stop at about 80 per cent. Decisions taken without the owner go in one Morning Report.
+
+## F. Zero-start handover at v1.9.0 (Dec 29, 2026 ET)
+
+State recorded: **v1.9.0 live on `main`**, Batches I to VII published; cache `mk-v1.9`; 810 precached files; all 13 QA gates at 0 failures. Next: Batch VIII · Electron Traffic (v1.10.0), whose 9 painterly WebPs are already on `origin/wip/m8-batch8`; then Batch IX · Long Chains & Molecules That Heal (v1.11.0) and Finale · The Grand Batch (v2.0.0).
+
+Alex asked (Dec 29, 2026) for a zero-start handover for a bot on another account with no context and no files, with everything pushed to GitHub and the status and read-me-first files current. Alex confirmed that reference photos and character kits may be kept in the repo.
+
+Rules confirmed in practice while building Batches II to VII (these restate and extend section E; nothing in E is dropped):
+
+1. Portrait fallback is checked at 768 × 1024 alongside the fixed 1180 × 820 landscape frame.
+2. 16 px floor: chart labels that would shrink move into a 16 px HTML key under the chart (first done for the V.2 Fuel Trial).
+3. `assets/css/shell.css` stays untouched; Batch-specific layout fixes live in that Batch's own drawersN.js, scoped to that Batch (portrait Specimen Shelf uses 3 columns).
+4. Each new drawersN.js delegates earlier Batch tabs to the earlier drawers, so Batch I and all earlier Batches keep working.
+5. After `python3 tools/gen_pre.py`, check that sw.js still has its install, activate and fetch handlers.
+6. Pre-built art on a `wip/` branch is reused, never regenerated.
+7. Keep exactly two release backups in the persistent store.
+8. Publish on Alex's command only; clean publish reports carry no commit hashes.
+9. Check usage between milestones and stop before the limit.
+10. No secret, token or plaintext passcode in any committed file, PDF, report or prompt.
