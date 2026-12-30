@@ -68,3 +68,23 @@ Owner note: AI-generated night scenes and dark interiors were coming out too dar
 | `thumb-acid.webp` | 23.0 | 67.3% | 56.3 | 27.7% | regenerated only |
 
 **Known note:** thumb-f1.webp still shows faint marks on the map that can read as pseudo-lettering, carried over from the original; the map was meant to have no words. Worth a look before bolt-in.
+
+## Brightness pullback (owner feedback 2026-12-30)
+
+Owner feedback: the night-for-day relight was "a bit overdone in brightness". The relit images were pulled back to be darker and moodier while staying readable. This is not a return to the old near-black.
+
+**Method.** These slots were regenerated and then lightly graded, and the pre-grade regenerated files were not kept, so the pullback was applied to the delivered first-relight files. A gentle midtone pull-down uses the same luminance-curve family as the lift grade, with gamma above 1, solved per image so the saved file lands at median 46.5. The curve eases back to the unchanged image between luminance 0.28 and 0.53, so the black point and the warm lantern highlights stay as they were in the first relight. Hue is kept by scaling the channels together. RGB WebP quality 90 method 6, same filenames and exact sizes, nothing cropped.
+
+**New target:** median luma about 45-48, with roughly 30-45% of pixels below luma 40 (Rec. 709, measured on the saved files).
+
+**Result:** pullback median 46.5-46.5 (first relight 55.2-58.3); 33.3% to 42.0% of pixels below 40. In the table below, "Original" is the dark pre-relight art, and "First relight" is the delivered night-for-day version before this pullback.
+
+| File | Original median | First relight median | First relight %<40 | Pullback median | Pullback mean | Pullback %<40 | Pull-down gamma |
+|---|---|---|---|---|---|---|---|
+| `finale/banner.webp` | 16.2 | 56.8 | 10.9% | 46.5 | 58.3 | 33.3% | 1.134 |
+| `finale/closer.webp` | 36.0 | 56.1 | 28.1% | 46.5 | 60.0 | 41.7% | 1.126 |
+| `finale/opener.webp` | 15.8 | 56.2 | 15.5% | 46.5 | 53.2 | 34.5% | 1.127 |
+| `finale/thumb-acid.webp` | 23.0 | 56.3 | 27.7% | 46.5 | 72.8 | 42.0% | 1.128 |
+| `finale/thumb-f1.webp` | 18.1 | 55.2 | 22.9% | 46.5 | 71.6 | 40.0% | 1.113 |
+| `finale/thumb-f2.webp` | 16.2 | 58.3 | 17.2% | 46.5 | 56.1 | 38.3% | 1.156 |
+| `finale/thumb-f3.webp` | 20.5 | 55.6 | 27.6% | 46.5 | 67.3 | 40.6% | 1.117 |
