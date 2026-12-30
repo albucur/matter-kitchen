@@ -92,10 +92,17 @@
         { f: 4, code: 'VIII.4', title: 'Running It Backwards', toy: 'PLATING BATH', field: 'Plating Run', thumb: 'assets/art/batch8/thumb-viii4.webp' },
         { f: 5, code: 'VIII.5', title: 'The Sacrificial Shield', stretch: true, toy: 'HULL BENCH', field: 'Refit Plan', thumb: 'assets/art/batch8/thumb-viii5.webp' }
       ] },
-    { n: 9, roman: 'IX', title: 'Long Chains and Molecules That Heal', status: 'soon', icon: 'chain', zone: ['food', 'shelter', 'health'], material: 'Fibres and medicine', jars: ['FIBRES', 'MEDICINE'],
+    { n: 9, roman: 'IX', title: 'Long Chains and Molecules That Heal', status: 'open', built: true, icon: 'chain', zone: ['food', 'shelter', 'health'], material: 'Fibres and medicine', jars: ['FIBRES', 'MEDICINE'],
+      banner: 'assets/art/batch9/banner.webp', opener: 'assets/art/batch9/opener.webp', closer: 'assets/art/batch9/closer.webp',
       arc: 'Nets and ropes are failing, and an infection is spreading.',
-      people: 'Wöhler · Kekulé · Carothers · Fleming · Hodgkin',
-      lessons: ["Carbon's Four Arms", 'Handles', 'Giant Chains', 'Lock and Key', 'Seeing, Then Designing'] },
+      people: 'Wöhler · Staudinger · Carothers · Kwolek · Fleming · Florey · Chain · Heatley · Hodgkin · Elion · Hitchings',
+      lessons: [
+        { f: 1, code: 'IX.1', title: "Carbon's Four Arms", toy: 'ISOMER BUILDER', field: 'All the Wirings', thumb: 'assets/art/batch9/thumb-ix1.webp' },
+        { f: 2, code: 'IX.2', title: 'Handles', toy: 'HANDLE SNAP', field: 'Guess the Handle', thumb: 'assets/art/batch9/thumb-ix2.webp' },
+        { f: 3, code: 'IX.3', title: 'Giant Chains', toy: 'CHAIN LOOM', field: 'Rope Spec', thumb: 'assets/art/batch9/thumb-ix3.webp' },
+        { f: 4, code: 'IX.4', title: 'Lock and Key', toy: 'EXTRACTION FUNNEL & DOCKING BAY', field: 'Purify and Fit', thumb: 'assets/art/batch9/thumb-ix4.webp' },
+        { f: 5, code: 'IX.5', title: 'Seeing, Then Designing', stretch: true, toy: 'DIFFRACTION BENCH', field: 'One Change at a Time', thumb: 'assets/art/batch9/thumb-ix5.webp' }
+      ] },
     { n: 10, roman: 'F', title: 'The Grand Batch', finale: true, status: 'soon', icon: 'hospital', zone: ['water', 'food', 'shelter', 'power', 'health'], material: 'Field hospital', jars: ['FIELD HOSPITAL'],
       arc: 'A storm, casualties on the way, and only rock, air and seawater. Opens when all nine Batches are sealed.',
       people: 'Every earlier figure',

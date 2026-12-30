@@ -28,6 +28,8 @@ PAGES = ['index.html?intro=off', 'index.html?intro=on', 'toys.html', 'checkrides
          ['deck/index.html?ch=7&from=hub', 'chapters/ch7/index.html', 'chapters/ch7/ride.html'] + ['chapters/ch7/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
          ['deck/index.html?ch=8&from=hub', 'chapters/ch8/index.html', 'chapters/ch8/ride.html'] + ['chapters/ch8/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
          ['archive/record.html?id=' + r for r in ('frogpile', 'potashburst', 'bookbinder', 'shipweed', 'twins1886')] + \
+         ['deck/index.html?ch=9&from=hub', 'chapters/ch9/index.html', 'chapters/ch9/ride.html'] + ['chapters/ch9/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
+         ['archive/record.html?id=' + r for r in ('wohler', 'giants', 'eightmice', 'hodgkin', 'elion')] + \
          ['archive/record.html?id=' + r for r in ('lechatelier', 'wheatalarm', 'haberbosch', 'otherrecord', 'temperaturelaw')]
 
 PROBE = r"""() => {
@@ -129,6 +131,18 @@ try:
                     if big.count():
                         big.first.click(); page.wait_for_timeout(150); check(page, tag + ' Batch V drawer ' + kind + ' look closer')
                     else: fails.append(tag + ' Batch V drawer ' + kind + ': nothing to open')
+                    while page.locator('.mk-veil').count():
+                        page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
+                # Batch IX drawer states: Apparatus and Specimen Shelf, Batch IX tab, one look-closer view
+                page.goto(BASE + 'index.html?intro=off'); page.wait_for_load_state('networkidle')
+                for sel, kind in (('#appBtn', 'app'), ('#shelfBtn', 'shelf')):
+                    page.click(sel); page.wait_for_timeout(120)
+                    page.locator('.mk-veil [data-b="9"]').first.click(); page.wait_for_timeout(150)
+                    check(page, tag + ' Batch IX drawer ' + kind)
+                    big = page.locator('.mk-veil [data-app9="0"]') if kind == 'app' else page.locator('.mk-veil [data-spec9]').first
+                    if big.count():
+                        big.first.click(); page.wait_for_timeout(150); check(page, tag + ' Batch IX drawer ' + kind + ' look closer')
+                    else: fails.append(tag + ' Batch IX drawer ' + kind + ': nothing to open')
                     while page.locator('.mk-veil').count():
                         page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
                 # Batch VIII drawer states: Apparatus and Specimen Shelf, Batch VIII tab, one look-closer view
