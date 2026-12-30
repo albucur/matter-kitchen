@@ -8,7 +8,7 @@ Avram and Cass, the colony quartermaster, are stranded at Saltmarsh Landing with
 
 - Repo: https://github.com/albucur/matter-kitchen (public)
 - Live: https://albucur.github.io/matter-kitchen/index.html (GitHub Pages from main, root, .nojekyll; not Vercel)
-- Current state: **v1.9.0** on main and served by Pages (Batches I to VII live; Swatch C frame; service-worker cache mk-v1.9). Next: Batch VIII · Electron Traffic (v1.10.0), whose art is on branch wip/m8-batch8. See STATUS.md.
+- Current state: **v1.9.0** on main and served by Pages (Batches I to VII live; Swatch C frame; service-worker cache mk-v1.9). Next: Batch VIII · Electron Traffic (v1.10.0), whose relit art is on branch wip/m8-batch8-art. Batch IX art is on wip/m9-batch9-art and Finale art on wip/m10-finale-art. See STATUS.md.
 - How the work is done: docs/HANDOVER.md. Workflow rules (non-negotiable): docs/WORKFLOW-RULES.md. Owner rules (authority): docs/OWNER-RULES-LEDGER.md. Decisions: docs/plans/V1-DECISION-LOG.md. Open fixes: PATCH-LIST.md. Release notes: CHANGES.md.
 
 ## Folder map

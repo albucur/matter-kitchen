@@ -8,7 +8,7 @@
 ## 1. Current state
 
 - **v1.9.0 is live on `main`**: Batches I to VII published. Cache `mk-v1.9`, label "build v1.9", 810 precached files. All 13 QA gates at 0 failures (STATUS.md has every count).
-- **Next: Batch VIII · Electron Traffic (v1.10.0).** The 9 exact-slot painterly WebPs are already on the remote branch `origin/wip/m8-batch8` under `assets/art/batch8/`. **Do not regenerate them.**
+- **Next: Batch VIII · Electron Traffic (v1.10.0).** The 9 exact-slot painterly WebPs are already on the remote branch `origin/wip/m8-batch8-art` under `assets/art/batch8/`, relit and with the corrected VIII.3 spark. **Do not regenerate them.** Batch IX art is on `origin/wip/m9-batch9-art` (`assets/art/batch9/`) and Finale art is on `origin/wip/m10-finale-art` (`assets/art/finale/`).
 - Then Batch IX · Long Chains & Molecules That Heal (v1.11.0) and Finale · The Grand Batch (v2.0.0).
 - Full scripts and art briefs: **docs/MASTER-SCRIPT-AND-ART-PLAN.md**.
 
@@ -88,8 +88,8 @@ Each Batch N (folder `chapters/chN/`) has:
 ## 7. How to add the next Batch (Batch VIII · Electron Traffic, v1.10.0)
 
 Only after Alex says go.
-1. **Branch from current `main`**: `git checkout main && git pull && git checkout -b wip/m8-batch8-build` (or reuse a new name). Do **not** merge `origin/wip/m8-batch8`: it was cut from the v1.7.0 line and lacks Batches VI and VII. Copy only the art:
-   `git checkout origin/wip/m8-batch8 -- assets/art/batch8/`
+1. **Work on the integration branch** `wip/v2-build`, cut from `main` at v1.9.0 (otherwise branch from current `main`). Use `origin/wip/m8-batch8-art`: the relit art, with the corrected VIII.3 spark. The original `origin/wip/m8-batch8` holds the superseded dark art; it was cut from the v1.7.0 line and lacks Batches VI and VII. Do **not** merge either art branch. Copy only the art and its manifest:
+   `git checkout origin/wip/m8-batch8-art -- assets/art/batch8/`
    Confirm 9 files: banner, opener, closer (1280 × 720), thumb-viii1 … thumb-viii5, thumb-acid (960 × 720).
 2. **Read the spec**: docs/MASTER-SCRIPT-AND-ART-PLAN.md, Batch VIII in Section 3 (Bench Files VIII.1 Follow the Electron, VIII.2 Who Wants Them More?, VIII.3 The Pile, VIII.4 Running It Backwards, VIII.5 The Sacrificial Shield; Acid Test VIII), Section 4 (Storeroom dossiers), Section 5 (Bench Runs: Electron Tracker, Metal Ladder, Cell Builder, Plating Bath, Hull Bench; Apparatus: standard-potential scale), Section 6 (art manifest).
 3. **Use Batch VII as the template**: copy the structure of `chapters/ch7/` to `chapters/ch8/`, `drawers7.js` to `drawers8.js` (eight-way Batch I–VIII switch, delegation intact), and follow how Batch VII was wired into index.html, chapters.js, deck-data.js, archive/records.js, toys.html, checkrides.html and the page script lists.
@@ -105,7 +105,10 @@ Only after Alex says go.
 - Story panels and Storeroom illustrations in Batches II to VII are scientific SVGs; banners, openers, closers and thumbnails are painterly WebPs.
 - Molecules and structures are drawn by code (image generators get bonds and angles wrong).
 - Characters only from the canonical references (section 9). Only the player has blue hair streaks. Historical figures use historical model sheets only.
-- Batch VIII art is done (on `wip/m8-batch8`). Batch IX and Finale art is not made yet; make it at exact slot sizes when those Batches are built.
+- All remaining painterly art is done. Copy only each unit's art folder (its WebPs and `MANIFEST.md`); do not merge the art branches and do not regenerate the art.
+  - Batch VIII: 9 WebPs on `origin/wip/m8-batch8-art` (`assets/art/batch8/`), relit; VIII.3 shows the pile making an electric spark, not lighting a lamp.
+  - Batch IX: 9 WebPs on `origin/wip/m9-batch9-art` (`assets/art/batch9/`).
+  - Finale: 7 WebPs on `origin/wip/m10-finale-art` (`assets/art/finale/`).
 - The older "crop sheets" pipeline in the appendix is history from v1; do not use it.
 
 ## 9. Character references
@@ -168,9 +171,9 @@ Each suite writes a report beside it (`tools/*-report.txt`, `tests/verify_answer
 | Unit | Version | State |
 |---|---|---|
 | Batches I to VII | v1.3.0 to v1.9.0 | Live |
-| Batch VIII · Electron Traffic | v1.10.0 | Next; 9 WebPs ready on `origin/wip/m8-batch8` |
-| Batch IX · Long Chains & Molecules That Heal | v1.11.0 | Not started |
-| Finale · The Grand Batch | v2.0.0 | Not started |
+| Batch VIII · Electron Traffic | v1.10.0 | Next; 9 relit WebPs ready on `origin/wip/m8-batch8-art` |
+| Batch IX · Long Chains & Molecules That Heal | v1.11.0 | Code not started; 9 WebPs ready on `origin/wip/m9-batch9-art` |
+| Finale · The Grand Batch | v2.0.0 | Code not started; 7 WebPs ready on `origin/wip/m10-finale-art` (`assets/art/finale/`) |
 
 ## 14. Glossary
 

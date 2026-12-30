@@ -1,6 +1,25 @@
 # Matter Kitchen · STATUS
 
-Updated: Dec 29, 2026 ET · **v1.9.0 (Batch VII · Acids and Bases) is live on `main`** (Batches I, II, III, IV, V, VI and VII published). Zero-start handover refreshed Dec 29, 2026 ET.
+Updated: Dec 30, 2026 ET · **v1.9.0 (Batch VII · Acids and Bases) is live on `main`** (Batches I, II, III, IV, V, VI and VII published). Zero-start handover refreshed Dec 29, 2026 ET.
+
+## v2 build in progress (Dec 30, 2026 ET)
+
+Alex approved finishing Batch VIII, Batch IX and the Finale. Work is on the integration branch `wip/v2-build`; tested milestones are pushed there, and nothing is published to `main` until Alex says so. Decisions and parked items: docs/BUILD-LOG-v2.md.
+
+| Milestone | Work | State |
+|---|---|---|
+| M0 | Relit art for Batches I to VII, gold banner label fix, corrected handover docs | Done; all 13 QA gates match v1.9.0 |
+| M1 | Batch VIII · Electron Traffic: art, framework and Bench Files VIII.1 to VIII.3 | Next |
+| M2 | Batch VIII: Bench Files VIII.4 and VIII.5, remaining Bench Runs | Planned |
+| M3 | Batch VIII: Acid Test VIII, Storeroom, Recipe Code, drawers8 and Batch tests | Planned |
+| M4 | Batch IX · Long Chains & Molecules That Heal: art, framework and Bench Files IX.1 to IX.3 | Planned |
+| M5 | Batch IX: Bench Files IX.4 and IX.5, remaining Bench Runs | Planned |
+| M6 | Batch IX: Acid Test IX, Storeroom, Recipe Code, drawers9 and Batch tests | Planned |
+| M7 | Finale · The Grand Batch: art and The Blank Run | Planned |
+| M8 | Finale: The Final Acid Test and Still on the Bench | Planned |
+| M9 | Final v2.0.0: cache and build label bumped together, full regression, offline check | Planned; publish only on Alex's command |
+
+Release backups for the integration build: v1.9.0 baseline and v1.9.1-m0 (current store). Cache and build label remain mk-v1.9 / build v1.9 until M9.
 
 ## Live state (v1.9.0)
 
@@ -25,7 +44,7 @@ Updated: Dec 29, 2026 ET · **v1.9.0 (Batch VII · Acids and Bases) is live on `
 | tools/grep_gates.py (banned words, secrets) | 0 failures (232 shipped files) |
 
 - **Store backups kept: exactly two, v1.8.0 and v1.9.0** (archive + .sha256 + MANIFEST.txt). The original account's store is not reachable from another account; a new bot packs its own baseline from the clone.
-- **Pre-built art waiting:** remote branch `wip/m8-batch8` holds the 9 exact-slot painterly WebPs for Batch VIII · Electron Traffic (`assets/art/batch8/`: banner, opener, closer 1280 × 720; thumb-viii1 … thumb-viii5 and thumb-acid 960 × 720). That branch was cut from the v1.7.0 line, so take **only** the `assets/art/batch8/` files from it onto a new branch from current `main`. Do not merge the branch and do not regenerate the art.
+- **Pre-built art waiting:** remote branch `origin/wip/m8-batch8-art` holds the 9 exact-slot painterly WebPs for Batch VIII · Electron Traffic (`assets/art/batch8/`: banner, opener, closer 1280 × 720; thumb-viii1 … thumb-viii5 and thumb-acid 960 × 720), relit and with the corrected VIII.3 spark. Batch IX art (9 WebPs) is on `origin/wip/m9-batch9-art` (`assets/art/batch9/`), and Finale art (7 WebPs) is on `origin/wip/m10-finale-art` (`assets/art/finale/`). Take **only** each art folder and its manifest onto `wip/v2-build`. Do not merge the art branches and do not regenerate the art. The original `wip/m8-batch8` holds superseded dark art and is kept only as history.
 - Older remote `wip/` branches (m3a, m4, m5, m6, m7) and older `backup/` branches are history; `backup/main-1a97456` is the pre-overhaul baseline.
 
 ## What v1.9.0 added (Batch VII · Acids and Bases)
@@ -49,7 +68,7 @@ Updated: Dec 29, 2026 ET · **v1.9.0 (Batch VII · Acids and Bases) is live on `
 
 ## ★ ALEX: OPEN QUESTIONS / WAITING ON YOU
 1. Alex's iPad review of the live app (Batches I to VII). The All-In Review Report of Dec 29, 2026 assumes nothing has been reviewed yet.
-2. Go-ahead to build **Batch VIII · Electron Traffic (v1.10.0)** from the pre-built art on `wip/m8-batch8`.
+2. Decided (Dec 30, 2026 ET): Alex approved building Batch VIII, Batch IX and the Finale on one integration branch, starting with the relit art. Publish only when Alex says so.
 3. Professor mode: enabled since v1.3 with a hashed passcode held by Alex.
 
 ## ★ ALEX: PLEASE TEST ON iPAD (v1.9.0)
@@ -62,6 +81,6 @@ Updated: Dec 29, 2026 ET · **v1.9.0 (Batch VII · Acids and Bases) is live on `
 7. Offline: open once online, turn on Airplane Mode, reopen a Batch VII Bench File.
 
 ## Next
-1. Wait for Alex's go-ahead, then build Batch VIII · Electron Traffic (v1.10.0): docs/HANDOVER.md, "How to add the next Batch".
+1. Continue the v2 build with Batch VIII · Electron Traffic (v1.10.0): docs/HANDOVER.md, "How to add the next Batch".
 2. Then Batch IX · Long Chains & Molecules That Heal (v1.11.0), then Finale · The Grand Batch (v2.0.0).
 3. Publish only on Alex's command.

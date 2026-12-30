@@ -1803,6 +1803,8 @@ Exact slot, zero crop. Sizes are final file sizes (twice the on-screen size). **
 
 ## Batch VIII · Electron Traffic
 
+> Dec 30, 2026 (ET): the 9 painterly WebPs are ready on `origin/wip/m8-batch8-art` (`assets/art/batch8/`, with `MANIFEST.md`), relit. Shipped sizes follow the later handover: banner, opener and closer 1280 × 720; thumbnails 960 × 720.
+
 | Page art | Size | Picture |
 |---|---|---|
 | Opening page | 2360 × 1384 | A dead radio mast and a rust-streaked hull |
@@ -1815,7 +1817,7 @@ Exact slot, zero crop. Sizes are final file sizes (twice the on-screen size). **
 |---|---|---|---|
 | Follow the Electron | rusty nail in blue solution | 4 | 6 |
 | Who Wants Them More? | four metal strips in four dishes | 4 | 6 |
-| The Pile | zinc and copper stack lighting a lamp | 4 | 6 |
+| The Pile | zinc and copper stack making an electric spark (VIII.3 now shows a spark, not a lamp) | 4 | 6 |
 | Running It Backwards | bubbles rising from two electrodes | 4 | 6 |
 | The Sacrificial Shield | zinc block on a ship's hull | 4 | 6 |
 
@@ -1830,6 +1832,8 @@ Exact slot, zero crop. Sizes are final file sizes (twice the on-screen size). **
 **New model sheets.** Lab: none new (reuse cast). Historical, kept separate: Luigi Galvani, Alessandro Volta, Michael Faraday, William Whewell, Charles Hall, Paul Héroult, Julia Hall, Edmund Davy.
 
 ## Batch IX · Long Chains and Molecules That Heal
+
+> Dec 30, 2026 (ET): the 9 painterly WebPs are ready on `origin/wip/m9-batch9-art` (`assets/art/batch9/`, with `MANIFEST.md`), at the shipped sizes: banner, opener and closer 1280 × 720; thumbnails 960 × 720.
 
 | Page art | Size | Picture |
 |---|---|---|
@@ -1858,6 +1862,8 @@ Exact slot, zero crop. Sizes are final file sizes (twice the on-screen size). **
 **New model sheets.** Lab: none new (reuse cast). Historical, kept separate: Friedrich Wöhler, Hermann Staudinger, Wallace Carothers, Stephanie Kwolek, Alexander Fleming, Howard Florey, Ernst Chain, Norman Heatley, Dorothy Hodgkin, Gertrude Elion, George Hitchings.
 
 ## Finale · The Grand Batch
+
+> Dec 30, 2026 (ET): the 7 painterly WebPs are ready on `origin/wip/m10-finale-art` (`assets/art/finale/`, with `MANIFEST.md`), at the shipped sizes: banner, opener and closer 1280 × 720; thumbnails 960 × 720.
 
 | Page art | Size | Picture |
 |---|---|---|

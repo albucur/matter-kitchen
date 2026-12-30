@@ -105,3 +105,10 @@ Rules confirmed in practice while building Batches II to VII (these restate and 
 8. Publish on Alex's command only; clean publish reports carry no commit hashes.
 9. Check usage between milestones and stop before the limit.
 10. No secret, token or plaintext passcode in any committed file, PDF, report or prompt.
+
+## G. Relit art and the full v2 build (Dec 29 to 30, 2026 ET)
+
+1. Night scenes and dark interiors use Hollywood night-for-day: readable midtones and clear silhouettes, without washing the frame out. After the first relight, Alex found it a bit overdone in brightness; the art was pulled back to a middle brightness of about 46 (of 255), which he approved.
+2. The gold banner label fix is approved: a soft dark backing behind the gold label only, in `assets/css/shared.css`; `assets/css/shell.css` stays untouched.
+3. Alex approved building everything through Batch VIII, Batch IX and the Finale (v2.0.0), starting with the relit art for Batches I to VII. Work in reasonable milestones on `wip/v2-build`, push tested milestones to GitHub, and keep two backups, pruning the oldest after each new one. Do not publish until Alex says so. Make reasonable assumptions and highlight them in the morning report; park anything blocked and work around it. Alex said usage need not be checked during this run.
+4. Superseding the Batch VIII art location recorded in section F: Batch VIII art is on `origin/wip/m8-batch8-art`; Batch IX art is on `origin/wip/m9-batch9-art`; Finale art is on `origin/wip/m10-finale-art` (`assets/art/finale/`).

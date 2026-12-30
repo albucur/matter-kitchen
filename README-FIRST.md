@@ -2,7 +2,7 @@
 
 **Zero-start entry point. Updated Dec 29, 2026 (ET) for v1.9.0.** Written for a Grok Bot on a different account that has no memory, no skills, no box files and no chat history from the account that built this. Everything you need is in this repository.
 
-> **Current truth (Dec 29, 2026 ET):** **v1.9.0 is live on `main`**: Batches I to VII are published (7 of the 10 units: nine Batches plus the Finale). Service-worker cache `mk-v1.9`, build label "build v1.9", 810 files in the precache list. All 13 QA gates passed with 0 failures (counts in STATUS.md). **Next: Batch VIII · Electron Traffic (v1.10.0).** Its 9 exact-slot painterly WebP visuals are already made and stored on the remote branch `wip/m8-batch8` (`assets/art/batch8/`). Do not regenerate them. Older text further down in other docs that mentions v1.2, v1.3 or "Chapter II next" is history.
+> **Current truth (Dec 29, 2026 ET):** **v1.9.0 is live on `main`**: Batches I to VII are published (7 of the 10 units: nine Batches plus the Finale). Service-worker cache `mk-v1.9`, build label "build v1.9", 810 files in the precache list. All 13 QA gates passed with 0 failures (counts in STATUS.md). **Next: Batch VIII · Electron Traffic (v1.10.0).** Its 9 exact-slot painterly WebP visuals are already made and stored on the remote branch `origin/wip/m8-batch8-art` (`assets/art/batch8/`), relit and with the corrected VIII.3 spark. Do not regenerate them. The v2 build is in progress on `wip/v2-build` (docs/BUILD-LOG-v2.md). Older text further down in other docs that mentions v1.2, v1.3 or "Chapter II next" is history.
 
 ## Read in this order
 
@@ -40,9 +40,9 @@ Matter Kitchen is a first-principles, interactive chemistry adventure for the ow
 
 | Order | Unit | Target version | State |
 |---|---|---|---|
-| 1 | **Batch VIII · Electron Traffic** | v1.10.0 | Not built. The 9 painterly WebPs are ready on `origin/wip/m8-batch8` |
-| 2 | **Batch IX · Long Chains & Molecules That Heal** | v1.11.0 | Not built; no art yet |
-| 3 | **Finale · The Grand Batch** (The Blank Run, The Final Acid Test, Still on the Bench) | v2.0.0 | Not built; no art yet |
+| 1 | **Batch VIII · Electron Traffic** | v1.10.0 | Not built. The 9 relit painterly WebPs are ready on `origin/wip/m8-batch8-art` |
+| 2 | **Batch IX · Long Chains & Molecules That Heal** | v1.11.0 | Not built. The 9 painterly WebPs are ready on `origin/wip/m9-batch9-art` (`assets/art/batch9/`) |
+| 3 | **Finale · The Grand Batch** (The Blank Run, The Final Acid Test, Still on the Bench) | v2.0.0 | Not built. The 7 painterly WebPs are ready on `origin/wip/m10-finale-art` (`assets/art/finale/`) |
 
 Build only when Alex says go. Publish only on Alex's command.
 
@@ -110,7 +110,7 @@ The browser suites take several minutes each; run long ones in the background an
 
 1. Clone, read the files listed above, set up the box.
 2. Run the 13 gates and confirm the counts. If a count differs, find out why before touching anything.
-3. Confirm `origin/wip/m8-batch8` exists and holds the 9 Batch VIII WebPs (`git ls-tree -r --name-only origin/wip/m8-batch8 assets/art/batch8/`).
+3. Confirm `origin/wip/m8-batch8-art` exists and holds the 9 Batch VIII WebPs (`git ls-tree -r --name-only origin/wip/m8-batch8-art assets/art/batch8/`).
 4. Set up your own store backups: `/cursor/stores/<your-store-id>/backups/matter-kitchen/` (docs/HANDOVER.md, backups section).
 5. Ask Alex for what only he knows: the Demo Mode passcode (shell only), and to add `MATTER_KITCHEN_GITHUB_TOKEN` to your vault if it is not there.
 6. Report back: what you read, your gate counts, and that you are ready. **Wait for Alex's go-ahead** before building Batch VIII.
