@@ -194,3 +194,72 @@ Owner rule: AI-generated night scenes and dark interiors often come out far too 
 - The 9 Batch VIII WebPs on wip/m8-batch8 are not in the live app and were not swapped. They are just as dark (median 15 to 25, 67% to 92% of pixels below 40) and should be relit before Batch VIII is built.
 - Whether to also relight the borderline group, ranks 57 to 72 (median 30 to 40).
 - Whether the graded look is bright enough, or too bright, compared with the night-for-day intent.
+
+## Brightness pullback (owner feedback 2026-12-30)
+
+Owner feedback: the night-for-day relight was "a bit overdone in brightness". The relit images were pulled back to be darker and moodier while staying readable. This is not a return to the old near-black.
+
+**Method.** Each of the 56 swaps was regraded from its ORIGINAL file on main (not darkened from the first graded file), with the same grade as before: a luminance curve that lifts shadows and midtones and eases back to the original between luminance 0.55 and 0.90, the black point kept at black, hue kept by scaling the channels together, and the same slight chroma smoothing in lifted shadows. Only the per-image gamma is gentler (less shadow and midtone lift), solved per image so the saved file lands at median 46.5. Same filenames, exact dimensions and formats: WebP RGB quality 90 method 6, and the four ch1 story panels as progressive JPEG quality 80, as before. Nothing cropped.
+
+**New target:** median luma about 45-48, with roughly 30-45% of pixels below luma 40 (Rec. 709, measured on the saved files).
+
+**Result:** pullback median 46.5-46.5 (first relight 65.1-65.9); 33.5% to 43.3% of pixels below 40. True blacks stay black, and the bright practical lights (lantern flames, furnace glow, window light) stay close to the first relight. The "after" columns in the swapped-images table above are the first relight and are kept for reference.
+
+| File | Original median | First relight median | First relight %<40 | Pullback median | Pullback mean | Pullback %<40 | Gamma |
+|---|---|---|---|---|---|---|---|
+| `batch1/banner.webp` | 17.6 | 65.7 | 19.8% | 46.5 | 54.8 | 41.6% | 0.634 |
+| `batch1/thumb-i1.webp` | 17.7 | 65.9 | 13.0% | 46.5 | 51.4 | 36.6% | 0.636 |
+| `batch1/thumb-i2.webp` | 21.1 | 65.4 | 6.3% | 46.5 | 60.5 | 35.1% | 0.676 |
+| `batch1/thumb-i3.webp` | 17.0 | 65.3 | 10.8% | 46.5 | 52.3 | 35.7% | 0.623 |
+| `batch2/banner.webp` | 12.7 | 65.3 | 17.0% | 46.5 | 54.4 | 39.9% | 0.563 |
+| `batch2/closer.webp` | 22.6 | 65.5 | 10.8% | 46.5 | 64.2 | 38.6% | 0.698 |
+| `batch2/opener.webp` | 20.9 | 65.6 | 9.5% | 46.5 | 57.4 | 38.0% | 0.676 |
+| `batch2/thumb-acid.webp` | 25.8 | 65.5 | 19.1% | 46.5 | 64.5 | 41.8% | 0.738 |
+| `batch2/thumb-ii1.webp` | 23.4 | 65.5 | 20.4% | 46.5 | 54.7 | 40.8% | 0.707 |
+| `batch2/thumb-ii2.webp` | 19.0 | 65.7 | 6.1% | 46.5 | 58.8 | 35.0% | 0.653 |
+| `batch2/thumb-ii3.webp` | 28.1 | 65.4 | 17.7% | 46.5 | 64.3 | 39.4% | 0.767 |
+| `batch2/thumb-ii4.webp` | 22.4 | 65.6 | 21.0% | 46.5 | 61.0 | 42.1% | 0.695 |
+| `batch2/thumb-ii5.webp` | 20.4 | 65.6 | 14.7% | 46.5 | 53.7 | 39.5% | 0.67 |
+| `batch3/banner.webp` | 14.6 | 65.6 | 20.3% | 46.5 | 56.3 | 41.5% | 0.592 |
+| `batch3/closer.webp` | 19.6 | 65.5 | 18.8% | 46.5 | 70.2 | 42.2% | 0.659 |
+| `batch3/thumb-acid.webp` | 25.1 | 65.5 | 20.6% | 46.5 | 66.6 | 42.6% | 0.731 |
+| `batch3/thumb-iii1.webp` | 18.9 | 65.4 | 15.6% | 46.5 | 56.2 | 40.1% | 0.649 |
+| `batch3/thumb-iii2.webp` | 16.0 | 65.6 | 20.9% | 46.5 | 58.0 | 42.7% | 0.611 |
+| `batch3/thumb-iii3.webp` | 13.7 | 65.5 | 18.6% | 46.5 | 52.5 | 40.9% | 0.579 |
+| `batch3/thumb-iii4.webp` | 18.4 | 65.4 | 16.6% | 46.5 | 56.2 | 39.0% | 0.642 |
+| `batch3/thumb-iii5.webp` | 15.6 | 65.7 | 14.4% | 46.5 | 54.8 | 41.1% | 0.607 |
+| `batch4/banner.webp` | 12.0 | 65.6 | 14.1% | 46.5 | 60.6 | 40.1% | 0.555 |
+| `batch4/closer.webp` | 19.1 | 65.6 | 20.2% | 46.5 | 58.6 | 41.1% | 0.652 |
+| `batch4/thumb-acid.webp` | 21.7 | 65.5 | 22.7% | 46.5 | 65.8 | 42.9% | 0.686 |
+| `batch4/thumb-iv1.webp` | 18.7 | 65.5 | 11.5% | 46.5 | 56.4 | 39.5% | 0.647 |
+| `batch4/thumb-iv2.webp` | 18.0 | 65.6 | 16.2% | 46.5 | 58.3 | 41.0% | 0.638 |
+| `batch4/thumb-iv3.webp` | 16.9 | 65.4 | 7.8% | 46.5 | 56.1 | 37.0% | 0.621 |
+| `batch4/thumb-iv5.webp` | 24.6 | 65.5 | 19.8% | 46.5 | 64.6 | 42.5% | 0.724 |
+| `batch5/banner.webp` | 11.6 | 65.5 | 9.1% | 46.5 | 54.7 | 33.6% | 0.548 |
+| `batch5/closer.webp` | 11.3 | 65.4 | 23.5% | 46.5 | 53.5 | 41.0% | 0.542 |
+| `batch5/thumb-acid.webp` | 17.0 | 65.3 | 22.1% | 46.5 | 64.8 | 42.4% | 0.625 |
+| `batch5/thumb-v1.webp` | 13.2 | 65.5 | 11.2% | 46.5 | 56.3 | 38.9% | 0.572 |
+| `batch5/thumb-v2.webp` | 13.2 | 65.5 | 9.3% | 46.5 | 62.2 | 37.9% | 0.571 |
+| `batch5/thumb-v3.webp` | 12.8 | 65.2 | 11.4% | 46.5 | 53.1 | 38.8% | 0.564 |
+| `batch5/thumb-v4.webp` | 23.1 | 65.4 | 4.6% | 46.5 | 64.6 | 34.2% | 0.704 |
+| `batch5/thumb-v5.webp` | 15.4 | 65.5 | 14.1% | 46.5 | 56.7 | 40.7% | 0.602 |
+| `batch6/banner.webp` | 16.5 | 65.6 | 11.0% | 46.5 | 51.9 | 36.7% | 0.617 |
+| `batch6/thumb-acid.webp` | 16.4 | 65.4 | 26.1% | 46.5 | 65.1 | 43.3% | 0.615 |
+| `batch6/thumb-vi1.webp` | 12.9 | 65.4 | 9.8% | 46.5 | 56.3 | 37.7% | 0.567 |
+| `batch6/thumb-vi2.webp` | 12.4 | 65.5 | 6.7% | 46.5 | 54.1 | 35.4% | 0.559 |
+| `batch6/thumb-vi3.webp` | 11.6 | 65.6 | 11.6% | 46.5 | 56.1 | 37.6% | 0.547 |
+| `batch6/thumb-vi4.webp` | 12.1 | 65.9 | 12.3% | 46.5 | 54.9 | 38.5% | 0.557 |
+| `batch6/thumb-vi5.webp` | 16.4 | 65.5 | 12.8% | 46.5 | 58.9 | 39.9% | 0.616 |
+| `batch7/banner.webp` | 16.0 | 65.1 | 9.1% | 46.5 | 56.6 | 35.0% | 0.61 |
+| `batch7/closer.webp` | 17.3 | 65.7 | 11.4% | 46.5 | 63.8 | 38.6% | 0.629 |
+| `batch7/opener.webp` | 14.2 | 65.4 | 12.7% | 46.5 | 61.2 | 38.1% | 0.584 |
+| `batch7/thumb-acid.webp` | 21.5 | 65.4 | 15.1% | 46.5 | 67.2 | 42.3% | 0.684 |
+| `batch7/thumb-vii1.webp` | 19.4 | 65.1 | 6.2% | 46.5 | 58.0 | 36.0% | 0.656 |
+| `batch7/thumb-vii2.webp` | 19.9 | 65.5 | 5.0% | 46.5 | 58.2 | 36.7% | 0.665 |
+| `batch7/thumb-vii3.webp` | 16.0 | 65.5 | 6.0% | 46.5 | 56.5 | 35.1% | 0.61 |
+| `batch7/thumb-vii4.webp` | 18.2 | 65.3 | 6.5% | 46.5 | 54.9 | 34.4% | 0.641 |
+| `batch7/thumb-vii5.webp` | 16.1 | 65.7 | 4.7% | 46.5 | 57.8 | 33.8% | 0.613 |
+| `ch1/p4.jpg` | 29.9 | 65.6 | 13.5% | 46.5 | 60.2 | 40.1% | 0.788 |
+| `ch1/p40.jpg` | 24.4 | 65.7 | 15.1% | 46.5 | 61.0 | 40.0% | 0.724 |
+| `ch1/p47.jpg` | 25.4 | 65.6 | 8.2% | 46.5 | 58.2 | 33.5% | 0.734 |
+| `ch1/p52.jpg` | 28.3 | 65.7 | 4.9% | 46.5 | 61.7 | 35.4% | 0.768 |
