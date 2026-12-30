@@ -98,7 +98,7 @@ try:
             while page.locator('.mk-veil').count():
                 page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(120)
         page.click('#appBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 7, tag + ' apparatus drawer: Batch I / II / III / IV / V / VI switch present (got %d)' % page.locator('.mk-veil .b2-batchtabs [data-b]').count())
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 8, tag + ' apparatus drawer: Batch I / II / III / IV / V / VI switch present (got %d)' % page.locator('.mk-veil .b2-batchtabs [data-b]').count())
         page.locator('.mk-veil [data-b="5"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('.mk-veil').count() == 1 and 'BATCH V' in page.locator('.mk-veil .mk-pop-head h2').last.inner_text(), tag + ' apparatus drawer: Batch V view, one drawer open')
         ok(page.locator('.mk-veil [data-app5]').count() == 1, tag + ' apparatus drawer: iron-carbon scale listed')
@@ -116,7 +116,7 @@ try:
             ok(page.locator('.mk-veil [data-b="5"]').count() >= 1, tag + ' apparatus drawer: Batch %s still reachable and keeps its Batch V tab' % bb)
             close_all()
         page.click('#shelfBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 7, tag + ' specimen shelf: Batch I / II / III / IV / V / VI switch present')
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 8, tag + ' specimen shelf: Batch I / II / III / IV / V / VI switch present')
         page.locator('.mk-veil [data-b="5"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('[data-spec5]').count() == 32, tag + ' specimen shelf: 32 Batch V cards (got %d)' % page.locator('[data-spec5]').count())
         bad_svg = page.evaluate("() => [...document.querySelectorAll('[data-spec5] svg')].filter(s => !s.querySelector('circle, rect, path, line')).length")

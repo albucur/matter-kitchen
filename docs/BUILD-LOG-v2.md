@@ -1,3 +1,30 @@
+## RESUME HERE (Batch VIII · M1C verification & backup)
+
+Batch VIII · Electron Traffic (target v1.10.0) code, art, SVGs, Bench Runs, Batch Tests, Recipe Code cards, Acid Test VIII, Storeroom records, `drawers8.js`, `sw.js` precache (912 files, handlers intact), SymPy checks, and test harness updates are **complete and pushed to `wip/v2-build`**.
+
+Exact next steps for the next worker:
+1. Run `MK_DEMO_PASS="$MK_DEMO_PASS" /workspace/pwenv/bin/python tools/test_ch8.py` (fixed the 5 leftover Batch VII references in `test_ch8.py` right before handoff; expect 0 failures).
+2. Run the full 14-gate suite (all 13 existing gates + `test_ch8.py`), logging to `/workspace/mk-logs/`, and fix any regressions if found.
+3. Update `STATUS.md` with the 14-gate counts for Batch VIII.
+4. Pack backup: `bash tools/pack_release.sh 1.10.0-m1 "v2 build: Batch VIII complete" /cursor/stores/store-329d57c7-64bc-4a25-965b-42ccf3f0debd/backups/matter-kitchen/v1.10.0-m1`, verify with `sha256sum -c`, then prune the oldest release backup folder so exactly two `vX` folders remain (leave `art/` untouched).
+5. Commit and push to `wip/v2-build`, then proceed to Batch IX · Long Chains & Molecules That Heal (v1.11.0).
+
+## M1 · Batch VIII · Electron Traffic (target v1.10.0, Dec 30, 2026 ET)
+
+- **M1A (complete, pushed):** Copied the 9 relit WebP visuals + `MANIFEST.md` from `origin/wip/m8-batch8-art` into `assets/art/batch8/`. Built `chapters/ch8/` skeleton (`index.html`, `ch8.css`, `ch8lib.js`, `ch8-data.js`, `ch8-keys.js`, `f1..f5/index.html`), all 5 Bench File stories (VIII.1–VIII.5, 50 panels), and 50 bespoke Swatch C scientific story SVGs (`assets/art/ch8/f1-p1.svg` .. `f5-p10.svg`). `grep_gates` 0 failures.
+- **M1B (complete, pushed):** Built all 5 interactive Bench Runs (`Electron Tracker`, `Metal Ladder`, `Cell Builder`, `Plating Bath`, `Hull Bench`), all 5 non-multiple-choice Batch Tests (`Balance the Traffic`, `Ladder Detective`, `Wake the Radio`, `Plating Run`, `Refit Plan`), 10 Recipe Code cards in `assets/js/deck-data.js` (double-escaped KaTeX/mhchem verified via Node), Acid Test VIII (`ride.html`, `ride-data.js`, 30 items 8/8/8/6), `tests/dump_ch8.js`, and `tests/verify_ch8.py` wired into `tests/verify_answers.py`. `verify_answers` passed **1606/1606** (0 failed); `grep_gates` 0 failures.
+- **M1C (code complete, pushed WIP — full 14-gate run & backup rotation pending):** Added 5 Storeroom records in `archive/records.js` + 15 Storeroom SVGs (`assets/art/ch8/rec-*.svg`), built `assets/js/drawers8.js` (live Standard-Potential Scale Apparatus + 32 Specimen Shelf cards, 8-way Batch I–VIII delegation, portrait 3-column shelf rule scoped to `data-spec8` with `shell.css` untouched), wired Batch VIII into `chapters.js`, `store.js`, `index.html`, and `chapters/ch7/index.html` closer link, ran `tools/gen_pre.py` (912 precached files; confirmed `install`, `activate`, `fetch` handlers intact in `sw.js`), created `tools/test_ch8.py`, and updated `test_ch3..7.py`, `test_fit.py`, `test_contrast.py`, and `test_typefloor.py` for 8 batches.
+
+### Decisions and assumptions (M1)
+
+1. **Hull Bench corrosion model:** Modeled sacrificial zinc blocks at 1.5 kg each (45 credits), marine paint at 120 credits, bare steel corrosion current at 0.60 A, scratched paint at 0.30 A, and intact paint at 0.09 A, giving exact Faraday lifetimes verified by SymPy: 170.8 days (1 block scratched, short of 180-day season), 341.6 days (2 blocks scratched, minimum-cost 210 cr season-safe refit), and 569.4 days (1 block intact paint).
+2. **VIII.3 art consistency:** Story panel VIII.3.3 and Specimen Shelf card explicitly depict Volta's stacked zinc/copper pile throwing an electric spark across the leads, matching the corrected `thumb-viii3.webp` art.
+3. **Cache and build label:** Kept `mk-v1.9` and `build v1.9` across all pages per instructions; the v2.0.0 Finale release bumps both once.
+4. **Batch VII closer link:** Updated `chapters/ch7/index.html` closer link from `../ch7/index.html` to `../ch8/index.html` so Batch VII flows naturally into Batch VIII.
+5. **Drawer tab counts:** Updated `.b2-batchtabs [data-b]` assertions from 7 to 8 in `tools/test_ch3.py` through `tools/test_ch7.py`.
+
+---
+
 # Matter Kitchen · v2 build log
 
 Integration branch: `wip/v2-build`. Nothing on this branch is published; `main` stays at v1.9.0 until Alex says to publish. Times are ET.

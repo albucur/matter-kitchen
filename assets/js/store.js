@@ -5,7 +5,7 @@
   var MK_BUILD = 'v1.9';
   var KEY = 'mk.v1', UI = 'mk.ui.v1', SC = 'mk.scmode';
   var OVERCLOCK = 'OVERCLOCK';            // expert-mission label (missions marked BONUS)
-  var REQ = { 1: ['f1', 'f2', 'f3', 'f4', 'f5'], 2: ['f1', 'f2', 'f3', 'f4', 'f5'], 3: ['f1', 'f2', 'f3', 'f4', 'f5'], 4: ['f1', 'f2', 'f3', 'f4', 'f5'], 5: ['f1', 'f2', 'f3', 'f4', 'f5'], 6: ['f1', 'f2', 'f3', 'f4', 'f5'], 7: ['f1', 'f2', 'f3', 'f4', 'f5'] }; // lessons each chapter needs; add a chapter when it is built
+  var REQ = { 1: ['f1', 'f2', 'f3', 'f4', 'f5'], 2: ['f1', 'f2', 'f3', 'f4', 'f5'], 3: ['f1', 'f2', 'f3', 'f4', 'f5'], 4: ['f1', 'f2', 'f3', 'f4', 'f5'], 5: ['f1', 'f2', 'f3', 'f4', 'f5'], 6: ['f1', 'f2', 'f3', 'f4', 'f5'], 7: ['f1', 'f2', 'f3', 'f4', 'f5'], 8: ['f1', 'f2', 'f3', 'f4', 'f5'] }; // lessons each chapter needs; add a chapter when it is built
   var listeners = [];
 
   function readJSON(k, dflt) { try { var v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : dflt; } catch (e) { return dflt; } }

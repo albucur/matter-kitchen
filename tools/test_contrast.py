@@ -57,6 +57,8 @@ PAGES = ['index.html?intro=off', 'chapters/ch1/index.html', 'chapters/ch1/ride.h
         ['archive/record.html?id=' + r for r in ('richter', 'icecalorimeter', 'coalbrookdale', 'gibbsconnecticut', 'ellinghammap')] + \
         ['chapters/ch6/index.html', 'chapters/ch6/ride.html', 'deck/index.html?ch=6&from=hub'] + ['chapters/ch6/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
         ['chapters/ch7/index.html', 'chapters/ch7/ride.html', 'deck/index.html?ch=7&from=hub'] + ['chapters/ch7/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
+        ['chapters/ch8/index.html', 'chapters/ch8/ride.html', 'deck/index.html?ch=8&from=hub'] + ['chapters/ch8/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
+        ['archive/record.html?id=' + r for r in ('frogpile', 'potashburst', 'bookbinder', 'shipweed', 'twins1886')] + \
         ['archive/record.html?id=' + r for r in ('lechatelier', 'wheatalarm', 'haberbosch', 'otherrecord', 'temperaturelaw')]
 fails = []; n = 0
 try:

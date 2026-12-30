@@ -81,10 +81,17 @@
         { f: 4, code: 'VII.4', title: 'The Shock Absorber', toy: 'BUFFER BATH', field: 'Infirmary Buffer', thumb: 'assets/art/batch7/thumb-vii4.webp' },
         { f: 5, code: 'VII.5', title: 'The Turning Point', stretch: true, toy: 'TITRATION STAND', field: 'Unknown Sour', thumb: 'assets/art/batch7/thumb-vii5.webp' }
       ] },
-    { n: 8, roman: 'VIII', title: 'Electron Traffic', status: 'soon', icon: 'battery', zone: ['power'], material: 'Batteries and hull protection', jars: ['BATTERY', 'HULL GUARD'],
+    { n: 8, roman: 'VIII', title: 'Electron Traffic', status: 'open', built: true, icon: 'battery', zone: ['power'], material: 'Batteries and hull protection', jars: ['BATTERY', 'HULL GUARD'],
+      banner: 'assets/art/batch8/banner.webp', opener: 'assets/art/batch8/opener.webp', closer: 'assets/art/batch8/closer.webp',
       arc: 'The radio is dead and the iron fittings on the boat are rotting.',
-      people: 'Galvani · Volta · Davy · Faraday',
-      lessons: ['Follow the Electron', 'Who Wants Them More?', 'The Pile', 'Running It Backwards', 'The Sacrificial Shield'] },
+      people: 'Galvani · Volta · Davy · Faraday · Whewell · Hall · Héroult · Julia Hall',
+      lessons: [
+        { f: 1, code: 'VIII.1', title: 'Follow the Electron', toy: 'ELECTRON TRACKER', field: 'Balance the Traffic', thumb: 'assets/art/batch8/thumb-viii1.webp' },
+        { f: 2, code: 'VIII.2', title: 'Who Wants Them More?', toy: 'METAL LADDER', field: 'Ladder Detective', thumb: 'assets/art/batch8/thumb-viii2.webp' },
+        { f: 3, code: 'VIII.3', title: 'The Pile', toy: 'CELL BUILDER', field: 'Wake the Radio', thumb: 'assets/art/batch8/thumb-viii3.webp' },
+        { f: 4, code: 'VIII.4', title: 'Running It Backwards', toy: 'PLATING BATH', field: 'Plating Run', thumb: 'assets/art/batch8/thumb-viii4.webp' },
+        { f: 5, code: 'VIII.5', title: 'The Sacrificial Shield', stretch: true, toy: 'HULL BENCH', field: 'Refit Plan', thumb: 'assets/art/batch8/thumb-viii5.webp' }
+      ] },
     { n: 9, roman: 'IX', title: 'Long Chains and Molecules That Heal', status: 'soon', icon: 'chain', zone: ['food', 'shelter', 'health'], material: 'Fibres and medicine', jars: ['FIBRES', 'MEDICINE'],
       arc: 'Nets and ropes are failing, and an infection is spreading.',
       people: 'Wöhler · Kekulé · Carothers · Fleming · Hodgkin',

@@ -1534,3 +1534,52 @@ window.MK_RECORDS = {
   };
   Object.keys(add).forEach(function (k) { MK_RECORDS.recs[k] = add[k]; });
 })();
+
+/* Batch VIII · Electron Traffic (master plan, Section 4) */
+(function () {
+  [].push.apply(MK_RECORDS.list, [
+    [8, "RIVALRY FILE", "The frog and the pile", "Galvani saw frog legs twitch; Volta stacked zinc and silver discs with brine.", "frogpile", 3],
+    [8, "HOLO-RECORD", "Metal that bursts from ash", "Davy used a giant battery on damp potash to free potassium and sodium.", "potashburst", 4],
+    [8, "FIELD NOTE", "The bookbinder’s apprentice", "Faraday proved charge counts atoms and coined electrode, anode, cathode and ion.", "bookbinder", 4],
+    [8, "COLD CASE", "The protection that ruined the ships", "Davy’s zinc protectors saved Royal Navy copper hulls — and invited barnacles.", "shipweed", 5],
+    [8, "DELETED SCENE", "Twins of 1886", "Hall and Héroult cracked electrolytic aluminium at 22; Julia Hall kept the records.", "twins1886", 4]
+  ]);
+  var add = {
+    "frogpile": {
+      "title": "The frog and the pile", "type": "RIVALRY FILE", "thumb": "../assets/art/ch8/rec-frogpile-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch8/rec-frogpile-1.svg", "alt": "Period diagram of Galvani's frog-leg experiment", "lines": [["n", "RIVALRY FILE"], ["x", "In the 1780s Luigi Galvani saw frog legs twitch between two metals and argued for electricity inside the animal."], ["x", "Luigi Galvani and Alessandro Volta · 1780s to 1800"]] },
+        { "img": "../assets/art/ch8/rec-frogpile-2.svg", "alt": "Volta's 1800 stacked pile of zinc and silver discs with brine card", "lines": [["x", "Alessandro Volta argued the two different metals mattered, and in 1800 stacked zinc and silver discs with brine-soaked card to make steady current. Each had hold of something real."], ["v", "A cell (VIII.3)."]] }
+      ]
+    },
+    "potashburst": {
+      "title": "Metal that bursts from ash", "type": "HOLO-RECORD", "thumb": "../assets/art/ch8/rec-potashburst-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch8/rec-potashburst-1.svg", "alt": "Humphry Davy's 1807 battery releasing potassium droplets from damp potash", "lines": [["n", "HOLO-RECORD"], ["x", "Using a large battery on damp potash in 1807, Humphry Davy released bright droplets of a new metal, potassium, and soon sodium. His cousin, assisting, recorded that Davy was delighted."], ["x", "Humphry Davy · London · 1807"]] },
+        { "img": "../assets/art/ch8/rec-potashburst-2.svg", "alt": "Principle-only safety card for alkali metals", "lines": [["x", "Potassium reacts violently with water — principle only, never try this."], ["v", "Electrolysis forces the uphill (VIII.4). Never try this."]] }
+      ]
+    },
+    "bookbinder": {
+      "title": "The bookbinder’s apprentice", "type": "FIELD NOTE", "thumb": "../assets/art/ch8/rec-bookbinder-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch8/rec-bookbinder-1.svg", "alt": "Michael Faraday's quantitative electrolysis law", "lines": [["n", "FIELD NOTE"], ["x", "Michael Faraday, self-taught while binding books, showed in 1833–1834 that the amount of substance released is proportional to the charge passed."], ["x", "Michael Faraday · London · 1833 to 1834"]] },
+        { "img": "../assets/art/ch8/rec-bookbinder-2.svg", "alt": "Faraday and William Whewell naming electrode, anode, cathode and ion", "lines": [["x", "With William Whewell he introduced the words electrode, anode, cathode and ion."], ["v", "Faraday’s law (VIII.4)."]] }
+      ]
+    },
+    "shipweed": {
+      "title": "The protection that ruined the ships", "type": "COLD CASE", "thumb": "../assets/art/ch8/rec-shipweed-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch8/rec-shipweed-1.svg", "alt": "Davy's 1824 zinc protectors bolted to Royal Navy copper sheathing", "lines": [["n", "COLD CASE"], ["x", "In 1824 Humphry Davy saved Royal Navy copper hull sheathing by fixing small blocks of zinc or iron to it."], ["x", "Humphry Davy · Royal Navy · 1824"]] },
+        { "img": "../assets/art/ch8/rec-shipweed-2.svg", "alt": "Copper hull covered in barnacles and weed after corrosion stopped", "lines": [["x", "It worked too well: without copper ions dissolving into the water, weed and barnacles settled thickly, and the scheme was dropped for hulls in service."], ["v", "Every fix has a side effect (VIII.5)."]] }
+      ]
+    },
+    "twins1886": {
+      "title": "Twins of 1886", "type": "DELETED SCENE", "thumb": "../assets/art/ch8/rec-twins1886-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch8/rec-twins1886-1.svg", "alt": "Hall and Heroult 1886 electrolytic aluminium process", "lines": [["n", "DELETED SCENE"], ["x", "Two 22-year-olds, Charles Hall in Ohio and Paul Héroult in France, found the same electrolytic route to cheap aluminium within weeks of each other in 1886."], ["x", "Charles Hall, Paul Héroult and Julia Hall · 1886"]] },
+        { "img": "../assets/art/ch8/rec-twins1886-2.svg", "alt": "Julia Hall's dated chemistry records", "lines": [["x", "Julia Hall, trained in chemistry, worked beside her brother and kept dated records that helped his patent case."], ["v", "Electrolysis at industrial scale (VIII.4)."]] }
+      ]
+    }
+  };
+  Object.keys(add).forEach(function (k) { MK_RECORDS.recs[k] = add[k]; });
+})();
