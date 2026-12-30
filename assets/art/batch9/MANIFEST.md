@@ -52,3 +52,26 @@
 - Copy only `assets/art/batch9/*.webp` onto the v1.11.0 build branch cut from current `main`: `git checkout origin/wip/m9-batch9-art -- assets/art/batch9/` (remove or keep `MANIFEST.md` as desired; keep `sw.js` precache updated via `tools/gen_pre.py`).
 - Story panels (50 scientific SVGs) and Storeroom illustrations (15 SVGs) are generated during the Batch IX code build, matching Batches II–VII.
 - No flagged slots; all 9 images passed visual inspection on first generation.
+
+## Night-for-Day Relight (2026-12-29)
+
+Owner note: AI-generated night scenes and dark interiors were coming out too dark for the eye to read. All slots on this branch were relit with a Hollywood night-for-day treatment: readable midtones, a cool moonlit / blue-hour key, warm practical lantern light that reads clearly, clear silhouettes and rim light, and visible detail in the shadows, with the rich darks kept to small areas. The scenes still read as night (or dawn, for the Finale closer); they were not washed out with overall brightness.
+
+**Method.** Each slot was regenerated with the image generator, using the original slot prompt (listed above) plus the night-for-day lighting direction, and a tonally lifted copy of the original image as the composition reference (the lift was only a guide; it is not in the delivered file). Regenerating straight from the dark original kept the darkness, so the lifted guide was needed. Where the regenerated image was readable but still short of the target, a light shadow and midtone grade was applied (black point kept, colour kept, no global wash). Three slots that landed just under the median target got one more very light midtone nudge (gamma 0.97). Every result was viewed before acceptance. Output is RGB WebP, quality 90, method 6, at the slot's exact size, with no cropping.
+
+**Target:** median luma 55-95, and under 40% of pixels below luma 40, while still reading as night or dusk. Luma is Rec. 709 on 8-bit sRGB values.
+
+**Relight lighting direction added to each prompt:**
+> Hollywood night-for-day lighting: keep the same composition, objects, painterly impasto oil-on-canvas style and Swatch C palette, but light the scene so every object is clearly readable. Use a cool moonlit / blue-hour key that lifts the midtones, let the warm lantern glow spread across the bench and wall, give the objects clear silhouettes and soft rim light, and keep visible detail in the shadows. Keep rich darks only in small areas. Do not make it daytime and do not wash the image out; it must still read as night.
+
+| File | Before median | Before % < 40 | After median | After % < 40 | Treatment |
+|---|---|---|---|---|---|
+| `banner.webp` | 16.5 | 82.7% | 56.8 | 11.3% | regenerated, then very light midtone nudge |
+| `opener.webp` | 14.7 | 89.3% | 56.8 | 8.4% | regenerated, then light shadow/midtone grade |
+| `closer.webp` | 19.1 | 72.8% | 56.3 | 15.9% | regenerated, then light shadow/midtone grade |
+| `thumb-ix1.webp` | 19.5 | 72.8% | 59.9 | 17.5% | regenerated, then light shadow/midtone grade |
+| `thumb-ix2.webp` | 15.3 | 84.6% | 57.7 | 11.3% | regenerated, then light shadow/midtone grade, then very light midtone nudge |
+| `thumb-ix3.webp` | 17.0 | 79.1% | 56.9 | 14.9% | regenerated, then light shadow/midtone grade |
+| `thumb-ix4.webp` | 19.4 | 72.8% | 55.8 | 22.3% | regenerated only |
+| `thumb-ix5.webp` | 16.5 | 83.7% | 58.1 | 15.6% | regenerated, then light shadow/midtone grade |
+| `thumb-acid.webp` | 22.1 | 68.9% | 55.1 | 29.7% | regenerated only |
