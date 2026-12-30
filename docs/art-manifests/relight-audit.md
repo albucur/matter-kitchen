@@ -263,3 +263,52 @@ Owner feedback: the night-for-day relight was "a bit overdone in brightness". Th
 | `ch1/p40.jpg` | 24.4 | 65.7 | 15.1% | 46.5 | 61.0 | 40.0% | 0.724 |
 | `ch1/p47.jpg` | 25.4 | 65.6 | 8.2% | 46.5 | 58.2 | 33.5% | 0.734 |
 | `ch1/p52.jpg` | 28.3 | 65.7 | 4.9% | 46.5 | 61.7 | 35.4% | 0.768 |
+
+## Borderline images (2026-12-30)
+
+The 16 borderline images, ranks 57 to 72 (original median 30 to 40), were lifted to the current target of median luma about 46.5. Each was graded directly from its original on main with the same method as the brightness pullback, so composition, faces, colours and framing are unchanged and no text was added. Same filenames, dimensions and formats: RGB WebP quality 90 method 6, and ch1 JPGs as progressive JPEG quality 80. Nothing was cropped. All 16 were accepted. With the earlier 56, this branch now changes 72 images. The earlier sections above record the earlier stages; where they say these 16 were left alone, this section supersedes them.
+
+| Rank | File (under assets/art/) | Size and format | Original median | New median | New mean | New %<40 | Gamma | Decision |
+|---|---|---|---|---|---|---|---|---|
+| 57 | `ch1/a8.jpg` | 576x432 JPEG | 30.2 | 46.5 | 64.7 | 41.6% | 0.793 | swapped |
+| 58 | `ch1/p45.jpg` | 576x432 JPEG | 30.3 | 46.5 | 55.8 | 41.6% | 0.793 | swapped |
+| 59 | `ch1/p17.jpg` | 576x432 JPEG | 30.8 | 46.5 | 60.8 | 38.5% | 0.799 | swapped |
+| 60 | `batch1/thumb-i4.webp` | 960x720 WEBP | 31.5 | 46.6 | 52.9 | 39.1% | 0.811 | swapped |
+| 61 | `ch1/p5.jpg` | 576x432 JPEG | 32.3 | 46.5 | 60.8 | 41.3% | 0.818 | swapped |
+| 62 | `ch1/p53.jpg` | 576x432 JPEG | 33.3 | 46.5 | 69.0 | 39.9% | 0.83 | swapped |
+| 63 | `ch1/p16.jpg` | 576x432 JPEG | 34.8 | 46.5 | 65.2 | 39.5% | 0.848 | swapped |
+| 64 | `ch1/p42.jpg` | 576x432 JPEG | 35.4 | 46.5 | 58.7 | 33.1% | 0.857 | swapped |
+| 65 | `ch1/p25.jpg` | 576x432 JPEG | 36.5 | 46.5 | 58.5 | 34.1% | 0.871 | swapped |
+| 66 | `ch1/a1.jpg` | 576x432 JPEG | 36.7 | 46.5 | 54.4 | 38.2% | 0.873 | swapped |
+| 67 | `batch6/closer.webp` | 1280x720 WEBP | 37.4 | 46.5 | 55.7 | 41.3% | 0.883 | swapped |
+| 68 | `ch1/p50.jpg` | 576x432 JPEG | 38.1 | 46.5 | 61.9 | 40.1% | 0.889 | swapped |
+| 69 | `ch1/p10.jpg` | 576x432 JPEG | 38.7 | 46.5 | 59.1 | 42.2% | 0.9 | swapped |
+| 70 | `ch1/p26.jpg` | 576x432 JPEG | 39.2 | 46.5 | 57.1 | 39.1% | 0.904 | swapped |
+| 71 | `batch5/opener.webp` | 1280x720 WEBP | 39.4 | 46.5 | 51.6 | 39.6% | 0.908 | swapped |
+| 72 | `ch1/p2.jpg` | 576x432 JPEG | 39.8 | 46.5 | 57.3 | 34.2% | 0.911 | swapped |
+
+These 16 files grow by 63.9 KB in total.
+
+### Text contrast over CSS backgrounds
+
+Measured in the browser at 1180 × 820 and 768 × 1024, comparing main with a combined local checkout holding all relit art. Values are the minimum contrast ratio over the text glyphs.
+
+| Element | Viewport | Main minimum | Graded minimum |
+|---|---|---|---|
+| Intro kicker (ch1/p53.jpg) | 1180 × 820 | 7.51:1 | 6.97:1 |
+| Intro title (ch1/p53.jpg) | 1180 × 820 | 11.47:1 | 10.65:1 |
+| Intro console lines (ch1/p53.jpg) | 1180 × 820 | 10.31:1 | 9.76:1 |
+| Intro Enter button (ch1/p53.jpg) | 1180 × 820 | 9.11:1 | 9.11:1 |
+| Intro kicker (ch1/p53.jpg) | 768 × 1024 | 7.52:1 | 6.98:1 |
+| Intro title (ch1/p53.jpg) | 768 × 1024 | 12.03:1 | 11.15:1 |
+| Intro console lines (ch1/p53.jpg) | 768 × 1024 | 10.30:1 | 9.73:1 |
+| Intro Enter button (ch1/p53.jpg) | 768 × 1024 | 9.11:1 | 9.11:1 |
+
+- ch1/p53.jpg (intro gate): every measured text element stays well above 4.5:1, so the graded image was accepted. In the Batch I story, this panel has its dialogue in a separate text column.
+- ch1/p22.jpg (Kitchen shelf): its original median is already 49.2, so it was not among the 16 borderline images and was not changed. Main and this branch have the same file. Shelf card text sits on opaque cards; sampled cards measured at least 7.09:1 at both sizes.
+
+### Banner label contrast (no fix applied)
+
+The gold 16 px banner labels fall below 4.5:1 in small spots on most banners, already on main, and the relit art lowers them further. Recommended fix for a later change: give only the gold label a dark translucent background in CSS outside assets/css/shell.css, for example `body .mk-banner-slot.has-art .mk-banner-text span { background: rgba(6,14,17,.55); border-radius: 4px; padding: 1px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }`. A trial injected into the browser raised every Batch I to VII gold label to at least 5.82:1 at both sizes. Assets and CSS on this branch otherwise remain as they were.
+
+When publishing, take all 72 changed images plus this manifest from this branch, and follow the publishing steps above.
