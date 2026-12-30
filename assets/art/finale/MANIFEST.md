@@ -45,3 +45,26 @@
 - Story panels (30 scientific SVGs across the 3 Grand Batch parts) and Storeroom illustrations (12 SVGs for the 4 Finale dossiers) are generated during the Finale code build, matching Batches II–VII.
 - Folder name note: `assets/art/finale/` follows the plan's Finale naming (alternative `assets/art/batch10/` can be chosen during the v2.0.0 build if preferred).
 - No flagged slots; all 7 images passed visual inspection on first generation.
+
+## Night-for-Day Relight (2026-12-29)
+
+Owner note: AI-generated night scenes and dark interiors were coming out too dark for the eye to read. All slots on this branch were relit with a Hollywood night-for-day treatment: readable midtones, a cool moonlit / blue-hour key, warm practical lantern light that reads clearly, clear silhouettes and rim light, and visible detail in the shadows, with the rich darks kept to small areas. The scenes still read as night (or dawn, for the Finale closer); they were not washed out with overall brightness.
+
+**Method.** Each slot was regenerated with the image generator, using the original slot prompt (listed above) plus the night-for-day lighting direction, and a tonally lifted copy of the original image as the composition reference (the lift was only a guide; it is not in the delivered file). Regenerating straight from the dark original kept the darkness, so the lifted guide was needed. Where the regenerated image was readable but still short of the target, a light shadow and midtone grade was applied (black point kept, colour kept, no global wash). Three slots that landed just under the median target got one more very light midtone nudge (gamma 0.97). Every result was viewed before acceptance. Output is RGB WebP, quality 90, method 6, at the slot's exact size, with no cropping.
+
+**Target:** median luma 55-95, and under 40% of pixels below luma 40, while still reading as night or dusk. Luma is Rec. 709 on 8-bit sRGB values.
+
+**Relight lighting direction added to each prompt:**
+> Hollywood night-for-day lighting: keep the same composition, objects, painterly impasto oil-on-canvas style and Swatch C palette, but light the scene so every object is clearly readable. Use a cool moonlit / blue-hour key that lifts the midtones, let the warm lantern glow spread across the bench and wall, give the objects clear silhouettes and soft rim light, and keep visible detail in the shadows. Keep rich darks only in small areas. Do not make it daytime and do not wash the image out; it must still read as night.
+
+| File | Before median | Before % < 40 | After median | After % < 40 | Treatment |
+|---|---|---|---|---|---|
+| `banner.webp` | 16.2 | 82.6% | 56.8 | 10.9% | regenerated, then light shadow/midtone grade, then very light midtone nudge |
+| `opener.webp` | 15.8 | 86.7% | 56.2 | 15.5% | regenerated, then light shadow/midtone grade |
+| `closer.webp` | 36.0 | 54.4% | 56.1 | 28.1% | regenerated, then light shadow/midtone grade |
+| `thumb-f1.webp` | 18.1 | 69.7% | 55.2 | 22.9% | regenerated only |
+| `thumb-f2.webp` | 16.2 | 81.1% | 58.3 | 17.2% | regenerated, then light shadow/midtone grade |
+| `thumb-f3.webp` | 20.5 | 72.0% | 55.6 | 27.6% | regenerated only |
+| `thumb-acid.webp` | 23.0 | 67.3% | 56.3 | 27.7% | regenerated only |
+
+**Known note:** thumb-f1.webp still shows faint marks on the map that can read as pseudo-lettering, carried over from the original; the map was meant to have no words. Worth a look before bolt-in.
