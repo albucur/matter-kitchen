@@ -4,7 +4,7 @@
 - **Target release:** v1.10.0
 - **Source:** only the 9 existing WebPs from `assets/art/batch8/` on `origin/wip/m8-batch8`. That older branch was not merged.
 - **Format:** Exact-slot painterly WebP (RGB, Pillow `quality=90, method=6`), zero cropping, zero stretching, Swatch C palette (Apothecary Brass & Midnight Teal), zero text in art.
-- **Count:** 9 / 9 slots relit from the existing art and visually verified. No image was regenerated.
+- **Count:** 9 / 9 slots done and visually verified. Eight slots are tonal relights of the existing art; `thumb-viii3.webp` was later regenerated to correct the science (see below).
 
 | Slot ID | Filename | Dimensions | Aspect | Status | Brief (from Master Plan) |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | `batch8-closer` | `assets/art/batch8/closer.webp` | 1280 × 720 | 16:9 | done | Closing page: Radio lamp lit; the repaired boat riding clean |
 | `batch8-thumb-viii1` | `assets/art/batch8/thumb-viii1.webp` | 960 × 720 | 4:3 | done | VIII.1 · Follow the Electron: rusty nail in blue solution |
 | `batch8-thumb-viii2` | `assets/art/batch8/thumb-viii2.webp` | 960 × 720 | 4:3 | done | VIII.2 · Who Wants Them More? four metal strips in four dishes |
-| `batch8-thumb-viii3` | `assets/art/batch8/thumb-viii3.webp` | 960 × 720 | 4:3 | done | VIII.3 · The Pile: zinc and copper stack lighting a lamp |
+| `batch8-thumb-viii3` | `assets/art/batch8/thumb-viii3.webp` | 960 × 720 | 4:3 | done | VIII.3 · The Pile: zinc and copper stack making an electric spark |
 | `batch8-thumb-viii4` | `assets/art/batch8/thumb-viii4.webp` | 960 × 720 | 4:3 | done | VIII.4 · Running It Backwards: bubbles rising from two electrodes |
 | `batch8-thumb-viii5` | `assets/art/batch8/thumb-viii5.webp` | 960 × 720 | 4:3 | done | VIII.5 · The Sacrificial Shield: zinc block on a ship's hull |
 | `batch8-thumb-acid` | `assets/art/batch8/thumb-acid.webp` | 960 × 720 | 4:3 | done | Acid Test VIII: Cass's examiner clipboard beside Batch VIII's unlocked materials (battery and zinc block) |
@@ -39,7 +39,7 @@
 > VIII.2 · Who Wants Them More? four metal strips in four dishes. Reused existing painting; tonal relight only.
 
 ### `thumb-viii3.webp` (960 × 720, 4:3)
-> VIII.3 · The Pile: zinc and copper stack lighting a lamp. Reused existing painting; tonal relight only.
+> VIII.3 · The Pile: zinc and copper stack. Original slot (since replaced): existing painting of the pile lighting a lamp; tonal relight only. The current file is described at the end of this manifest.
 
 ### `thumb-viii4.webp` (960 × 720, 4:3)
 > VIII.4 · Running It Backwards: bubbles rising from two electrodes. Reused existing painting; tonal relight only.
@@ -107,3 +107,10 @@ Owner feedback: the night-for-day relight was "a bit overdone in brightness". Th
 | `batch8/thumb-viii3.webp` | 19.3 | 65.6 | 11.2% | 46.5 | 56.7 | 37.8% | 0.657 |
 | `batch8/thumb-viii4.webp` | 21.2 | 65.6 | 11.7% | 46.5 | 54.4 | 38.4% | 0.682 |
 | `batch8/thumb-viii5.webp` | 21.1 | 65.6 | 12.9% | 46.5 | 55.3 | 38.6% | 0.679 |
+
+## Scientific correction: thumb-viii3.webp (2026-12-30)
+
+- The previous `thumb-viii3.webp` showed the voltaic pile wired into a flame lamp, which a pile cannot power. It was regenerated in the same painterly Swatch C style.
+- The new image shows a voltaic pile of alternating silver-grey zinc and orange copper discs with cloth separators. A copper wire runs from the top terminal to a blue electric spark at the bottom terminal, with a trailing coil of wire and spare zinc and copper discs on the bench. The oil lantern on the left is a separate light source and is not connected to the pile. No text.
+- The full 4:3 image was downscaled to 960 × 720 with no cropping and saved as RGB WebP, quality 90, method 6. Same filename and size.
+- Median luma 46.5 (previous version 46.5), mean 55.6, 36.7% of pixels below luma 40. The minimum stays at true black.
