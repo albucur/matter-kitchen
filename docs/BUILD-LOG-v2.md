@@ -1,16 +1,28 @@
-## RESUME HERE (Finale · The Grand Batch · M3B next)
+## RESUME HERE (Finale · The Grand Batch · M3C + v2.0.0 release prep next)
 
-- **M2 (Batch IX · v1.11.0 target):** Complete, 15/15 QA gates green, pushed, backed up as `v1.11.0-m2` (store holds `v1.10.0-m1` + `v1.11.0-m2`).
-- **M3A (Finale skeleton, art, stories & 30 SVGs):** Complete and pushed to `wip/v2-build` (`assets/art/finale/` checked out from `origin/wip/m10-finale-art`, `chapters/ch10/` skeleton + `f1..f3/story.js` + 30 story SVGs in `assets/art/ch10/`).
+- **M2 (Batch IX · v1.11.0 target):** Complete, 15/15 QA gates green (0 failures), pushed, backed up as `v1.11.0-m2` (store holds `v1.10.0-m1` + `v1.11.0-m2`).
+- **M3A (Finale skeleton, art, stories & 30 SVGs):** Complete and pushed to `wip/v2-build`.
+- **M3B (Finale Bench Runs, Batch Tests, Final Acid Test & SymPy checks):** Complete and pushed to `wip/v2-build`:
+  - `chapters/ch10/f1..f3/toys.js`: Domino Board (`MK_TOY_DOMINO`), Hospital Planner (`MK_TOY_HOSPITAL`), Open Frontier Bench (`MK_TOY_OPEN`) with `set`/`bad` test hooks.
+  - `chapters/ch10/f1..f3/field.js`: Order of Collapse (`MK_FT_COLLAPSE`), Emergency Ledger (`MK_FT_LEDGER`), First Experiment Card (`MK_FT_OPEN`) — all non-multiple-choice.
+  - `chapters/ch10/ride.html` & `ride-data.js`: 30 cumulative items across all 9 Batches in 4 tiers (8/8/8/6).
+  - `tests/dump_ch10.js` & `tests/verify_ch10.py` wired into `tests/verify_answers.py` (**1702/1702**, 0 failures; `tools/grep_gates.py` **0 failures**).
 
 **Assumptions & parked items logged for Finale (M3):**
 1. **Folder name:** Used `chapters/ch10/` (matching `chapters.js` `n: 10, roman: 'F'` and `assets/art/ch10/` for story/Storeroom SVGs), while keeping the 7 relit painterly WebPs in `assets/art/finale/`.
 2. **Teaser video:** Parked — no video generated; intro CSS/HTML left clean with no broken media references.
 
-**Next (M3B → M3C → v2.0.0 release prep):**
-- M3B: Write `chapters/ch10/f1..f3/toys.js` (Domino Board, Hospital Planner, Open Frontier Bench), `f1..f3/field.js` (Order of Collapse, Emergency Ledger, First Experiment Card), `chapters/ch10/ride.html` & `ride-data.js` (30 cumulative items across 4 tiers: 8/8/8/6), and `tests/dump_ch10.js` + `tests/verify_ch10.py` (wired into `tests/verify_answers.py`).
-- M3C: Add 4 Finale Storeroom records (`semmelweis`, `meitner`, `lk99`, `montreal`) + 12 SVGs, `assets/js/drawers10.js` (4 Specimen Shelf cards + master dependency map Apparatus), wire Finale into `chapters.js`, `store.js` (`REQ[10] = ['f1','f2','f3']`), `index.html` / `kitchen.js`, `toys.html`, `checkrides.html`, `chapters/ch9/index.html` closer, `tools/test_finale.py`, and update `test_fit.py`, `test_contrast.py`, `test_typefloor.py`, and older drawer tab checks.
-- v2.0.0 release prep (NOT publishing to `main`): bump `sw.js` cache to `mk-v2.0` and `MK_BUILD` to `v2.0` (`build v2.0`), run `tools/gen_pre.py` + handler check, rerun all 16 QA gates, update `README-FIRST.md`, `STATUS.md`, `CHANGES.md`, `docs/HANDOVER.md`, pack `v2.0.0-rc` and rotate backups.
+**Next (M3C → v2.0.0 release prep on `wip/v2-build`, do NOT publish to `main`):**
+1. **M3C wiring & assets:**
+   - Add 4 Finale Storeroom records (`semmelweis`, `meitner`, `lk99`, `montreal`) to `archive/records.js` + 12 SVGs in `assets/art/ch10/rec-*.svg`.
+   - Create `assets/js/drawers10.js` (4 Specimen Shelf cards: saline bottle, sterile dressing, ozone-layer profile, field-hospital cot & lamp; plus Apparatus master dependency map using `.mk-app-grid` / `figure.mk-app` / `.mk-app-art` and ≥16 px SVG text).
+   - Wire Finale into `assets/js/chapters.js` (`built: true`, 3 part objects with thumbs from `assets/art/finale/`, banner/opener/closer), `assets/js/store.js` (`REQ[10] = ['f1', 'f2', 'f3']`), `index.html` / `assets/js/kitchen.js` (load `drawers10.js`, unlock-after-all-9-batches + 5 gauges lit when certified/done), `toys.html`, `checkrides.html`, `chapters/ch9/index.html` closer linking to `../ch10/index.html`.
+   - Create `tools/test_finale.py` and update `tools/test_fit.py`, `tools/test_contrast.py` (add ch10 unlock calls to `done` state), `tools/test_typefloor.py`, and older drawer tab checks if needed.
+2. **v2.0.0 release prep (on `wip/v2-build`, NOT `main`):**
+   - Bump `sw.js` cache to `mk-v2.0` and `MK_BUILD` / all footer build labels to `v2.0` (`build v2.0`) together, run `tools/gen_pre.py`, and verify `sw.js` still has `install`, `activate`, `fetch` handlers.
+   - Run ALL 16 QA gates to 0 failures.
+   - Update `README-FIRST.md`, `STATUS.md`, `CHANGES.md`, and `docs/HANDOVER.md` to v2.0.0-ready.
+   - Pack `v2.0.0-rc` backup, run `sha256sum -c`, and prune `v1.10.0-m1` so two remain (`v1.11.0-m2` + `v2.0.0-rc`).
 
 ## M2 · Batch IX · Long Chains & Molecules That Heal — 15-Gate Verification (Dec 30, 2026 ET)
 

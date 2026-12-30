@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 1659 · failed: 0
-Batch I checks passed: 412 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183 · Batch VII checks passed: 251 · Batch VIII checks passed: 47
+checks passed: 1702 · failed: 0
+Batch I checks passed: 455 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183 · Batch VII checks passed: 251 · Batch VIII checks passed: 47
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -1677,3 +1677,48 @@ PASS ch9 ride x6 valid commit index
 PASS ch9: 10 Recipe Code cards (got 10)
 PASS ch9: 2 Recipe Code cards per Bench File
 PASS ch9: all cards declare dir=False
+
+--- Finale · The Grand Batch ---
+PASS ch10: 7 nature rules on Domino Board
+PASS ch10: 3 undo tokens
+PASS ch10: 6 collapse steps in Order of Collapse
+PASS ch10: 5 open problems on Still on the Bench
+PASS ch10: 7 stations fuel sum = 96 <= 100
+PASS ch10: fuel fits 100-unit storm budget
+PASS ch10: 7 stations time sum = 185 min
+PASS ch10: prerequisite order check (Saline->Buffer, Glass->Medicine)
+PASS ch10: 3 L of 0.9% saline = 27.0 g NaCl: key 27 matches 27 (to 1 dp)
+PASS ch10: 4x Zn-Cu bank = 4.40 V: key 4.4 matches 4.4 (to 2 dp)
+PASS ch10: 2-wash K_D=4 recovery = 88.9%: key 88.9 matches 88.8889 (to 1 dp)
+PASS ch10: Final Acid Test ch == 10
+PASS ch10: Final Acid Test item counts 8/8/8/6 (got [8, 8, 8, 6])
+PASS ch10 ride f1 numeric sampleAns
+PASS ch10 ride f2 numeric sampleAns
+PASS ch10 ride f3 valid commit index
+PASS ch10 ride f4 numeric sampleAns
+PASS ch10 ride f5 numeric sampleAns
+PASS ch10 ride f6 valid commit index
+PASS ch10 ride f7 numeric sampleAns
+PASS ch10 ride f8 numeric sampleAns
+PASS ch10 ride g1 numeric sampleAns
+PASS ch10 ride g2 valid commit index
+PASS ch10 ride g3 numeric sampleAns
+PASS ch10 ride g4 numeric sampleAns
+PASS ch10 ride g5 numeric sampleAns
+PASS ch10 ride g6 numeric sampleAns
+PASS ch10 ride g7 numeric sampleAns
+PASS ch10 ride g8 valid commit index
+PASS ch10 ride h1 numeric sampleAns
+PASS ch10 ride h2 valid commit index
+PASS ch10 ride h3 valid commit index
+PASS ch10 ride h4 numeric sampleAns
+PASS ch10 ride h5 numeric sampleAns
+PASS ch10 ride h6 numeric sampleAns
+PASS ch10 ride h7 valid commit index
+PASS ch10 ride h8 numeric sampleAns
+PASS ch10 ride j1 valid commit index
+PASS ch10 ride j2 valid commit index
+PASS ch10 ride j3 valid commit index
+PASS ch10 ride j4 valid commit index
+PASS ch10 ride j5 valid commit index
+PASS ch10 ride j6 valid commit index
