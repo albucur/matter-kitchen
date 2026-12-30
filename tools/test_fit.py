@@ -150,7 +150,7 @@ try:
             ['chapters/ch5/index.html', 'chapters/ch5/ride.html', 'deck/index.html?ch=5&from=hub'] + ['chapters/ch5/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')] + \
             ['chapters/ch6/index.html', 'chapters/ch6/ride.html', 'deck/index.html?ch=6&from=hub'] + ['chapters/ch6/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')] + \
             ['chapters/ch7/index.html', 'chapters/ch7/ride.html', 'deck/index.html?ch=7&from=hub'] + ['chapters/ch7/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')] + \
-            ['chapters/ch8/index.html', 'chapters/ch8/ride.html', 'deck/index.html?ch=8&from=hub'] + ['chapters/ch8/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')] +
+            ['chapters/ch8/index.html', 'chapters/ch8/ride.html', 'deck/index.html?ch=8&from=hub'] + ['chapters/ch8/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')] + \
             ['chapters/ch9/index.html', 'chapters/ch9/ride.html', 'deck/index.html?ch=9&from=hub'] + ['chapters/ch9/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('toy', 'code', 'field', 'log')]
         for pg in pages:
             page.goto(BASE + pg); page.wait_for_load_state('networkidle'); page.wait_for_timeout(120)

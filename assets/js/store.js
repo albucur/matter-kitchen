@@ -28,3 +28,42 @@
   function setRide(n, tier, res) {
     return mutate(n, function (c) {
       var k = 't' + tier, r = c.ride[k] || { passed: 0, best: 0, perfect: 0, runs: 0 };
+      r.runs++; r.best = Math.max(r.best, res.score || 0);
+      if (res.passed) r.passed = 1; if (res.perfect) r.perfect = 1;
+      c.ride[k] = r;
+    });
+  }
+  function tierOpen(n, tier) {
+    if (window.MKAdmin && MKAdmin.unlockAll && MKAdmin.unlockAll()) return true;
+    if (tier === 1) return true; var r = ride(n)['t' + (tier - 1)];
+    if (tier === 4) return !!(r && r.perfect);
+    return !!(r && r.passed);
+  }
+  function chapterDone(n) { var req = REQ[n]; if (!req) return false; var c = ch(n); return req.every(function (f) { return c.subs[f] && c.subs[f].done; }); }
+  function certified(n) { var r = ride(n).t3; return !!(r && r.passed); }
+  function lessonStars(n, f) { // done lesson: toy best (min 1); the Batch Test is needed for the third star
+    var c = ch(n); if (!(c.subs[f] && c.subs[f].done)) return 0;
+    var t = Math.max(1, c.toy[f] || 0); return c.ft[f] ? t : Math.min(t, 2);
+  }
+
+  function ui() { return readJSON(UI, {}); }
+  function setUI(k, v) { var u = ui(); u[k] = v; writeJSON(UI, u); } // UI prefs are allowed in every mode
+  function scMode() { var m = localStorage.getItem(SC); return m === 'deep' ? 'deep' : 'lite'; }
+  function setScMode(m) { try { localStorage.setItem(SC, m === 'deep' ? 'deep' : 'lite'); } catch (e) {} fire('scmode', m); }
+
+  function on(fn) { listeners.push(fn); }
+  function fire(type, detail) {
+    listeners.forEach(function (fn) { try { fn(type, detail); } catch (e) { console.warn(e); } });
+    try { window.dispatchEvent(new CustomEvent('mk:' + type, { detail: detail })); } catch (e) {}
+  }
+  function replace(s) { if (readOnly()) return false; return writeJSON(KEY, s) && (fire('restore', s), true); }
+
+  window.MK_BUILD = MK_BUILD;
+  window.MK = {
+    BUILD: MK_BUILD, KEY: KEY, UI_KEY: UI, SC_KEY: SC, REQ: REQ, OVERCLOCK: OVERCLOCK,
+    load: load, save: save, replace: replace, ch: ch, subDone: subDone, realSubDone: realSubDone, markDone: markDone,
+    best: best, stars: stars, setExpert: setExpert, ride: ride, setRide: setRide, tierOpen: tierOpen,
+    chapterDone: chapterDone, certified: certified, lessonStars: lessonStars,
+    ui: ui, setUI: setUI, scMode: scMode, setScMode: setScMode, on: on, fire: fire, readOnly: readOnly
+  };
+})();
