@@ -1,12 +1,16 @@
-## RESUME HERE (Finale · The Grand Batch · M3 build)
+## RESUME HERE (Finale · The Grand Batch · M3B next)
 
-Batch IX · Long Chains & Molecules That Heal (target v1.11.0) is **complete, verified across all 15 QA gates with 0 failures, pushed to `wip/v2-build`, and backed up as `v1.11.0-m2`** (store rotated to `v1.10.0-m1` + `v1.11.0-m2`).
+- **M2 (Batch IX · v1.11.0 target):** Complete, 15/15 QA gates green, pushed, backed up as `v1.11.0-m2` (store holds `v1.10.0-m1` + `v1.11.0-m2`).
+- **M3A (Finale skeleton, art, stories & 30 SVGs):** Complete and pushed to `wip/v2-build` (`assets/art/finale/` checked out from `origin/wip/m10-finale-art`, `chapters/ch10/` skeleton + `f1..f3/story.js` + 30 story SVGs in `assets/art/ch10/`).
 
-Proceeding to Finale · The Grand Batch (target v2.0.0):
-- M3A: checkout `origin/wip/m10-finale-art -- assets/art/finale/`, create `chapters/ch10/` (matching `chapters.js` `n: 10, roman: 'F'`) skeleton, 3 parts (The Blank Run, The Final Acid Test, Still on the Bench) with stories & 30 story SVGs.
-- M3B: Domino Board (Part 1), Final Acid Test (30 cumulative items in 4 tiers) + Hospital Planner (Part 2), Still on the Bench (Part 3), and `tests/verify_ch10.py` SymPy checks.
-- M3C: 4 Storeroom records (12 SVGs), 4 Specimen Shelf cards (`drawers10.js`), unlock-after-all-9-batches logic, wiring into home/indexes/Batch IX closer, `tools/test_finale.py`, then all 16 QA gates.
-- v2.0.0 release prep on `wip/v2-build` (NOT publishing to `main`): bump `sw.js` cache to `mk-v2.0` and `MK_BUILD` to `v2.0` (build label `build v2.0`), run `tools/gen_pre.py` + handler check, rerun all 16 gates, update docs, pack `v2.0.0-rc` and rotate backups.
+**Assumptions & parked items logged for Finale (M3):**
+1. **Folder name:** Used `chapters/ch10/` (matching `chapters.js` `n: 10, roman: 'F'` and `assets/art/ch10/` for story/Storeroom SVGs), while keeping the 7 relit painterly WebPs in `assets/art/finale/`.
+2. **Teaser video:** Parked — no video generated; intro CSS/HTML left clean with no broken media references.
+
+**Next (M3B → M3C → v2.0.0 release prep):**
+- M3B: Write `chapters/ch10/f1..f3/toys.js` (Domino Board, Hospital Planner, Open Frontier Bench), `f1..f3/field.js` (Order of Collapse, Emergency Ledger, First Experiment Card), `chapters/ch10/ride.html` & `ride-data.js` (30 cumulative items across 4 tiers: 8/8/8/6), and `tests/dump_ch10.js` + `tests/verify_ch10.py` (wired into `tests/verify_answers.py`).
+- M3C: Add 4 Finale Storeroom records (`semmelweis`, `meitner`, `lk99`, `montreal`) + 12 SVGs, `assets/js/drawers10.js` (4 Specimen Shelf cards + master dependency map Apparatus), wire Finale into `chapters.js`, `store.js` (`REQ[10] = ['f1','f2','f3']`), `index.html` / `kitchen.js`, `toys.html`, `checkrides.html`, `chapters/ch9/index.html` closer, `tools/test_finale.py`, and update `test_fit.py`, `test_contrast.py`, `test_typefloor.py`, and older drawer tab checks.
+- v2.0.0 release prep (NOT publishing to `main`): bump `sw.js` cache to `mk-v2.0` and `MK_BUILD` to `v2.0` (`build v2.0`), run `tools/gen_pre.py` + handler check, rerun all 16 QA gates, update `README-FIRST.md`, `STATUS.md`, `CHANGES.md`, `docs/HANDOVER.md`, pack `v2.0.0-rc` and rotate backups.
 
 ## M2 · Batch IX · Long Chains & Molecules That Heal — 15-Gate Verification (Dec 30, 2026 ET)
 
