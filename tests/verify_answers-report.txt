@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 1559 · failed: 0
-Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183 · Batch VII checks passed: 251
+checks passed: 1606 · failed: 0
+Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183 · Batch VII checks passed: 251 · Batch VIII checks passed: 47
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -1573,3 +1573,52 @@ PASS Batch VII painterly WebP exists: thumb-vii2.webp
 PASS Batch VII painterly WebP exists: thumb-vii3.webp
 PASS Batch VII painterly WebP exists: thumb-vii4.webp
 PASS Batch VII painterly WebP exists: thumb-vii5.webp
+
+--- Batch VIII · Electron Traffic ---
+PASS ch8 Fe+Cu2+ electrons: got=2, want=2 (diff=0.00e+00)
+PASS ch8 Fe(III) ox state: got=3, want=3 (diff=0.00e+00)
+PASS ch8 dE Zn|Cu: got=1.1, want=1.1 (diff=0.00e+00)
+PASS ch8 dE Fe|Cu: got=0.78, want=0.78 (diff=0.00e+00)
+PASS ch8 dE Zn|Ag: got=1.56, want=1.56 (diff=0.00e+00)
+PASS ch8 displacement direction Fe/Cu
+PASS ch8 model Zn|Cu E0: got=1.1, want=1.1 (diff=0.00e+00)
+PASS ch8 model Zn|Cu dG: got=-212.26700000000002, want=-212.267 (diff=2.84e-14)
+PASS ch8 key Zn|Cu dG: got=-212.27, want=-212.267 (diff=3.00e-03)
+PASS ch8 5x Zn|Cu stack: got=5.5, want=5.5 (diff=0.00e+00)
+PASS ch8 open salt bridge = 0 V: got=0, want=0 (diff=0.00e+00)
+PASS ch8 3x Zn|Ag stack: got=4.68, want=4.68 (diff=0.00e+00)
+PASS ch8 Faraday Q 2A 30min: got=3600, want=3600 (diff=0.00e+00)
+PASS ch8 Faraday ne 3600C: got=0.03731149919676634, want=0.0373115 (diff=0.00e+00)
+PASS ch8 Faraday Cu mass 30min: got=1.1854982639788567, want=1.1855 (diff=0.00e+00)
+PASS ch8 key Cu mass 1.19 g: got=1.19, want=1.1855 (diff=4.50e-03)
+PASS ch8 key time for 2.00 g Cu: got=50.6, want=50.6116 (diff=1.16e-02)
+PASS ch8 hull 1 block scratched days: got=170.80522132716993, want=170.805 (diff=0.00e+00)
+PASS ch8 hull 2 blocks scratched days: got=341.61044265433986, want=341.61 (diff=0.00e+00)
+PASS ch8 hull 1 block intact paint days: got=569.3507377572331, want=569.351 (diff=0.00e+00)
+PASS ch8 key 1 block scratched: got=170.8, want=170.805 (diff=5.22e-03)
+PASS ch8 key 2 blocks scratched: got=341.6, want=341.61 (diff=1.04e-02)
+PASS ch8 key 1 block intact: got=569.4, want=569.351 (diff=4.93e-02)
+PASS ch8 180-day season threshold
+PASS ch8 Acid Test VIII has 30 items (got 30)
+PASS ch8 tier counts 8/8/8/6 (got {1: 8, 2: 8, 3: 8, 4: 6})
+PASS ch8 ride k1: 200 seeds match SymPy (bad=0)
+PASS ch8 ride k2: 200 seeds match SymPy (bad=0)
+PASS ch8 ride k3: 200 seeds match SymPy (bad=0)
+PASS ch8 ride k4: 200 seeds match SymPy (bad=0)
+PASS ch8 ride k5: 200 seeds match SymPy (bad=0)
+PASS ch8 ride k6: 200 seeds match SymPy (bad=0)
+PASS ch8 ride f1: 200 seeds match SymPy (bad=0)
+PASS ch8 ride f2: 200 seeds match SymPy (bad=0)
+PASS ch8 ride f3: 200 seeds match SymPy (bad=0)
+PASS ch8 ride f4: 200 seeds match SymPy (bad=0)
+PASS ch8 ride f5: 200 seeds match SymPy (bad=0)
+PASS ch8 ride f6: 200 seeds match SymPy (bad=0)
+PASS ch8 ride r1: 200 seeds match SymPy (bad=0)
+PASS ch8 ride r2: 200 seeds match SymPy (bad=0)
+PASS ch8 ride r3: 200 seeds match SymPy (bad=0)
+PASS ch8 ride r4: 200 seeds match SymPy (bad=0)
+PASS ch8 ride r5: 200 seeds match SymPy (bad=0)
+PASS ch8 ride r6: 200 seeds match SymPy (bad=0)
+PASS ch8 ride r7: 200 seeds match SymPy (bad=0)
+PASS ch8 ride r8: 200 seeds match SymPy (bad=0)
+PASS ch8 ride x6: 200 seeds match SymPy (bad=0)

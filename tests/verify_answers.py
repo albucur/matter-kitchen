@@ -275,10 +275,19 @@ lines.append('--- Batch VII · Acids and Bases ---')
 verify_ch7.run(ok)
 CH7_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n6
 
+
+# ---------- Batch VIII (M8): SymPy checks live in tests/verify_ch8.py and share this report ----------
+import verify_ch8
+_n7 = sum(1 for l in lines if l.startswith('PASS'))
+lines.append('')
+lines.append('--- Batch VIII · Electron Traffic ---')
+verify_ch8.run(ok)
+CH8_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n7
+
 os.makedirs(os.path.join(HERE, 'answer-keys'), exist_ok=True)
 json.dump({'chapter': 1, 'tolDefault': TOL, 'items': key_out, 'toyKeys': K}, open(os.path.join(HERE, 'answer-keys', 'ch1.json'), 'w'), indent=1)
 passed = sum(1 for l in lines if l.startswith('PASS'))
-report = ['Matter Kitchen · Chapter I answer-key gate', 'checks passed: %d · failed: %d' % (passed, len(fails)), 'Batch I checks passed: %d · Batch II checks passed: %d · Batch III checks passed: %d · Batch IV checks passed: %d · Batch V checks passed: %d · Batch VI checks passed: %d · Batch VII checks passed: %d' % (passed - CH2_PASS - CH3_PASS - CH4_PASS - CH5_PASS - CH6_PASS - CH7_PASS, CH2_PASS, CH3_PASS, CH4_PASS, CH5_PASS, CH6_PASS, CH7_PASS), ''] + lines
+report = ['Matter Kitchen · Chapter I answer-key gate', 'checks passed: %d · failed: %d' % (passed, len(fails)), 'Batch I checks passed: %d · Batch II checks passed: %d · Batch III checks passed: %d · Batch IV checks passed: %d · Batch V checks passed: %d · Batch VI checks passed: %d · Batch VII checks passed: %d · Batch VIII checks passed: %d' % (passed - CH2_PASS - CH3_PASS - CH4_PASS - CH5_PASS - CH6_PASS - CH7_PASS - CH8_PASS, CH2_PASS, CH3_PASS, CH4_PASS, CH5_PASS, CH6_PASS, CH7_PASS, CH8_PASS), ''] + lines
 open(os.path.join(HERE, 'verify_answers-report.txt'), 'w').write('\n'.join(report) + '\n')
 print('\n'.join(report[:2])); [print(f) for f in fails]
 sys.exit(1 if fails else 0)
