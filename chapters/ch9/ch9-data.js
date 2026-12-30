@@ -27,7 +27,7 @@
   window.MK_CH9_MONOMERS = {
     pe:     { key: 'pe',     name: 'Polyethylene', repeat: '−CH₂−CH₂−',        type: 'Addition',     M: 28.05,  baseMPa: 30,  hbond: 1.0,  baseStretch: 85 },
     nylon:  { key: 'nylon',  name: 'Nylon 6,6',    repeat: '−NH(CH₂)₆NHCO(CH₂)₄CO−', type: 'Condensation', M: 226.32, baseMPa: 95,  hbond: 2.4,  baseStretch: 40 },
-    aramid: { key: 'aramid', name: 'Aramid (Kevlar-class)', repeat: '−NH−C₆H₄−NH−CO−C₆H₄−CO−', type: 'Condensation', M: 238.24, baseMPa: 210, hbond: 3.4,  baseStretch: 16 }
+    aramid: { key: 'aramid', name: 'Aramid (para-aramid)', repeat: '−NH−C₆H₄−NH−CO−C₆H₄−CO−', type: 'Condensation', M: 238.24, baseMPa: 210, hbond: 3.4,  baseStretch: 16 }
   };
 
   // Cu K-alpha X-ray wavelength (Angstroms) and NaCl reference plane spacing

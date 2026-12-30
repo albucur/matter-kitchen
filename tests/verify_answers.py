@@ -284,6 +284,14 @@ lines.append('--- Batch VIII · Electron Traffic ---')
 verify_ch8.run(ok)
 CH8_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n7
 
+# ---------- Batch IX · Long Chains & Molecules That Heal ----------
+import verify_ch9
+_n8 = sum(1 for l in lines if l.startswith('PASS'))
+lines.append('')
+lines.append('--- Batch IX · Long Chains & Molecules That Heal ---')
+verify_ch9.run_ch9(ok, near)
+CH9_PASS = sum(1 for l in lines if l.startswith('PASS')) - _n8
+
 os.makedirs(os.path.join(HERE, 'answer-keys'), exist_ok=True)
 json.dump({'chapter': 1, 'tolDefault': TOL, 'items': key_out, 'toyKeys': K}, open(os.path.join(HERE, 'answer-keys', 'ch1.json'), 'w'), indent=1)
 passed = sum(1 for l in lines if l.startswith('PASS'))
