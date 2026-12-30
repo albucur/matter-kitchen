@@ -10,12 +10,12 @@ Alex approved finishing Batch VIII, Batch IX and the Finale. Work is on the inte
 |---|---|---|
 | M0 | Relit art for Batches I to VII, gold banner label fix, corrected handover docs | Done; all 13 QA gates match v1.9.0 |
 | M1 | Batch VIII · Electron Traffic (v1.10.0 target): full batch, art, Bench Runs, Tests, Acid Test VIII, Storeroom, drawers8, 14/14 QA gates green | Done (verify 1606, fit 9078, contrast 492, typefloor 2736, ch8 4317 — 0 failures) |
-| M2 | Batch IX · Long Chains & Molecules That Heal (v1.11.0 target): art, framework, stories, Bench Runs, Tests, Acid Test IX, Storeroom, drawers9, 15 QA gates | Next |
+| M2 | Batch IX · Long Chains & Molecules That Heal (v1.11.0 target): full batch, art, Bench Runs, Tests, Acid Test IX, Storeroom, drawers9, 15/15 QA gates green | Done (verify 1659, fit 9543, contrast 558, typefloor 3072, ch9 4325 — 0 failures) |
 | M7 | Finale · The Grand Batch: art and The Blank Run | Planned |
 | M8 | Finale: The Final Acid Test and Still on the Bench | Planned |
 | M9 | Final v2.0.0: cache and build label bumped together, full regression, offline check | Planned; publish only on Alex's command |
 
-Release backups for the integration build: v1.9.1-m0 and v1.10.0-m1 (current store; v1.9.0 pruned on rotation). Cache and build label remain mk-v1.9 / build v1.9 until Finale.
+Release backups for the integration build: v1.10.0-m1 and v1.11.0-m2 (current store; v1.9.1-m0 pruned on rotation). Cache and build label remain mk-v1.9 / build v1.9 until Finale.
 
 ## Live state (v1.9.0)
 

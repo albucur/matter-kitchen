@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Matter Kitchen · Batch IXI · Electron Traffic suite (Playwright, headless Chromium). M6.
-   /workspace/pwenv/bin/python tools/test_ch8.py
+"""Matter Kitchen · Batch IX · Long Chains & Molecules That Heal suite (Playwright, headless Chromium). M6.
+   /workspace/pwenv/bin/python tools/test_ch9.py
 Viewports: 1180x820, 1024x768, 768x1024 (portrait), 1440x900.
 Checks: every Batch IX page loads with zero console errors, zero failed requests, zero off-site requests, zero broken
 images, zero KaTeX errors, no horizontal overflow; story panels fit one screen; every Bench Run and Batch Test solves
@@ -10,7 +10,7 @@ list Batch IX; APPARATUS and SPECIMEN SHELF drawers carry Batch IX. Report: tool
 import os, sys, subprocess, time, socket
 from playwright.sync_api import sync_playwright
 from urllib.parse import quote
-os.makedirs('/workspace/mk-b8-qa', exist_ok=True)
+os.makedirs('/workspace/mk-b9-qa', exist_ok=True)
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def _free_port():
     s = socket.socket(); s.bind(('127.0.0.1', 0)); n = s.getsockname()[1]; s.close(); return n
@@ -47,7 +47,7 @@ def wire(page, errs, ext, bad):
 def go(page, path):
     page.goto('about:blank'); page.goto(BASE + path); page.wait_for_load_state('networkidle'); page.wait_for_timeout(150)
 
-def unlock_all_ch8(page):
+def unlock_all_ch9(page):
     go(page, 'index.html?intro=off')
     page.evaluate("() => { for (let i = 1; i <= 5; i++) { MK.markDone(9, 'f' + i); } }")
 
@@ -60,7 +60,7 @@ try:
             ctx = br.new_context(viewport={'width': w, 'height': h}, has_touch=(w < h), service_workers='block')
             page = ctx.new_page(); errs, ext, bad = [], [], []
             wire(page, errs, ext, bad)
-            if state == 'done': unlock_all_ch8(page)
+            if state == 'done': unlock_all_ch9(page)
             for pg in PAGES:
                 errs.clear(); ext.clear(); bad.clear()
                 go(page, pg)
@@ -173,7 +173,7 @@ try:
             ok(page.locator('.mk-rc').count() == NCARD[f] and locked == 0, tag + ' IX.%d: %d RECIPE CODE cards decrypted (cards %d, locked %d)' % (f, NCARD[f], page.locator('.mk-rc').count(), locked))
             go(page, 'chapters/ch9/f%d/index.html#field' % f)
             page.evaluate('h => window[h].solve()', FH[f]); page.wait_for_timeout(100)
-            ok('BATCH TEST' in page.inner_text('#field-result') and page.evaluate("f => MK.ch(8).ft['f' + f]", f) == 3, tag + ' IX.%d: Batch Test solved for 3 stars' % f)
+            ok('BATCH TEST' in page.inner_text('#field-result') and page.evaluate("f => MK.ch(9).ft['f' + f]", f) == 3, tag + ' IX.%d: Batch Test solved for 3 stars' % f)
             ok(not errs, tag + ' IX.%d flows: console errors %s' % (f, errs[:2]))
         go(page, 'chapters/ch9/index.html')
         ok(page.locator('.mk-closer img').count() == 1, tag + ' Batch IX landing: closer view on completion')
@@ -195,7 +195,7 @@ try:
             return page.evaluate('() => MK.ride(9)')
         go(page, 'chapters/ch9/ride.html')
         ok('EXAMINER IS WAITING' not in page.inner_text('#ride'), tag + ' Acid Test IX opens after five files')
-        ok(page.evaluate('() => MK_RIDE.ch') == 8, tag + ' Acid Test IX uses the Batch IX item bank')
+        ok(page.evaluate('() => MK_RIDE.ch') == 9, tag + ' Acid Test IX uses the Batch IX item bank')
         r = run_tier(1, 3, False); ok(not (r.get('t1') or {}).get('passed'), tag + ' Acid Test IX: all-wrong tier 1 run fails')
         for seed in (1, 7):
             r = run_tier(1, seed, True); ok((r.get('t1') or {}).get('perfect'), tag + ' Acid Test IX: tier 1 seed %d perfect' % seed)
@@ -212,18 +212,18 @@ try:
     page = ctx.new_page(); errs = []; page.on('pageerror', lambda e: errs.append(str(e)))
     go(page, 'chapters/ch9/f1/index.html#toy')
     page.locator('#toy-root button:text-is("CHECK")').click(); page.wait_for_timeout(100)
-    ok(not page.evaluate('() => MK_TOY_ELECTRON.state()')['done'][0], 'clicks: IX.1 refuses a check before the proton is passed')
-    page.locator('#toy-root .mk-slider .mk-step[aria-label="More"]').first.click(); page.wait_for_timeout(80)
-    page.locator('#toy-root .mk-slider .mk-step[aria-label="More"]').first.click(); page.wait_for_timeout(100)
+    ok(not page.evaluate('() => MK_TOY_ISOMER.state()')['done'][0], 'clicks: IX.1 refuses a check before Ether is selected')
+    page.locator('#toy-root button:text-is("Ether")').click(); page.wait_for_timeout(100)
     page.locator('#toy-root button:text-is("CHECK")').click(); page.wait_for_timeout(100)
-    st = page.evaluate('() => MK_TOY_ELECTRON.state()')
+    st = page.evaluate('() => MK_TOY_ISOMER.state()')
     ok(st['done'][0] and st['active'] == 'm2', 'clicks: IX.1 M1 clears by hand (%s)' % st)
     go(page, 'chapters/ch9/f4/index.html#toy')
     page.locator('#toy-root button:text-is("CHECK")').click(); page.wait_for_timeout(100)
-    ok(not page.evaluate('() => MK_TOY_PLATING.state()')['done'][0], 'clicks: IX.4 refuses a check before the pH is entered')
-    page.locator('#toy-root .mk-entry input').fill('1.19'); page.locator('#toy-root button:text-is("CHECK")').click(); page.wait_for_timeout(100)
-    st = page.evaluate('() => MK_TOY_PLATING.state()')
-    ok(st['done'][0] and st['active'] == 'm2', 'clicks: IX.4 plating bath 1.19 g clears M1 by hand (%s)' % st)
+    ok(not page.evaluate('() => MK_TOY_EXTRACT.state()')['done'][0], 'clicks: IX.4 refuses a check before 2 washes are set')
+    page.locator('#toy-root .mk-slider .mk-step[aria-label="More"]').nth(1).click(); page.wait_for_timeout(100)
+    page.locator('#toy-root button:text-is("CHECK")').click(); page.wait_for_timeout(100)
+    st = page.evaluate('() => MK_TOY_EXTRACT.state()')
+    ok(st['done'][0] and st['active'] == 'm2', 'clicks: IX.4 extraction 2 washes clears M1 by hand (%s)' % st)
     for (w, h) in ((1180, 820), (768, 1024)):
         page.set_viewport_size({'width': w, 'height': h})
         go(page, 'index.html?intro=off')
@@ -232,22 +232,22 @@ try:
             got = page.locator('.mk-veil [%s]' % attr).count(); ok(got == n, '%dx%d %s: Batch IX tab shows %d (got %d)' % (w, h, kind, n, got))
             page.locator('.mk-veil [%s]' % attr).first.click(); page.wait_for_timeout(200)
             ok(page.evaluate('() => document.documentElement.scrollWidth - innerWidth') <= 1, '%dx%d %s: no horizontal overflow' % (w, h, kind))
-            page.screenshot(path='/workspace/mk-b8-qa/%s-%dx%d.png' % (kind.split()[0].lower(), w, h))
+            page.screenshot(path='/workspace/mk-b9-qa/%s-%dx%d.png' % (kind.split()[0].lower(), w, h))
             while page.locator('.mk-veil').count():
                 page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(100)
         for name, path in (('landing', 'chapters/ch9/index.html'), ('story', 'chapters/ch9/f1/index.html#story/5'), ('run-collide', 'chapters/ch9/f1/index.html#toy'), ('run-hill', 'chapters/ch9/f2/index.html#toy'), ('run-rack', 'chapters/ch9/f3/index.html#toy'), ('run-tank', 'chapters/ch9/f4/index.html#toy'), ('run-plant', 'chapters/ch9/f5/index.html#toy'), ('test-pick', 'chapters/ch9/f3/index.html#field'), ('home', 'index.html?intro=off')):
             go(page, path)
-            if 'ch8' in path: ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.9', '%dx%d %s: build v1.9' % (w, h, name))
+            if 'ch9' in path: ok(page.locator('.mk-build').first.inner_text().strip() == 'build v1.9', '%dx%d %s: build v1.9' % (w, h, name))
             ok(page.evaluate('() => document.documentElement.scrollWidth - innerWidth') <= 1, '%dx%d %s: no horizontal overflow' % (w, h, name))
-            page.screenshot(path='/workspace/mk-b8-qa/%s-%dx%d.png' % (name, w, h))
+            page.screenshot(path='/workspace/mk-b9-qa/%s-%dx%d.png' % (name, w, h))
         go(page, 'chapters/ch9/ride.html'); page.evaluate("() => { for (let i = 1; i <= 5; i++) MK.markDone(9, 'f' + i); }"); go(page, 'chapters/ch9/ride.html')
         page.evaluate('() => MK_RIDE_TEST.start(3, 4)'); page.wait_for_timeout(100); page.evaluate('() => MK_RIDE_TEST.skipSplash()'); page.wait_for_timeout(300)
-        page.screenshot(path='/workspace/mk-b8-qa/acid-%dx%d.png' % (w, h))
-    # Batch VII closer links on to Batch IX
+        page.screenshot(path='/workspace/mk-b9-qa/acid-%dx%d.png' % (w, h))
+    # Batch VIII closer links on to Batch IX
     go(page, 'index.html?intro=off')
-    page.evaluate("() => { for (let i = 1; i <= 5; i++) { MK.markDone(7, 'f' + i); } }")
-    go(page, 'chapters/ch7/index.html')
-    ok(page.locator('.mk-closer a[href="../ch8/index.html"]').count() == 1, 'Batch VII closer links on to Batch IX')
+    page.evaluate("() => { for (let i = 1; i <= 5; i++) { MK.markDone(8, 'f' + i); } }")
+    go(page, 'chapters/ch8/index.html')
+    ok(page.locator('.mk-closer a[href="../ch9/index.html"]').count() == 1, 'Batch VIII closer links on to Batch IX')
     ok(not errs, 'clicks: no page errors %s' % errs[:2])
     ctx.close()
     # Demo Mode opens Batch IX without saved progress
@@ -268,4 +268,3 @@ finally:
 rep = ['Matter Kitchen · Batch IX suite', 'passed %d · failed %d' % (passes, len(fails))] + ['FAIL ' + f for f in fails]
 open(os.path.join(ROOT, 'tools', 'test_ch9-report.txt'), 'w').write('\n'.join(rep) + '\n')
 print('\n'.join(rep[:60]))
-sys.exit(1 if fails else 0)

@@ -1,8 +1,37 @@
-## RESUME HERE (Batch IX · M2 build)
+## RESUME HERE (Finale · The Grand Batch · M3 build)
 
-Batch VIII · Electron Traffic (target v1.10.0) is **complete, verified across all 14 QA gates with 0 failures, pushed to `wip/v2-build`, and backed up as `v1.10.0-m1`** (store rotated to `v1.9.1-m0` + `v1.10.0-m1`).
+Batch IX · Long Chains & Molecules That Heal (target v1.11.0) is **complete, verified across all 15 QA gates with 0 failures, pushed to `wip/v2-build`, and backed up as `v1.11.0-m2`** (store rotated to `v1.10.0-m1` + `v1.11.0-m2`).
 
-Proceeding to Batch IX · Long Chains & Molecules That Heal (target v1.11.0): M2A (skeleton, art, stories, 50 story SVGs) → M2B (Bench Runs, Batch Tests, Recipe Codes, verify_ch9) → M2C (Acid Test IX, Storeroom, drawers9, wiring, test_ch9, all 15 gates, backup `v1.11.0-m2`).
+Proceeding to Finale · The Grand Batch (target v2.0.0):
+- M3A: checkout `origin/wip/m10-finale-art -- assets/art/finale/`, create `chapters/ch10/` (matching `chapters.js` `n: 10, roman: 'F'`) skeleton, 3 parts (The Blank Run, The Final Acid Test, Still on the Bench) with stories & 30 story SVGs.
+- M3B: Domino Board (Part 1), Final Acid Test (30 cumulative items in 4 tiers) + Hospital Planner (Part 2), Still on the Bench (Part 3), and `tests/verify_ch10.py` SymPy checks.
+- M3C: 4 Storeroom records (12 SVGs), 4 Specimen Shelf cards (`drawers10.js`), unlock-after-all-9-batches logic, wiring into home/indexes/Batch IX closer, `tools/test_finale.py`, then all 16 QA gates.
+- v2.0.0 release prep on `wip/v2-build` (NOT publishing to `main`): bump `sw.js` cache to `mk-v2.0` and `MK_BUILD` to `v2.0` (build label `build v2.0`), run `tools/gen_pre.py` + handler check, rerun all 16 gates, update docs, pack `v2.0.0-rc` and rotate backups.
+
+## M2 · Batch IX · Long Chains & Molecules That Heal — 15-Gate Verification (Dec 30, 2026 ET)
+
+All 15 gates passed with **0 failures**:
+- `tests/verify_answers.py`: **1659/1659** (+53 SymPy checks for Batch IX)
+- `tools/grep_gates.py`: **0 failures** (288 shipped files, up from 260)
+- `tools/test_fit.py`: **9543/9543** (+465 checks for Batch IX routes & drawers)
+- `tools/test_contrast.py`: **0 failures (558 states)** (+66 states for Batch IX fresh/done)
+- `tools/test_typefloor.py`: **0 failures (3072 states)** (+336 states for Batch IX across 4 viewports × 2 modes)
+- `tools/test_v1.py`: **1763/1763**
+- `tools/test_m1a.py`: **397/397**
+- `tools/test_ch2.py`: **4179/4179**
+- `tools/test_ch3.py`: **4224/4224**
+- `tools/test_ch4.py`: **4303/4303**
+- `tools/test_ch5.py`: **4250/4250**
+- `tools/test_ch6.py`: **4300/4300**
+- `tools/test_ch7.py`: **4309/4309**
+- `tools/test_ch8.py`: **4317/4317**
+- `tools/test_ch9.py`: **4325/4325**
+
+Fixes applied before final M2C sign-off:
+- `chapters/ch9/ride-data.js`: closed missing `)` on `T({ id: 'x3', ... })`.
+- `chapters/ch9/ride.html`: fixed kicker, locked count (`subDone(9, ...)`), and back-button label from Batch VIII copy-paste.
+- `chapters/ch9/f1..f5/toys.js`: added `set` and `bad` state payloads to all `check`-based missions so `solve()` and `fail()` test hooks work cleanly.
+- `tools/test_ch9.py`: fixed Batch VIII copy-paste references (`MK.ch(9)`, `MK_RIDE.ch == 9`, real-click tests for `MK_TOY_ISOMER` and `MK_TOY_EXTRACT`, Batch VIII closer link check, screenshot dir `/workspace/mk-b9-qa`).
 
 ## M1 · Batch VIII · Electron Traffic — 14-Gate Verification (Dec 30, 2026 ET)
 

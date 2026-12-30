@@ -18,7 +18,7 @@
 <header class="mk-bar-top mk-top">
     <a class="mk-key mk-backkey" data-return data-trail-back href="../../index.html">◂ BACK</a>
     <span class="mk-led" aria-hidden="true"></span>
-    <div class="mk-titles"><div class="mk-kicker">Acid Test VIII · Electron Traffic</div><h1 class="mk-title">Cass Asks · Batch IX</h1></div>
+    <div class="mk-titles"><div class="mk-kicker">Acid Test IX · Long Chains &amp; Molecules That Heal</div><h1 class="mk-title">Cass Asks · Batch IX</h1></div>
     <nav class="mk-strip" aria-label="Controls"><a class="mk-key brass" href="../../index.html">◂ THE KITCHEN</a></nav>
   </header>
 <div class="mk-fmain"><div class="mk-fscroll" tabindex="0"><main class="mk-wrap"><div id="ride"></div></main></div>
@@ -50,8 +50,8 @@ MKAdmin.mountReturns({ href: 'index.html', label: 'Batch IX' });
 (function () {
   var host = document.getElementById('ride');
   if (MK.chapterDone(9) || MKAdmin.unlockAll()) { MKRide.mount(host); return; }
-  var n = MKCh.get(9).lessons.filter(function (l) { return MK.subDone(8, 'f' + l.f); }).length;
-  host.innerHTML = '<div class="mk-card mk-ride-locked"><h2>THE EXAMINER IS WAITING</h2><p>CASS ASKS opens when all five Batch IX Bench Files are sealed. You have ' + n + ' of 5.</p><p><a class="mk-btn mk-btn-hot" href="index.html">BACK TO BATCH VIII</a></p></div>';
+  var n = MKCh.get(9).lessons.filter(function (l) { return MK.subDone(9, 'f' + l.f); }).length;
+  host.innerHTML = '<div class="mk-card mk-ride-locked"><h2>THE EXAMINER IS WAITING</h2><p>CASS ASKS opens when all five Batch IX Bench Files are sealed. You have ' + n + ' of 5.</p><p><a class="mk-btn mk-btn-hot" href="index.html">BACK TO BATCH IX</a></p></div>';
 })();
 </script>
 <script src="../../assets/js/ui.js"></script>

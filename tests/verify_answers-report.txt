@@ -1,6 +1,6 @@
 Matter Kitchen · Chapter I answer-key gate
-checks passed: 1606 · failed: 0
-Batch I checks passed: 359 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183 · Batch VII checks passed: 251 · Batch VIII checks passed: 47
+checks passed: 1659 · failed: 0
+Batch I checks passed: 412 · Batch II checks passed: 166 · Batch III checks passed: 198 · Batch IV checks passed: 194 · Batch V checks passed: 208 · Batch VI checks passed: 183 · Batch VII checks passed: 251 · Batch VIII checks passed: 47
 
 PASS ride has 30 items (got 30)
 PASS tier pools 8/8/8/6
@@ -1622,3 +1622,58 @@ PASS ch8 ride r6: 200 seeds match SymPy (bad=0)
 PASS ch8 ride r7: 200 seeds match SymPy (bad=0)
 PASS ch8 ride r8: 200 seeds match SymPy (bad=0)
 PASS ch8 ride x6: 200 seeds match SymPy (bad=0)
+
+--- Batch IX · Long Chains & Molecules That Heal ---
+PASS ch9: C4H10 has 2 isomers
+PASS ch9: C5H12 has 3 isomers
+PASS ch9: C6H14 has 5 isomers
+PASS ch9: C5H12 bp rank straight > branched > compact
+PASS ch9: C2H6O ethanol liquid, dimethyl ether gas at 20 C
+PASS ch9: ester condensation loses 1 H2O
+PASS ch9: ethyl acetate molar mass: key 88.11 matches 88.1 (to 1 dp)
+PASS ch9: condensation mass balance
+PASS ch9: PE n=1000 molar mass = 28050: key 28050 matches 28050 (to 0 dp)
+PASS ch9: Nylon 6,6 n=500 molar mass = 113160: key 113160 matches 113160 (to 0 dp)
+PASS ch9: extraction K_D=4 n=1 pct: key 80 matches 80 (to 1 dp)
+PASS ch9: extraction K_D=4 n=2 pct: key 88.9 matches 88.8889 (to 1 dp)
+PASS ch9: extraction K_D=4 n=3 pct: key 92.1 matches 92.1283 (to 1 dp)
+PASS ch9: 2 half washes beat 85% target
+PASS ch9: theta [L]=10 Kd=2 = 83.3%: key 83.3 matches 83.3333 (to 1 dp)
+PASS ch9: theta [L]=10 Kd=40 = 20.0%: key 20 matches 20 (to 1 dp)
+PASS ch9: NaCl n=1 Bragg angle 15.9 deg: key 15.9 matches 15.8669 (to 1 dp)
+PASS ch9: NaCl n=2 Bragg angle 33.1 deg: key 33.1 matches 33.1483 (to 1 dp)
+PASS ch9: d from 20 deg = 2.25 A: key 2.25 matches 2.25425 (to 2 dp)
+PASS ch9: Acid Test IX item counts 8/8/8/6 (got [8, 8, 8, 6])
+PASS ch9 ride k1 numeric sampleAns
+PASS ch9 ride k2 numeric sampleAns
+PASS ch9 ride k3 valid commit index
+PASS ch9 ride k4 valid commit index
+PASS ch9 ride k5 valid commit index
+PASS ch9 ride k6 numeric sampleAns
+PASS ch9 ride k7 valid commit index
+PASS ch9 ride k8 valid commit index
+PASS ch9 ride f1 numeric sampleAns
+PASS ch9 ride f2 valid commit index
+PASS ch9 ride f3 numeric sampleAns
+PASS ch9 ride f4 numeric sampleAns
+PASS ch9 ride f5 numeric sampleAns
+PASS ch9 ride f6 numeric sampleAns
+PASS ch9 ride f7 valid commit index
+PASS ch9 ride f8 valid commit index
+PASS ch9 ride r1 valid commit index
+PASS ch9 ride r2 numeric sampleAns
+PASS ch9 ride r3 valid commit index
+PASS ch9 ride r4 numeric sampleAns
+PASS ch9 ride r5 numeric sampleAns
+PASS ch9 ride r6 numeric sampleAns
+PASS ch9 ride r7 numeric sampleAns
+PASS ch9 ride r8 valid commit index
+PASS ch9 ride x1 valid commit index
+PASS ch9 ride x2 valid commit index
+PASS ch9 ride x3 numeric sampleAns
+PASS ch9 ride x4 valid commit index
+PASS ch9 ride x5 valid commit index
+PASS ch9 ride x6 valid commit index
+PASS ch9: 10 Recipe Code cards (got 10)
+PASS ch9: 2 Recipe Code cards per Bench File
+PASS ch9: all cards declare dir=False

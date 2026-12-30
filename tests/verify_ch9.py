@@ -1,5 +1,5 @@
 """SymPy answer-key verification for Batch IX · Long Chains & Molecules That Heal."""
-import json, math, subprocess, sys
+import json, subprocess, sys
 from pathlib import Path
 import sympy as sp
 
@@ -50,31 +50,18 @@ def run_ch9(ok, near):
     near(K['bragg']['naclTheta2'], th2, 1, 'ch9: NaCl n=2 Bragg angle 33.1 deg')
     near(K['bragg']['dFrom20deg'], d20, 2, 'ch9: d from 20 deg = 2.25 A')
 
-    # 7. Acid Test IX structure & numeric answer checks
-    ride = D['ride']
-    counts = [len(ride['items'][t]) for t in ('t1', 't2', 't3', 't4')]
+    # 7. Acid Test IX structure & answer checks (8 / 8 / 8 / 6)
+    items = D['ride']['items']
+    counts = [sum(1 for it in items if it['tier'] == t) for t in (1, 2, 3, 4)]
     ok(counts == [8, 8, 8, 6], f'ch9: Acid Test IX item counts 8/8/8/6 (got {counts})')
-    for t in ('t1', 't2', 't3', 't4'):
-        for it in ride['items'][t]:
-            if it['kind'] == 'mc':
-                ok(0 <= it['ans'] < len(it['opts']), f"ch9 ride {it['id']} valid MC index")
-            else:
-                ok(isinstance(it['ans'], (int, float)), f"ch9 ride {it['id']} numeric answer")
+    for it in items:
+        if it['fmt'] == 'commit':
+            ok(0 <= it['ans'] < it['nopts'], f"ch9 ride {it['id']} valid commit index")
+        else:
+            ok(isinstance(it['sampleAns'], (int, float)), f"ch9 ride {it['id']} numeric sampleAns")
 
     # 8. Recipe Code cards
     cards = D['cards']
     ok(len(cards) == 10, f'ch9: 10 Recipe Code cards (got {len(cards)})')
     ok([sum(1 for c in cards if c['sub'] == s) for s in range(1, 6)] == [2, 2, 2, 2, 2], 'ch9: 2 Recipe Code cards per Bench File')
     ok(all(c.get('dir') is False for c in cards), 'ch9: all cards declare dir=False')
-
-if __name__ == '__main__':
-    passed = failed = 0
-    def ok(cond, msg):
-        global passed, failed
-        if cond: passed += 1
-        else: failed += 1; print('FAIL:', msg)
-    def near(a, b, dec, msg):
-        ok(round(float(a), dec) == round(float(b), dec) or abs(float(a) - float(b)) <= 1.5 * (10 ** -dec), f'{msg} (got {a}, want {b})')
-    run_ch9(ok, near)
-    print(f'ch9 standalone: {passed} passed, {failed} failed')
-    sys.exit(1 if failed else 0)
