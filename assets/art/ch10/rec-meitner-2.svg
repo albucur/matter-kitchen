@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960">
+  <rect width="1280" height="960" fill="#0B181E"/>
+  <rect x="20" y="20" width="1240" height="920" rx="18" fill="#102830" stroke="#5AA2E8" stroke-width="4"/>
+  <text x="640" y="230" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#E5C06A" text-anchor="middle">HOLO-RECORD · 1938–1939</text>
+  <text x="640" y="432" font-family="system-ui,sans-serif" font-size="44" font-weight="800" fill="#ECF2F0" text-anchor="middle">THE ATOM THAT SPLIT</text>
+  <text x="640" y="614" font-family="system-ui,sans-serif" font-size="30" font-weight="600" fill="#5AA2E8" text-anchor="middle">Uranium nucleus split — chemistry hands off to physics</text>
+  <text x="640" y="768" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#9FC4CC" text-anchor="middle">PANEL 2 · WHAT IT EARNS ON THE BENCH</text>
+</svg>

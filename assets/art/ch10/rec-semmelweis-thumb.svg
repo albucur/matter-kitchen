@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#0B181E"/>
+  <rect x="20" y="20" width="360" height="260" rx="18" fill="#102830" stroke="#4FD1B5" stroke-width="4"/>
+  <text x="200" y="72" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#E5C06A" text-anchor="middle">COLD CASE · VIENNA 1847</text>
+  <text x="200" y="135" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#ECF2F0" text-anchor="middle">WASH YOUR HANDS</text>
+  <text x="200" y="192" font-family="system-ui,sans-serif" font-size="20" font-weight="600" fill="#4FD1B5" text-anchor="middle">Ignaz Semmelweis · chlorinated lime</text>
+  <text x="200" y="240" font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#9FC4CC" text-anchor="middle">One variable changed — ward deaths fell sharply</text>
+</svg>

@@ -103,10 +103,15 @@
         { f: 4, code: 'IX.4', title: 'Lock and Key', toy: 'EXTRACTION FUNNEL & DOCKING BAY', field: 'Purify and Fit', thumb: 'assets/art/batch9/thumb-ix4.webp' },
         { f: 5, code: 'IX.5', title: 'Seeing, Then Designing', stretch: true, toy: 'DIFFRACTION BENCH', field: 'One Change at a Time', thumb: 'assets/art/batch9/thumb-ix5.webp' }
       ] },
-    { n: 10, roman: 'F', title: 'The Grand Batch', finale: true, status: 'soon', icon: 'hospital', zone: ['water', 'food', 'shelter', 'power', 'health'], material: 'Field hospital', jars: ['FIELD HOSPITAL'],
+    { n: 10, roman: 'F', title: 'The Grand Batch', finale: true, status: 'open', built: true, icon: 'hospital', zone: ['water', 'food', 'shelter', 'power', 'health'], material: 'Field hospital', jars: ['FIELD HOSPITAL'],
+      banner: 'assets/art/finale/banner.webp', opener: 'assets/art/finale/opener.webp', closer: 'assets/art/finale/closer.webp',
       arc: 'A storm, casualties on the way, and only rock, air and seawater. Opens when all nine Batches are sealed.',
-      people: 'Every earlier figure',
-      lessons: ['THE BLANK RUN', 'THE FINAL ACID TEST', 'STILL ON THE BENCH'] }
+      people: 'Semmelweis · Meitner · Frisch · Molina · Rowland',
+      lessons: [
+        { f: 1, code: 'F.1', title: 'The Blank Run', toy: 'DOMINO BOARD', field: 'Order of Collapse', thumb: 'assets/art/finale/thumb-f1.webp' },
+        { f: 2, code: 'F.2', title: 'The Final Acid Test', toy: 'HOSPITAL PLANNER', field: 'Emergency Ledger', thumb: 'assets/art/finale/thumb-f2.webp' },
+        { f: 3, code: 'F.3', title: 'Still on the Bench', stretch: true, toy: 'OPEN FRONTIER BENCH', field: 'First Experiment Card', thumb: 'assets/art/finale/thumb-f3.webp' }
+      ] }
   ];
   var ZONES = [
     { id: 'water', label: 'WATER' }, { id: 'food', label: 'FOOD' }, { id: 'shelter', label: 'SHELTER' },

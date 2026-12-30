@@ -30,6 +30,8 @@ PAGES = ['index.html?intro=off', 'index.html?intro=on', 'toys.html', 'checkrides
          ['archive/record.html?id=' + r for r in ('frogpile', 'potashburst', 'bookbinder', 'shipweed', 'twins1886')] + \
          ['deck/index.html?ch=9&from=hub', 'chapters/ch9/index.html', 'chapters/ch9/ride.html'] + ['chapters/ch9/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'story/5', 'toy', 'code', 'field', 'log')] + \
          ['archive/record.html?id=' + r for r in ('wohler', 'giants', 'eightmice', 'hodgkin', 'elion')] + \
+         ['chapters/ch10/index.html', 'chapters/ch10/ride.html'] + ['chapters/ch10/f%d/index.html#%s' % (f, t) for f in range(1, 4) for t in ('story/1', 'story/5', 'toy', 'field', 'log')] + \
+         ['archive/record.html?id=' + r for r in ('semmelweis', 'meitner', 'lk99', 'montreal')] + \
          ['archive/record.html?id=' + r for r in ('lechatelier', 'wheatalarm', 'haberbosch', 'otherrecord', 'temperaturelaw')]
 
 PROBE = r"""() => {

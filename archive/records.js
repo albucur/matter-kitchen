@@ -1632,3 +1632,45 @@ window.MK_RECORDS = {
   };
   Object.keys(add).forEach(function (k) { MK_RECORDS.recs[k] = add[k]; });
 })();
+
+/* Finale · The Grand Batch STOREROOM records (4 records: Semmelweis, Meitner & Frisch, LK-99, Molina & Rowland). */
+(function () {
+  var listAdd = [
+    [10, "COLD CASE", "Wash your hands", "One changed variable — chlorinated lime — cut ward deaths sharply.", "semmelweis", 1],
+    [10, "HOLO-RECORD", "The atom that split on a walk", "Meitner and Frisch worked out nuclear fission: where chemistry hands off to physics.", "meitner", 3],
+    [10, "MYTH BUSTED", "The superconductor that was not", "LK-99 (2023): independent replication traced the signs to Cu₂S impurities.", "lk99", 3],
+    [10, "FIELD NOTE", "The sky was repairable", "Molina, Rowland, and the 1987 Montreal Protocol healed the ozone layer.", "montreal", 3]
+  ];
+  listAdd.forEach(function (r) { MK_RECORDS.list.push(r); });
+  var add = {
+    "semmelweis": {
+      "title": "Wash your hands", "type": "COLD CASE", "thumb": "../assets/art/ch10/rec-semmelweis-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch10/rec-semmelweis-1.svg", "alt": "Vienna maternity clinic comparison showing mortality drop after chlorinated-lime handwashing", "lines": [["n", "COLD CASE"], ["x", "In Vienna’s doctors’ maternity clinic, deaths ran roughly three times higher than in the midwives’ clinic. Ignaz Semmelweis required chlorinated-lime handwashing and deaths fell sharply."], ["x", "Ignaz Semmelweis · Vienna · 1847"]] },
+        { "img": "../assets/art/ch10/rec-semmelweis-2.svg", "alt": "Controlled blank-run comparison holding all ward routines steady except one variable", "lines": [["x", "He could not yet explain the mechanism and was widely dismissed — yet his intervention was a textbook blank run: change one variable and measure what moves."], ["v", "A blank run in real life (F.1)."]] }
+      ]
+    },
+    "meitner": {
+      "title": "The atom that split on a walk", "type": "HOLO-RECORD", "bonus": true, "thumb": "../assets/art/ch10/rec-meitner-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch10/rec-meitner-1.svg", "alt": "Lise Meitner and Otto Frisch calculating uranium fission on a snowy walk in Sweden", "lines": [["n", "HOLO-RECORD"], ["x", "In exile in Sweden, Lise Meitner worked out with her nephew Otto Frisch what Hahn and Strassmann’s barium meant: the uranium nucleus itself had split. The Nobel went to Hahn alone."], ["x", "Lise Meitner and Otto Frisch · 1938 to 1939"]] },
+        { "img": "../assets/art/ch10/rec-meitner-2.svg", "alt": "Boundary diagram separating valence electron chemistry from nuclear physics", "lines": [["x", "Chemistry rearranges outer electron shells while nuclei stay intact. Splitting a nucleus crosses the boundary into physics — knowing where your map ends is part of science."], ["v", "Some questions leave chemistry (F.3)."]] }
+      ]
+    },
+    "lk99": {
+      "title": "The superconductor that was not", "type": "MYTH BUSTED", "bonus": true, "thumb": "../assets/art/ch10/rec-lk99-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch10/rec-lk99-1.svg", "alt": "Replication laboratories checking LK-99 crystals with 4-probe resistance and Meissner tests", "lines": [["n", "MYTH BUSTED"], ["x", "In 2023 a preprint claimed a superconductor at room temperature and normal pressure. Laboratories around the world rushed to repeat the synthesis."], ["x", "LK-99 · 2023"]] },
+        { "img": "../assets/art/ch10/rec-lk99-2.svg", "alt": "Copper sulfide impurity phase transition explaining the apparent signal", "lines": [["x", "Independent teams showed impurities such as copper sulfide (Cu₂S) explained the striking signs without true zero resistance or Meissner expulsion. The prize is still unclaimed."], ["v", "How a claim is tested (F.3)."]] }
+      ]
+    },
+    "montreal": {
+      "title": "The sky was repairable", "type": "FIELD NOTE", "thumb": "../assets/art/ch10/rec-montreal-thumb.svg",
+      "panels": [
+        { "img": "../assets/art/ch10/rec-montreal-1.svg", "alt": "Stratospheric ozone profile showing catalytic CFC chlorine destruction", "lines": [["n", "FIELD NOTE"], ["x", "In 1974 Mario Molina and F. Sherwood Rowland calculated that long-lived chlorofluorocarbons would reach the stratosphere and destroy protective ozone."], ["x", "Mario Molina and F. Sherwood Rowland 1974 · Montreal Protocol 1987"]] },
+        { "img": "../assets/art/ch10/rec-montreal-2.svg", "alt": "Global ozone recovery curve following the 1987 Montreal Protocol phase-out", "lines": [["x", "Measurements bore out the danger, nations signed the 1987 Montreal Protocol to phase CFCs out, and the ozone layer began to heal."], ["v", "Chemistry can undo damage (F.3)."]] }
+      ]
+    }
+  };
+  Object.keys(add).forEach(function (k) { MK_RECORDS.recs[k] = add[k]; });
+})();

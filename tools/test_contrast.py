@@ -61,13 +61,15 @@ PAGES = ['index.html?intro=off', 'chapters/ch1/index.html', 'chapters/ch1/ride.h
         ['archive/record.html?id=' + r for r in ('frogpile', 'potashburst', 'bookbinder', 'shipweed', 'twins1886')] + \
         ['chapters/ch9/index.html', 'chapters/ch9/ride.html', 'deck/index.html?ch=9&from=hub'] + ['chapters/ch9/f%d/index.html#%s' % (f, t) for f in range(1, 6) for t in ('story/1', 'toy', 'code', 'field', 'log')] + \
         ['archive/record.html?id=' + r for r in ('wohler', 'giants', 'eightmice', 'hodgkin', 'elion')] + \
+        ['chapters/ch10/index.html', 'chapters/ch10/ride.html'] + ['chapters/ch10/f%d/index.html#%s' % (f, t) for f in range(1, 4) for t in ('story/1', 'toy', 'field', 'log')] + \
+        ['archive/record.html?id=' + r for r in ('semmelweis', 'meitner', 'lk99', 'montreal')] + \
         ['archive/record.html?id=' + r for r in ('lechatelier', 'wheatalarm', 'haberbosch', 'otherrecord', 'temperaturelaw')]
 fails = []; n = 0
 try:
   with sync_playwright() as p:
     br = p.chromium.launch(); ctx = br.new_context(viewport={'width': 1180, 'height': 750}, service_workers='block'); page = ctx.new_page()
     for state in ('fresh', 'done'):
-        if state == 'done': page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); MK.markDone(2,'f'+i); MK.best(2,'toy','f'+i,3); MK.best(2,'ft','f'+i,3); MK.markDone(3,'f'+i); MK.best(3,'toy','f'+i,3); MK.best(3,'ft','f'+i,3); MK.markDone(4,'f'+i); MK.best(4,'toy','f'+i,3); MK.best(4,'ft','f'+i,3); MK.markDone(5,'f'+i); MK.best(5,'toy','f'+i,3); MK.best(5,'ft','f'+i,3); MK.markDone(6,'f'+i); MK.best(6,'toy','f'+i,3); MK.best(6,'ft','f'+i,3); MK.markDone(7,'f'+i); MK.best(7,'toy','f'+i,3); MK.best(7,'ft','f'+i,3); MK.markDone(8,'f'+i); MK.best(8,'toy','f'+i,3); MK.best(8,'ft','f'+i,3); MK.markDone(9,'f'+i); MK.best(9,'toy','f'+i,3); MK.best(9,'ft','f'+i,3); }")
+        if state == 'done': page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); MK.markDone(2,'f'+i); MK.best(2,'toy','f'+i,3); MK.best(2,'ft','f'+i,3); MK.markDone(3,'f'+i); MK.best(3,'toy','f'+i,3); MK.best(3,'ft','f'+i,3); MK.markDone(4,'f'+i); MK.best(4,'toy','f'+i,3); MK.best(4,'ft','f'+i,3); MK.markDone(5,'f'+i); MK.best(5,'toy','f'+i,3); MK.best(5,'ft','f'+i,3); MK.markDone(6,'f'+i); MK.best(6,'toy','f'+i,3); MK.best(6,'ft','f'+i,3); MK.markDone(7,'f'+i); MK.best(7,'toy','f'+i,3); MK.best(7,'ft','f'+i,3); MK.markDone(8,'f'+i); MK.best(8,'toy','f'+i,3); MK.best(8,'ft','f'+i,3); MK.markDone(9,'f'+i); MK.best(9,'toy','f'+i,3); MK.best(9,'ft','f'+i,3); } for (var j=1;j<=3;j++){ MK.markDone(10,'f'+j); MK.best(10,'toy','f'+j,3); MK.best(10,'ft','f'+j,3); }")
         for pg in PAGES:
             page.goto(BASE + pg); page.wait_for_load_state('networkidle'); page.wait_for_timeout(200)
             if pg.endswith('ride.html') and state == 'done':
