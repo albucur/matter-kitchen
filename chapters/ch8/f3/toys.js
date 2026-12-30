@@ -38,7 +38,7 @@
       out += '<rect x="424" y="110" width="136" height="200" rx="12" fill="#0B181E" stroke="' + (radioOn ? '#4FD1B5' : '#2B4B57') + '" stroke-width="4"/>';
       out += '<circle cx="492" cy="175" r="30" fill="' + (radioOn ? '#FFE27A' : '#1E323A') + '" stroke="' + (radioOn ? '#F27430' : '#4A626C') + '" stroke-width="4"/>';
       out += '<text x="492" y="242" font-size="20" font-weight="700" fill="' + (radioOn ? '#4FD1B5' : '#99B3B8') + '" text-anchor="middle">' + (radioOn ? 'RADIO ON' : 'RADIO OFF') + '</text>';
-      out += '<text x="492" y="276" font-size="18" font-weight="700" fill="#E5C06A" text-anchor="middle">≥ 4.50 V</text>';
+      out += '<text x="492" y="276" font-size="22" font-weight="700" fill="#E5C06A" text-anchor="middle">≥ 4.50 V</text>';
       return out;
     },
     readout: function (s) {

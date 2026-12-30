@@ -65,7 +65,7 @@ try:
   with sync_playwright() as p:
     br = p.chromium.launch(); ctx = br.new_context(viewport={'width': 1180, 'height': 750}, service_workers='block'); page = ctx.new_page()
     for state in ('fresh', 'done'):
-        if state == 'done': page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); MK.markDone(2,'f'+i); MK.best(2,'toy','f'+i,3); MK.best(2,'ft','f'+i,3); MK.markDone(3,'f'+i); MK.best(3,'toy','f'+i,3); MK.best(3,'ft','f'+i,3); MK.markDone(4,'f'+i); MK.best(4,'toy','f'+i,3); MK.best(4,'ft','f'+i,3); MK.markDone(5,'f'+i); MK.best(5,'toy','f'+i,3); MK.best(5,'ft','f'+i,3); MK.markDone(6,'f'+i); MK.best(6,'toy','f'+i,3); MK.best(6,'ft','f'+i,3); MK.markDone(7,'f'+i); MK.best(7,'toy','f'+i,3); MK.best(7,'ft','f'+i,3); }")
+        if state == 'done': page.goto(BASE + 'index.html?intro=off'); page.evaluate("for (var i=1;i<=5;i++){ MK.markDone(1,'f'+i); MK.best(1,'toy','f'+i,3); MK.best(1,'ft','f'+i,3); MK.markDone(2,'f'+i); MK.best(2,'toy','f'+i,3); MK.best(2,'ft','f'+i,3); MK.markDone(3,'f'+i); MK.best(3,'toy','f'+i,3); MK.best(3,'ft','f'+i,3); MK.markDone(4,'f'+i); MK.best(4,'toy','f'+i,3); MK.best(4,'ft','f'+i,3); MK.markDone(5,'f'+i); MK.best(5,'toy','f'+i,3); MK.best(5,'ft','f'+i,3); MK.markDone(6,'f'+i); MK.best(6,'toy','f'+i,3); MK.best(6,'ft','f'+i,3); MK.markDone(7,'f'+i); MK.best(7,'toy','f'+i,3); MK.best(7,'ft','f'+i,3); MK.markDone(8,'f'+i); MK.best(8,'toy','f'+i,3); MK.best(8,'ft','f'+i,3); }")
         for pg in PAGES:
             page.goto(BASE + pg); page.wait_for_load_state('networkidle'); page.wait_for_timeout(200)
             if pg.endswith('ride.html') and state == 'done':

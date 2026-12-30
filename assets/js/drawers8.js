@@ -228,19 +228,25 @@
   function addTab(which) {
     styleTabs();
     var veils = document.querySelectorAll('.mk-veil'), v = veils[veils.length - 1]; if (!v) return;
-    var bar = v.querySelector('.b2-batchtabs'); if (!bar) return;
-    if (!bar.querySelector('[data-b="8"]')) {
-      var b8 = document.createElement('button'); b8.type = 'button'; b8.className = 'mk-pick'; b8.setAttribute('role', 'tab'); b8.setAttribute('data-b', '8');
-      b8.setAttribute('aria-selected', 'false'); b8.setAttribute('aria-pressed', 'false'); b8.textContent = 'BATCH VIII';
-      bar.appendChild(b8);
+    var body = v.querySelector('.mk-pop-body'), bar = body && body.querySelector('.b2-batchtabs');
+    if (!bar && body) { var t = document.createElement('div'); t.innerHTML = tabs(1); bar = t.firstChild; body.insertBefore(bar, body.firstChild); }
+    if (!bar) return;
+    for (var i = 1; i <= 8; i++) {
+      if (!bar.querySelector('[data-b="' + i + '"]')) {
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mk-pick';
+        btn.setAttribute('role', 'tab'); btn.setAttribute('data-b', String(i));
+        btn.setAttribute('aria-selected', 'false'); btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = 'BATCH ' + ROMAN[i];
+        bar.appendChild(btn);
+      }
     }
     wire(v, which);
   }
 
   function apparatus8() {
     styleTabs();
-    var html = tabs(8) + '<p>Batch VIII apparatus. Tap to open the live standard-potential scale and compare any pair of metals.</p><div class="mk-appgrid">' + APPARATUS.map(function (a, i) {
-      return '<article class="mk-appcard"><button type="button" class="mk-appbtn" data-app8="' + i + '">' + a.draw() + '<span class="mk-appcap">OPEN LIVE SCALE</span></button><h3>' + esc(a.name) + '</h3><p>' + esc(a.text) + '</p><ul>' + a.parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></article>';
+    var html = tabs(8) + '<p>Live tools of the Batch VIII bench. Tap a tool to use it.</p><div class="mk-app-grid">' + APPARATUS.map(function (a, i) {
+      return '<figure class="mk-app"><button type="button" class="mk-app-art" data-app8="' + i + '" aria-label="Open: ' + esc(a.name) + '">' + a.draw() + '</button><figcaption><b>' + esc(a.name) + '</b><ul>' + a.parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul><p>' + esc(a.text) + '</p></figcaption></figure>';
     }).join('') + '</div>';
     var m = MKUI.modal({ title: 'Apparatus · Batch VIII', html: html });
     wire(m.body, 'app');

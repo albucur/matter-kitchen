@@ -1,13 +1,32 @@
-## RESUME HERE (Batch VIII · M1C verification & backup)
+## RESUME HERE (Batch IX · M2 build)
 
-Batch VIII · Electron Traffic (target v1.10.0) code, art, SVGs, Bench Runs, Batch Tests, Recipe Code cards, Acid Test VIII, Storeroom records, `drawers8.js`, `sw.js` precache (912 files, handlers intact), SymPy checks, and test harness updates are **complete and pushed to `wip/v2-build`**.
+Batch VIII · Electron Traffic (target v1.10.0) is **complete, verified across all 14 QA gates with 0 failures, pushed to `wip/v2-build`, and backed up as `v1.10.0-m1`** (store rotated to `v1.9.1-m0` + `v1.10.0-m1`).
 
-Exact next steps for the next worker:
-1. Run `MK_DEMO_PASS="$MK_DEMO_PASS" /workspace/pwenv/bin/python tools/test_ch8.py` (fixed the 5 leftover Batch VII references in `test_ch8.py` right before handoff; expect 0 failures).
-2. Run the full 14-gate suite (all 13 existing gates + `test_ch8.py`), logging to `/workspace/mk-logs/`, and fix any regressions if found.
-3. Update `STATUS.md` with the 14-gate counts for Batch VIII.
-4. Pack backup: `bash tools/pack_release.sh 1.10.0-m1 "v2 build: Batch VIII complete" /cursor/stores/store-329d57c7-64bc-4a25-965b-42ccf3f0debd/backups/matter-kitchen/v1.10.0-m1`, verify with `sha256sum -c`, then prune the oldest release backup folder so exactly two `vX` folders remain (leave `art/` untouched).
-5. Commit and push to `wip/v2-build`, then proceed to Batch IX · Long Chains & Molecules That Heal (v1.11.0).
+Proceeding to Batch IX · Long Chains & Molecules That Heal (target v1.11.0): M2A (skeleton, art, stories, 50 story SVGs) → M2B (Bench Runs, Batch Tests, Recipe Codes, verify_ch9) → M2C (Acid Test IX, Storeroom, drawers9, wiring, test_ch9, all 15 gates, backup `v1.11.0-m2`).
+
+## M1 · Batch VIII · Electron Traffic — 14-Gate Verification (Dec 30, 2026 ET)
+
+All 14 gates passed with **0 failures**:
+- `tests/verify_answers.py`: **1606/1606** (+47 SymPy checks for Batch VIII)
+- `tools/grep_gates.py`: **0 failures** (260 shipped files, up from 232)
+- `tools/test_fit.py`: **9078/9078** (+465 checks for Batch VIII routes & drawers)
+- `tools/test_contrast.py`: **0 failures (492 states)** (+66 states for Batch VIII fresh/done)
+- `tools/test_typefloor.py`: **0 failures (2736 states)** (+336 states for Batch VIII across 4 viewports × 2 modes)
+- `tools/test_v1.py`: **1763/1763**
+- `tools/test_m1a.py`: **397/397**
+- `tools/test_ch2.py`: **4179/4179**
+- `tools/test_ch3.py`: **4224/4224**
+- `tools/test_ch4.py`: **4303/4303**
+- `tools/test_ch5.py`: **4250/4250**
+- `tools/test_ch6.py`: **4300/4300**
+- `tools/test_ch7.py`: **4309/4309**
+- `tools/test_ch8.py`: **4317/4317**
+
+Fixes applied before final M1C sign-off:
+- `assets/js/drawers8.js`: aligned Apparatus markup to `.mk-app-grid` / `figure.mk-app` / `.mk-app-art` (fixing 16 typefloor failures where the thumbnail SVG scaled text to 5 px) and ensured `addTab()` restores all 8 batch tabs when opening via older Batch I–VII drawers.
+- `chapters/ch8/f3/toys.js`: raised `≥ 4.50 V` SVG label from `font-size="18"` to `font-size="22"` so it stays ≥ 16 px at 1024×768.
+- `chapters/ch8/f2/story.js`: added `{NAME}` token in panel 1 so player-name substitution is covered in VIII.2.
+- `tools/test_contrast.py`: added Batch VIII unlock calls to the `done` state setup.
 
 ## M1 · Batch VIII · Electron Traffic (target v1.10.0, Dec 30, 2026 ET)
 

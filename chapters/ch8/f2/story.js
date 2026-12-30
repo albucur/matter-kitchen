@@ -4,7 +4,7 @@ window.MK_LESSON_META = {"crisis": "Four metals, four solutions. Which coats whi
   var A = '../../../assets/art/ch8/';
   function P(i, alt, lines) { return { img: A + 'f2-p' + i + '.svg', alt: alt, lines: lines, hist: false }; }
   window.MK_STORY = [
-    P(1, "Four metal strips (zinc, iron, copper, gold) lined up beside four labelled solution dishes", [["n", "BENCH EIGHT · FOUR METALS, FOUR DISHES."], ["v", "Iron gave electrons to copper. What if we dip copper into iron solution? Does it run backwards?"], ["a", "Not by itself. One metal pulls harder."]]),
+    P(1, "Four metal strips (zinc, iron, copper, gold) lined up beside four labelled solution dishes", [["n", "BENCH EIGHT · FOUR METALS, FOUR DISHES."], ["v", "{NAME}, iron gave electrons to copper. What if we dip copper into iron solution? Does it run backwards?"], ["a", "Not by itself. One metal pulls harder."]]),
     P(2, "Ice hockey head-to-head standings table showing how rankings come from matchups", [["a", "Like ice-hockey standings: you build the ladder from head-to-head games, not reputations."], ["v", "And you do not need every possible matchup if you pick smart tests."]]),
     P(3, "Zinc strip coated dark in iron solution and red in copper solution; copper uncoated in iron solution", [["v", "Dip zinc in Fe²⁺: zinc coats. Dip iron in Cu²⁺: iron coats. Dip copper in Zn²⁺ or Fe²⁺: nothing happens."], ["a", "So Cu²⁺ pulls hardest, then Fe²⁺, then Zn²⁺."]]),
     P(4, "Four-rung activity ladder ordered from zinc at the bottom to gold at the top", [["v", "Three clean tests settle all four metals: zinc gives up electrons most easily; gold clings to them hardest."]]),
