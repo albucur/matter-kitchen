@@ -74,8 +74,8 @@ try:
         page = ctx.new_page(); errs, ext, bad = [], [], []
         wire(page, errs, ext, bad)
         go(page, 'index.html?intro=off')
-        ok(page.locator('[data-ch="10"]').count() == 1, tag + ' home: Finale tile present')
-        page.locator('[data-ch="10"]').first.click(); page.wait_for_timeout(120)
+        ok(page.locator('[data-batch="10"]').count() == 1, tag + ' home: Finale tile present')
+        page.click('[data-batch="10"]'); page.wait_for_timeout(120)
         ok(page.locator('a[href*="chapters/ch10/index.html"]').count() >= 1, tag + ' home: Finale opens to chapters/ch10')
 
         # Drawers: Apparatus (1) and Specimen Shelf (4) on Finale tab, plus all 9 older tabs intact

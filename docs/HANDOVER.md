@@ -1,13 +1,13 @@
 # Matter Kitchen · HANDOVER (zero start)
 
-**Rewritten Dec 29, 2026 (ET) for v1.9.0.** For a Grok Bot on a different account with no memory, no skills, no box files and no history. Start with README-FIRST.md, then docs/WORKFLOW-RULES.md, docs/OWNER-RULES-LEDGER.md and STATUS.md, then this file. Where older documents in this repo (handover/, docs/plans/, older sections of CHANGES.md) describe v1.2, the navy theme, cropping art sheets or a cloud-agent publish step, **this file and the ledger's newest sections win**.
+**Updated Dec 30, 2026 (ET) for v2.0.0-rc on `wip/v2-build` (`main` stays at v1.9.0 until Alex says to publish).** For a Grok Bot on a different account with no memory, no skills, no box files and no history. Start with README-FIRST.md, then docs/WORKFLOW-RULES.md, docs/OWNER-RULES-LEDGER.md and STATUS.md, then this file. Where older documents in this repo (handover/, docs/plans/, older sections of CHANGES.md) describe v1.2, the navy theme, cropping art sheets or a cloud-agent publish step, **this file and the ledger's newest sections win**.
 
 ## Contents
 1. Current state · 2. Links, people, identity · 3. Rules that matter most · 4. Repo layout · 5. Architecture · 6. Anatomy of a Batch · 7. How to add the next Batch (Batch VIII) · 8. Art · 9. Character references · 10. Fresh-box setup and the 13 QA gates · 11. Release, publish and backups · 12. Passcodes and secrets · 13. Roadmap · 14. Glossary · Appendix: historical handover notes (v1.2.1)
 
 ## 1. Current state
 
-- **v1.9.0 is live on `main`**: Batches I to VII published. Cache `mk-v1.9`, label "build v1.9", 810 precached files. All 13 QA gates at 0 failures (STATUS.md has every count).
+- **v2.0.0-rc is complete and verified on `wip/v2-build` (NOT published to `main` yet; `main` remains at v1.9.0 until Alex approves publish):** All 10 units (Batches I–IX + Finale · The Grand Batch) are built with relit art and the gold-label backing fix. Cache `mk-v2.0`, label "build v2.0", 1083 precached files (`install`, `activate`, `fetch` handlers intact). All 16 QA gates pass with 0 failures (counts in STATUS.md and docs/BUILD-LOG-v2.md). Store backups: `v1.11.0-m2` and `v2.0.0-rc`.
 - **Next: Batch VIII · Electron Traffic (v1.10.0).** The 9 exact-slot painterly WebPs are already on the remote branch `origin/wip/m8-batch8-art` under `assets/art/batch8/`, relit and with the corrected VIII.3 spark. **Do not regenerate them.** Batch IX art is on `origin/wip/m9-batch9-art` (`assets/art/batch9/`) and Finale art is on `origin/wip/m10-finale-art` (`assets/art/finale/`).
 - Then Batch IX · Long Chains & Molecules That Heal (v1.11.0) and Finale · The Grand Batch (v2.0.0).
 - Full scripts and art briefs: **docs/MASTER-SCRIPT-AND-ART-PLAN.md**.

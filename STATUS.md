@@ -1,82 +1,59 @@
 # Matter Kitchen · STATUS
 
-Updated: Dec 30, 2026 ET · **v1.9.0 (Batch VII · Acids and Bases) is live on `main`** (Batches I, II, III, IV, V, VI and VII published). Zero-start handover refreshed Dec 29, 2026 ET.
+Updated: Dec 30, 2026 ET · **v2.0.0 release candidate is ready on `wip/v2-build` (NOT published to `main`)**. Live on `main` remains **v1.9.0** (Batches I–VII) until Alex gives the go-ahead to publish.
 
-## v2 build in progress (Dec 30, 2026 ET)
+## v2.0.0 release candidate on `wip/v2-build` (Dec 30, 2026 ET · NOT PUBLISHED)
 
-Alex approved finishing Batch VIII, Batch IX and the Finale. Work is on the integration branch `wip/v2-build`; tested milestones are pushed there, and nothing is published to `main` until Alex says so. Decisions and parked items: docs/BUILD-LOG-v2.md.
+All 10 units (Batches I–IX plus Finale · The Grand Batch) are complete, wired, and verified on `wip/v2-build`. Nothing has been merged or published to `main`. Decisions, assumptions, and parked items: `docs/BUILD-LOG-v2.md`.
 
 | Milestone | Work | State |
 |---|---|---|
-| M0 | Relit art for Batches I to VII, gold banner label fix, corrected handover docs | Done; all 13 QA gates match v1.9.0 |
-| M1 | Batch VIII · Electron Traffic (v1.10.0 target): full batch, art, Bench Runs, Tests, Acid Test VIII, Storeroom, drawers8, 14/14 QA gates green | Done (verify 1606, fit 9078, contrast 492, typefloor 2736, ch8 4317 — 0 failures) |
-| M2 | Batch IX · Long Chains & Molecules That Heal (v1.11.0 target): full batch, art, Bench Runs, Tests, Acid Test IX, Storeroom, drawers9, 15/15 QA gates green | Done (verify 1659, fit 9543, contrast 558, typefloor 3072, ch9 4325 — 0 failures) |
-| M7 | Finale · The Grand Batch: art and The Blank Run | Planned |
-| M8 | Finale: The Final Acid Test and Still on the Bench | Planned |
-| M9 | Final v2.0.0: cache and build label bumped together, full regression, offline check | Planned; publish only on Alex's command |
+| M0 | Relit art for Batches I to VII (72 images), gold banner label backing in `shared.css`, corrected handover docs | Done; all 13 baseline QA gates green |
+| M1 | Batch VIII · Electron Traffic: full batch, relit art, 5 Bench Runs, 5 non-MC Batch Tests, Acid Test VIII, 5 Storeroom records, `drawers8.js`, 14/14 QA gates green | Done (verify 1606, fit 9078, contrast 492, typefloor 2736, ch8 4317 — 0 failures) |
+| M2 | Batch IX · Long Chains & Molecules That Heal: full batch, relit art, 5 Bench Runs, 5 non-MC Batch Tests, Acid Test IX, 5 Storeroom records, `drawers9.js`, 15/15 QA gates green | Done (verify 1659, fit 9543, contrast 558, typefloor 3072, ch9 4325 — 0 failures) |
+| M3 | Finale · The Grand Batch (M3A/M3B/M3C): relit art, 3 Grand Batch stories + 30 SVGs, Domino Board / Hospital Planner / Open Frontier Bench, 3 non-MC Batch Tests, Final Acid Test (30 cumulative items across all 9 batches), 4 Storeroom records + 12 SVGs, `drawers10.js` (4 Specimen Shelf cards + master dependency map Apparatus), full wiring, `test_finale.py` | Done (all 16/16 QA gates green — 0 failures) |
+| v2.0.0 prep | Service-worker cache bumped to `mk-v2.0`, `MK_BUILD` / footer labels bumped to `v2.0`, `gen_pre.py` regenerated (1083 precached files; `install`, `activate`, `fetch` handlers verified), docs updated, `v2.0.0-rc` backup packed & verified | Ready on `wip/v2-build` · **NOT published to `main`** |
 
-Release backups for the integration build: v1.10.0-m1 and v1.11.0-m2 (current store; v1.9.1-m0 pruned on rotation). Cache and build label remain mk-v1.9 / build v1.9 until Finale.
+### v2.0.0-rc QA gates (16/16 green, 0 failures)
 
-## Live state (v1.9.0)
+| Gate | Result | Notes |
+|---|---|---|
+| tests/verify_answers.py (SymPy) | **1702/1702** | +43 SymPy checks for Finale (up from 1659 at Batch IX) |
+| tools/grep_gates.py (banned words, secrets) | **0 failures** | 308 shipped files (333 total incl. vendor & docs) |
+| tools/test_fit.py (iPad fit) | **9762/9762** | +219 checks for Finale routes & drawers (up from 9543) |
+| tools/test_contrast.py (WCAG AA) | **0 failures (594 states)** | +36 states for Finale fresh/done (up from 558) |
+| tools/test_typefloor.py (16 px floor) | **0 failures (3240 states)** | +168 states for Finale (up from 3072) |
+| tools/test_v1.py (Batch I, Demo, offline) | **1763/1763** | Unchanged |
+| tools/test_m1a.py (engine smoke) | **397/397** | Unchanged |
+| tools/test_ch2.py (Batch II) | **4179/4179** | Unchanged |
+| tools/test_ch3.py (Batch III) | **4224/4224** | Drawer tab count updated to 10 |
+| tools/test_ch4.py (Batch IV) | **4303/4303** | Drawer tab count updated to 10 |
+| tools/test_ch5.py (Batch V) | **4250/4250** | Drawer tab count updated to 10 |
+| tools/test_ch6.py (Batch VI) | **4300/4300** | Drawer tab count updated to 10 |
+| tools/test_ch7.py (Batch VII) | **4309/4309** | Drawer tab count updated to 10 |
+| tools/test_ch8.py (Batch VIII) | **4317/4317** | Drawer tab count updated to 10 |
+| tools/test_ch9.py (Batch IX) | **4325/4325** | Drawer tab count updated to 10 |
+| tools/test_finale.py (Finale) | **1314/1314** | New Finale suite (unlock gate, 3 Bench Files, Final Acid Test, drawers10, Storeroom) |
 
-- **Live:** https://albucur.github.io/matter-kitchen/index.html · Batch VII: https://albucur.github.io/matter-kitchen/chapters/ch7/index.html
-- Service-worker cache `mk-v1.9`, build label "build v1.9", **810** files in the precache list; `sw.js` keeps its `install`, `activate` and `fetch` handlers.
-- **All 13 QA gates green, 0 failures:**
+- **Store backups kept (exactly two):** `v1.11.0-m2` and `v2.0.0-rc` (archive + `.sha256` + `MANIFEST.txt`; `v1.10.0-m1` pruned on rotation; `art/` untouched).
+- **Service worker:** `sw.js` cache `mk-v2.0`, `MK_BUILD` `v2.0`, **1083** precached files, `install` / `activate` / `fetch` handlers verified intact. `assets/css/shell.css` untouched.
 
-| Gate | Result |
-|---|---|
-| tests/verify_answers.py (SymPy) | 1559/1559 |
-| tools/test_ch7.py (Batch VII) | 4309/4309 |
-| tools/test_ch6.py (Batch VI) | 4300/4300 |
-| tools/test_ch5.py (Batch V) | 4250/4250 |
-| tools/test_ch4.py (Batch IV) | 4303/4303 |
-| tools/test_ch3.py (Batch III) | 4224/4224 |
-| tools/test_ch2.py (Batch II) | 4179/4179 |
-| tools/test_v1.py (Batch I, Demo, offline) | 1763/1763 |
-| tools/test_m1a.py (engine smoke) | 397/397 |
-| tools/test_fit.py (iPad fit) | 8613/8613 |
-| tools/test_contrast.py (WCAG AA) | 0 failures (426 states) |
-| tools/test_typefloor.py (16 px floor) | 0 failures (2400 states) |
-| tools/grep_gates.py (banned words, secrets) | 0 failures (232 shipped files) |
+## Live state on `main` (v1.9.0 — unchanged until publish approval)
 
-- **Store backups kept: exactly two, v1.8.0 and v1.9.0** (archive + .sha256 + MANIFEST.txt). The original account's store is not reachable from another account; a new bot packs its own baseline from the clone.
-- **Pre-built art waiting:** remote branch `origin/wip/m8-batch8-art` holds the 9 exact-slot painterly WebPs for Batch VIII · Electron Traffic (`assets/art/batch8/`: banner, opener, closer 1280 × 720; thumb-viii1 … thumb-viii5 and thumb-acid 960 × 720), relit and with the corrected VIII.3 spark. Batch IX art (9 WebPs) is on `origin/wip/m9-batch9-art` (`assets/art/batch9/`), and Finale art (7 WebPs) is on `origin/wip/m10-finale-art` (`assets/art/finale/`). Take **only** each art folder and its manifest onto `wip/v2-build`. Do not merge the art branches and do not regenerate the art. The original `wip/m8-batch8` holds superseded dark art and is kept only as history.
-- Older remote `wip/` branches (m3a, m4, m5, m6, m7) and older `backup/` branches are history; `backup/main-1a97456` is the pre-overhaul baseline.
-
-## What v1.9.0 added (Batch VII · Acids and Bases)
-- `chapters/ch7/`: Batch VII landing page, Bench Files VII.1 What Makes It Sour? (PROTON PASS · Donor and Taker), VII.2 A Ladder of Tens (DILUTION LADDER · Mild Enough), VII.3 Strong Is Not Concentrated (LAMP JARS · Four Jars), VII.4 The Shock Absorber (BUFFER BATH · Infirmary Buffer), VII.5 The Turning Point (stretch; TITRATION STAND · Unknown Sour), and Acid Test VII (Cass Asks, 30 items).
-- 9 painterly WebP visuals, 50 scientific story SVG panels, 5 Storeroom records with 15 Storeroom SVGs, 10 Batch VII Recipe Code cards, and `assets/js/drawers7.js` (32 Specimen Shelf cards, the live blood-breath loop in Apparatus, seven-way Batch I–VII switch).
-- QA fixes before publish: Batch VII Recipe Code card formulas had single backslashes in JSON (KaTeX errors); Acid Test VII items now use the engine's field names and Commit items carry their bar sims; long VII.x titles no longer wrap the portrait header; `sw.js` install/activate/fetch handlers and the end of the precache list restored (the offline checks had hung); the type-floor suite's truncated ending restored; Batch VII test harness pointed at Batch VII progress, records and home pane.
-
-## What v1.8.0 added (Batch VI · Speed Limits, Dec 24, 2026 ET)
-- `chapters/ch6/`: Batch VI landing page, Bench Files VI.1 Collisions (COLLISION CHAMBER · Find the Order), VI.2 The Hill (HILL AND HEAT · Cold Store), VI.3 A Shortcut Over the Hill (CATALYST RACK · Pick the Catalyst), VI.4 The Count Pushes Back (EQUILIBRIUM TANK · Balance the Tank), VI.5 Bread From Air (stretch; PLANT BOARD · Run the Plant), and Acid Test VI (Cass Asks, 30 items).
-- 9 painterly WebP visuals, 50 scientific story SVG panels, 5 Storeroom records with 15 Storeroom SVGs, `drawers6.js` (32 Specimen Shelf cards and the tagged-atom tracker in Apparatus). Earlier batches' drawer tabs hand off correctly to the Batch VI drawers.
-- Gates at v1.8.0: verify_answers 1308/1308 · test_ch6 4300/4300 · test_ch5 4250/4250 · test_ch4 4303/4303 · test_ch3 4224/4224 · test_ch2 4179/4179 · test_v1 1763/1763 · test_m1a 397/397 · test_fit 8148/8148 · test_contrast 0 failures (370 states) · test_typefloor 0 failures (2104 states) · grep_gates 0 failures (204 shipped files).
-
-## Earlier releases
-- v1.7.0 Batch V · Downhill · v1.6.0 Batch IV · Shape Is Everything · v1.5.0 Batch III · Sticking Together · v1.4.0 Batch II · The Outer Shell · v1.3.0 Batch I moved into the Swatch C frame. Details in CHANGES.md.
-- v1 to v1.2.1 (Dec 13, 2026): Chapter I engine, one-screen story pager, Demo Mode, first zero-start handover.
-
-## Zero-start handover refresh (Dec 29, 2026 ET)
-- README-FIRST.md, STATUS.md and docs/HANDOVER.md rewritten to v1.9.0 truth; docs/WORKFLOW-RULES.md and docs/OWNER-RULES-LEDGER.md gained a dated v1.9.0 section that restates the locked rules; README.md and CHANGES.md brought up to date; handover/ONBOARDING-PROMPT.md replaced with the v1.9.0 prompt.
-- Added to the repo: **docs/MASTER-SCRIPT-AND-ART-PLAN.md** (full curriculum, scripts, dossiers, Bench Run specs and art briefs for all Batches and the Finale), **docs/CHARACTER-GUIDE.md**, and **refs/character-kit/** (the canonical character kit with its reference images).
-- App files unchanged by this refresh (docs and reference images only), so the cache stays `mk-v1.9`.
+- **Live:** https://albucur.github.io/matter-kitchen/index.html (Batches I–VII, cache `mk-v1.9`, 810 precached files, 13/13 gates green).
+- **Publish gate:** Do NOT merge or push to `main` until Alex says so. At publish time, also push `backup/main-<sha>` and prune remote backup branches to two.
 
 ## ★ ALEX: OPEN QUESTIONS / WAITING ON YOU
-1. Alex's iPad review of the live app (Batches I to VII). The All-In Review Report of Dec 29, 2026 assumes nothing has been reviewed yet.
-2. Decided (Dec 30, 2026 ET): Alex approved building Batch VIII, Batch IX and the Finale on one integration branch, starting with the relit art. Publish only when Alex says so.
-3. Professor mode: enabled since v1.3 with a hashed passcode held by Alex.
+1. Go-ahead to publish `wip/v2-build` (v2.0.0) to `main`.
+2. Alex's iPad review (can be done right after v2.0.0 goes live, or against v1.9.0 first).
+3. Teaser video (optional): parked during the v2 build (no video generated; intro HTML/CSS left clean with no broken references). Let us know if you want one generated later.
+4. Professor mode: enabled since v1.3 with a hashed passcode held by Alex.
 
-## ★ ALEX: PLEASE TEST ON iPAD (v1.9.0)
-1. Hard-refresh once so `mk-v1.9` takes over; the build label should read "build v1.9".
-2. Home: player name (default Avi), Batch I to VII panes, banners and thumbnails crisp and uncropped.
-3. Each Batch I to VII: open one Bench File, try its Bench Run and Batch Test, open a Recipe Code card and check the formulas render.
-4. Specimen Shelf and Apparatus: switch through all seven Batch tabs.
-5. Acid Tests and Storeroom in landscape and portrait.
-6. Demo Mode: unlock with your Demo passcode; everything opens, nothing is saved; exit.
-7. Offline: open once online, turn on Airplane Mode, reopen a Batch VII Bench File.
-
-## Next
-1. Continue the v2 build with Batch VIII · Electron Traffic (v1.10.0): docs/HANDOVER.md, "How to add the next Batch".
-2. Then Batch IX · Long Chains & Molecules That Heal (v1.11.0), then Finale · The Grand Batch (v2.0.0).
-3. Publish only on Alex's command.
+## ★ ALEX: PLEASE TEST ON iPAD (once v2.0.0 is published)
+1. Hard-refresh once so `mk-v2.0` takes over; the build label should read "build v2.0".
+2. Home: player name (default Avi), Batches I–IX + Finale panes, relit banners and thumbnails crisp and uncropped, gold labels readable.
+3. Batches VIII, IX, and Finale: open a Bench File, try its Bench Run and non-MC Batch Test, open a Recipe Code card and verify KaTeX formulas.
+4. Specimen Shelf and Apparatus: switch through all 10 tabs (Batches I–IX + Finale).
+5. Final Acid Test (30 cumulative items across all 9 Batches) and Storeroom in landscape and portrait.
+6. Demo Mode: unlock with your Demo passcode; everything opens (including Finale), nothing is saved; exit.
+7. Offline: open once online, turn on Airplane Mode, reopen a Finale Bench File.

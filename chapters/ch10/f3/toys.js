@@ -1,6 +1,16 @@
 /* F.3 BENCH RUN · OPEN FRONTIER BENCH. Inspect 5 unsolved problems and stamp a first-experiment card. */
 (function () {
   var OP = window.MK_CH10_OPEN;
+  function wrapTwo(str, max) {
+    var words = String(str || '').split(/\s+/), l1 = '', l2 = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (!l1 || (l1.length + 1 + w.length <= max && !l2)) l1 = l1 ? l1 + ' ' + w : w;
+      else if (!l2 || l2.length + 1 + w.length <= max) l2 = l2 ? l2 + ' ' + w : w;
+      else { l2 = l2.replace(/\s+\S*$/, '') + '…'; break; }
+    }
+    return [l1, l2];
+  }
   MKBench.run({
     id: 'open-frontier', title: 'OPEN FRONTIER BENCH', hook: 'MK_TOY_OPEN', aria: 'Open Frontier Bench: inspect five unsolved chemistry problems and stamp a first-experiment card',
     start: { prob: 'nitrogen', stamped: 0 },
@@ -13,15 +23,17 @@
     draw: function (s) {
       var p = OP[s.prob] || OP.nitrogen;
       var col = s.stamped ? '#4FD1B5' : '#E5C06A';
-      var out = '<rect x="16" y="44" width="568" height="320" rx="14" fill="#0B181E" stroke="' + col + '" stroke-width="3"/>';
-      out += '<text x="300" y="84" font-size="22" font-weight="700" fill="' + col + '" text-anchor="middle">' + p.title.toUpperCase() + '</text>';
-      out += '<text x="300" y="122" font-size="19" font-weight="700" fill="#9FC4CC" text-anchor="middle">Linked to Batch ' + p.batch + ' · BONUS FRONTIER</text>';
-      out += '<rect x="40" y="142" width="520" height="72" rx="10" fill="#102830" stroke="#5AA2E8" stroke-width="2"/>';
-      out += '<text x="300" y="172" font-size="18" font-weight="700" fill="#5AA2E8" text-anchor="middle">FIRST EXPERIMENT TO RUN</text>';
-      out += '<text x="300" y="200" font-size="16" font-weight="600" fill="#ECF2F0" text-anchor="middle">' + p.firstTest.slice(0, 62) + '</text>';
-      out += '<rect x="160" y="242" width="280" height="62" rx="12" fill="' + (s.stamped ? '#153E3A' : '#172A33') + '" stroke="' + col + '" stroke-width="3"/>';
-      out += '<text x="300" y="282" font-size="24" font-weight="800" fill="' + col + '" text-anchor="middle">' + (s.stamped ? 'STAMPED · STILL OPEN' : 'UNSTAMPED CARD') + '</text>';
-      out += '<text x="300" y="344" font-size="18" font-weight="700" fill="#9FC4CC" text-anchor="middle">N≡N = 945 kJ/mol · CO₂ ΔH°f = −393.5 kJ/mol</text>';
+      var lines = wrapTwo(p.firstTest, 44);
+      var out = '<rect x="16" y="40" width="568" height="328" rx="14" fill="#0B181E" stroke="' + col + '" stroke-width="3"/>';
+      out += '<text x="300" y="78" font-size="22" font-weight="700" fill="' + col + '" text-anchor="middle">' + p.title.toUpperCase() + '</text>';
+      out += '<text x="300" y="114" font-size="21" font-weight="700" fill="#9FC4CC" text-anchor="middle">Linked to Batch ' + p.batch + ' · BONUS FRONTIER</text>';
+      out += '<rect x="32" y="130" width="536" height="102" rx="10" fill="#102830" stroke="#5AA2E8" stroke-width="2"/>';
+      out += '<text x="300" y="160" font-size="21" font-weight="700" fill="#5AA2E8" text-anchor="middle">FIRST EXPERIMENT TO RUN</text>';
+      out += '<text x="300" y="190" font-size="21" font-weight="600" fill="#ECF2F0" text-anchor="middle">' + lines[0] + '</text>';
+      if (lines[1]) out += '<text x="300" y="218" font-size="21" font-weight="600" fill="#ECF2F0" text-anchor="middle">' + lines[1] + '</text>';
+      out += '<rect x="150" y="246" width="300" height="60" rx="12" fill="' + (s.stamped ? '#153E3A' : '#172A33') + '" stroke="' + col + '" stroke-width="3"/>';
+      out += '<text x="300" y="284" font-size="24" font-weight="800" fill="' + col + '" text-anchor="middle">' + (s.stamped ? 'STAMPED · STILL OPEN' : 'UNSTAMPED CARD') + '</text>';
+      out += '<text x="300" y="346" font-size="21" font-weight="700" fill="#9FC4CC" text-anchor="middle">N≡N = 945 kJ/mol · CO₂ ΔH°f = −393.5 kJ/mol</text>';
       return out;
     },
     readout: function (s) {

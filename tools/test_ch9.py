@@ -100,7 +100,7 @@ try:
             while page.locator('.mk-veil').count():
                 page.locator('.mk-veil').last.locator('[data-close]').first.click(); page.wait_for_timeout(120)
         page.click('#appBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 9, tag + ' apparatus drawer: Batch I to VI switch present (got %d)' % page.locator('.mk-veil .b2-batchtabs [data-b]').count())
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 10, tag + ' apparatus drawer: Batch I to VI switch present (got %d)' % page.locator('.mk-veil .b2-batchtabs [data-b]').count())
         page.locator('.mk-veil [data-b="9"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('.mk-veil').count() == 1 and 'BATCH IX' in page.locator('.mk-veil .mk-pop-head h2').last.inner_text().upper(), tag + ' apparatus drawer: Batch IX view, one drawer open')
         ok(page.locator('.mk-veil [data-app9]').count() == 1, tag + ' apparatus drawer: blood-breath loop listed')
@@ -120,7 +120,7 @@ try:
             ok(page.locator('.mk-veil [data-b="9"]').count() >= 1, tag + ' apparatus drawer: Batch %s still reachable and keeps the Batch IX tab' % bb)
             close_all()
         page.click('#shelfBtn'); page.wait_for_timeout(200)
-        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 9, tag + ' specimen shelf: Batch I to VI switch present')
+        ok(page.locator('.mk-veil .b2-batchtabs [data-b]').count() == 10, tag + ' specimen shelf: Batch I to VI switch present')
         page.locator('.mk-veil [data-b="9"]').first.click(); page.wait_for_timeout(200)
         ok(page.locator('[data-spec9]').count() == 32, tag + ' specimen shelf: 32 Batch IX cards (got %d)' % page.locator('[data-spec9]').count())
         bad_svg = page.evaluate("() => [...document.querySelectorAll('[data-spec9] svg')].filter(s => !s.querySelector('circle, rect, path, line')).length")

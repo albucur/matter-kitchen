@@ -1,8 +1,8 @@
 # Matter Kitchen · README FIRST
 
-**Zero-start entry point. Updated Dec 29, 2026 (ET) for v1.9.0.** Written for a Grok Bot on a different account that has no memory, no skills, no box files and no chat history from the account that built this. Everything you need is in this repository.
+**Zero-start entry point. Updated Dec 30, 2026 (ET) for v2.0.0 release candidate on `wip/v2-build` (`main` still at v1.9.0; not published).** Written for a Grok Bot on a different account that has no memory, no skills, no box files and no chat history from the account that built this. Everything you need is in this repository.
 
-> **Current truth (Dec 29, 2026 ET):** **v1.9.0 is live on `main`**: Batches I to VII are published (7 of the 10 units: nine Batches plus the Finale). Service-worker cache `mk-v1.9`, build label "build v1.9", 810 files in the precache list. All 13 QA gates passed with 0 failures (counts in STATUS.md). **Next: Batch VIII · Electron Traffic (v1.10.0).** Its 9 exact-slot painterly WebP visuals are already made and stored on the remote branch `origin/wip/m8-batch8-art` (`assets/art/batch8/`), relit and with the corrected VIII.3 spark. Do not regenerate them. The v2 build is in progress on `wip/v2-build` (docs/BUILD-LOG-v2.md). Older text further down in other docs that mentions v1.2, v1.3 or "Chapter II next" is history.
+> **Current truth (Dec 30, 2026 ET):** **v2.0.0 is build-complete and QA-verified on `wip/v2-build` (NOT published to `main` yet; `main` stays at v1.9.0 until Alex says to publish).** All 10 units are built and verified: Batches I–IX plus the Finale (The Grand Batch), with relit art across all batches and the gold-label backing fix. Service-worker cache `mk-v2.0`, build label "build v2.0", 1083 files in the precache list (`install`, `activate`, `fetch` handlers intact). All 16 QA gates passed with 0 failures (counts in STATUS.md and docs/BUILD-LOG-v2.md). Store backups: `v1.11.0-m2` and `v2.0.0-rc` (`art/` untouched). Publish to `main` only when Alex gives the go-ahead.
 
 ## Read in this order
 
