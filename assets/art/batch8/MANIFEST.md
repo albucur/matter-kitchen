@@ -85,3 +85,25 @@ Owner note: AI-generated night scenes and dark interiors were coming out too dar
 | `thumb-acid.webp` | 24.7 | 48.3 | 67.3% | 65.8 | 85.0 | 13.4% | 0.579 | tonal grade |
 
 Total size: 1.89 MB before, 2.08 MB after.
+
+## Brightness pullback (owner feedback 2026-12-30)
+
+Owner feedback: the night-for-day relight was "a bit overdone in brightness". The relit images were pulled back to be darker and moodier while staying readable. This is not a return to the old near-black.
+
+**Method.** Each of the 9 files was regraded from its ORIGINAL on `origin/wip/m8-batch8` (`assets/art/batch8/`), not darkened from the first graded file, with the same tonal grade as the first relight and a gentler per-image gamma, solved so the saved file lands at median 46.5. Black point kept, hue kept, highlights protected, same chroma smoothing. RGB WebP quality 90 method 6, same filenames and exact sizes, nothing cropped.
+
+**New target:** median luma about 45-48, with roughly 30-45% of pixels below luma 40 (Rec. 709, measured on the saved files).
+
+**Result:** pullback median 46.5-46.5 (first relight 65.6-65.8); 35.2% to 41.0% of pixels below 40. The relight table above records the first relight and is kept for reference.
+
+| File | Original median | First relight median | First relight %<40 | Pullback median | Pullback mean | Pullback %<40 | Gamma |
+|---|---|---|---|---|---|---|---|
+| `batch8/banner.webp` | 20.5 | 65.6 | 8.6% | 46.5 | 54.9 | 37.2% | 0.672 |
+| `batch8/closer.webp` | 15.1 | 65.6 | 8.7% | 46.5 | 50.8 | 35.7% | 0.599 |
+| `batch8/opener.webp` | 18.0 | 65.6 | 8.0% | 46.5 | 51.1 | 35.2% | 0.639 |
+| `batch8/thumb-acid.webp` | 24.7 | 65.8 | 13.4% | 46.5 | 68.2 | 41.0% | 0.726 |
+| `batch8/thumb-viii1.webp` | 22.6 | 65.6 | 10.4% | 46.5 | 55.8 | 38.2% | 0.699 |
+| `batch8/thumb-viii2.webp` | 24.0 | 65.6 | 11.2% | 46.5 | 55.8 | 38.8% | 0.716 |
+| `batch8/thumb-viii3.webp` | 19.3 | 65.6 | 11.2% | 46.5 | 56.7 | 37.8% | 0.657 |
+| `batch8/thumb-viii4.webp` | 21.2 | 65.6 | 11.7% | 46.5 | 54.4 | 38.4% | 0.682 |
+| `batch8/thumb-viii5.webp` | 21.1 | 65.6 | 12.9% | 46.5 | 55.3 | 38.6% | 0.679 |
