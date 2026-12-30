@@ -67,7 +67,7 @@ Owner note: AI-generated night scenes and dark interiors were coming out too dar
 | `thumb-f3.webp` | 20.5 | 72.0% | 55.6 | 27.6% | regenerated only |
 | `thumb-acid.webp` | 23.0 | 67.3% | 56.3 | 27.7% | regenerated only |
 
-**Known note:** thumb-f1.webp still shows faint marks on the map that can read as pseudo-lettering, carried over from the original; the map was meant to have no words. Worth a look before bolt-in.
+**Known note:** thumb-f1.webp still shows faint marks on the map that can read as pseudo-lettering, carried over from the original; the map was meant to have no words. Worth a look before bolt-in. **Resolved 2026-12-30:** see the wordless-map replacement below.
 
 ## Brightness pullback (owner feedback 2026-12-30)
 
@@ -88,3 +88,10 @@ Owner feedback: the night-for-day relight was "a bit overdone in brightness". Th
 | `finale/thumb-f1.webp` | 18.1 | 55.2 | 22.9% | 46.5 | 71.6 | 40.0% | 1.113 |
 | `finale/thumb-f2.webp` | 16.2 | 58.3 | 17.2% | 46.5 | 56.1 | 38.3% | 1.156 |
 | `finale/thumb-f3.webp` | 20.5 | 55.6 | 27.6% | 46.5 | 67.3 | 40.6% | 1.117 |
+
+## Wordless map replacement: thumb-f1.webp (2026-12-30)
+
+- `thumb-f1.webp` was regenerated as a fresh domino chain across a wordless colony map, replacing the version whose map carried tiny label-like marks. The rest of the Finale slots are unchanged.
+- Zoomed inspection found no letters, words, numbers or labels. The map shows only coastlines, rivers, terrain hatching and paper texture; the dominoes carry ordinary pips.
+- The full 4:3 image was downscaled to 960 × 720 with no cropping and saved as RGB WebP, quality 90, method 6. Same filename and size.
+- Graded from the new image to the current target: median luma 46.5 (previous version 46.5), mean 71.5, 40.8% of pixels below luma 40. The minimum stays at true black.
