@@ -75,3 +75,25 @@ Owner note: AI-generated night scenes and dark interiors were coming out too dar
 | `thumb-ix4.webp` | 19.4 | 72.8% | 55.8 | 22.3% | regenerated only |
 | `thumb-ix5.webp` | 16.5 | 83.7% | 58.1 | 15.6% | regenerated, then light shadow/midtone grade |
 | `thumb-acid.webp` | 22.1 | 68.9% | 55.1 | 29.7% | regenerated only |
+
+## Brightness pullback (owner feedback 2026-12-30)
+
+Owner feedback: the night-for-day relight was "a bit overdone in brightness". The relit images were pulled back to be darker and moodier while staying readable. This is not a return to the old near-black.
+
+**Method.** These slots were regenerated and then lightly graded, and the pre-grade regenerated files were not kept, so the pullback was applied to the delivered first-relight files. A gentle midtone pull-down uses the same luminance-curve family as the lift grade, with gamma above 1, solved per image so the saved file lands at median 46.5. The curve eases back to the unchanged image between luminance 0.28 and 0.53, so the black point and the warm lantern highlights stay as they were in the first relight. Hue is kept by scaling the channels together. RGB WebP quality 90 method 6, same filenames and exact sizes, nothing cropped.
+
+**New target:** median luma about 45-48, with roughly 30-45% of pixels below luma 40 (Rec. 709, measured on the saved files).
+
+**Result:** pullback median 46.5-46.5 (first relight 55.1-59.9); 31.5% to 41.8% of pixels below 40. In the table below, "Original" is the dark pre-relight art, and "First relight" is the delivered night-for-day version before this pullback.
+
+| File | Original median | First relight median | First relight %<40 | Pullback median | Pullback mean | Pullback %<40 | Pull-down gamma |
+|---|---|---|---|---|---|---|---|
+| `batch9/banner.webp` | 16.5 | 56.8 | 11.3% | 46.5 | 59.3 | 33.7% | 1.135 |
+| `batch9/closer.webp` | 19.1 | 56.3 | 15.9% | 46.5 | 68.0 | 35.9% | 1.127 |
+| `batch9/opener.webp` | 14.7 | 56.8 | 8.4% | 46.5 | 52.7 | 31.5% | 1.135 |
+| `batch9/thumb-acid.webp` | 22.1 | 55.1 | 29.7% | 46.5 | 72.3 | 41.8% | 1.111 |
+| `batch9/thumb-ix1.webp` | 19.5 | 59.9 | 17.5% | 46.5 | 63.4 | 39.7% | 1.177 |
+| `batch9/thumb-ix2.webp` | 15.3 | 57.7 | 11.3% | 46.5 | 55.7 | 35.5% | 1.146 |
+| `batch9/thumb-ix3.webp` | 17.0 | 56.9 | 14.9% | 46.5 | 64.3 | 36.5% | 1.136 |
+| `batch9/thumb-ix4.webp` | 19.4 | 55.8 | 22.3% | 46.5 | 64.8 | 38.9% | 1.121 |
+| `batch9/thumb-ix5.webp` | 16.5 | 58.1 | 15.6% | 46.5 | 55.5 | 37.0% | 1.152 |
